@@ -1,0 +1,86 @@
+\chapter{Arquitetura distribuída, CAP e BASE}
+\label{cap:arquitetura}
+
+O protótipo implementado é de nó único. Este capítulo define a arquitetura
+distribuída prevista para a fase seguinte e fundamenta as opções à luz do teorema
+CAP e das propriedades BASE \parencite{kleppmann2017}.
+
+\section{Replica set}
+\label{sec:replicaset}
+
+A topologia prevista é um \textit{replica set} de três nós (um primário e dois
+secundários), que garante quórum para eleições e continuidade perante a falha de
+um nó. As garantias variam consoante a coleção: \texttt{trips} usa
+\texttt{writeConcern} e \texttt{readConcern} de \texttt{majority}, porque uma
+viagem perdida é um registo histórico perdido; \texttt{station\_status} usa
+\texttt{writeConcern} de 1 e leitura de secundários, porque um instantâneo
+desatualizado é corrigido pelo seguinte.
+
+\section{Sharding}
+\label{sec:sharding}
+
+A escolha da chave de partição depende da distribuição real. As 2.265 estações de
+partida estão suficientemente dispersas: a estação com mais viagens concentra
+0,37\% do total, o top 1\% concentra 6,12\% e o top 10\% concentra 38,92\%.
+Foram consideradas três alternativas: \texttt{\{start\_station.id: "hashed"\}},
+que distribui uniformemente e favorece consultas por estação, mas dispersa as
+consultas temporais; \texttt{\{started\_at: 1\}}, favorável a séries temporais,
+mas com um ponto quente no mês corrente; e \texttt{\{month: 1,
+start\_station.id: "hashed"\}}, que combina localidade temporal e distribuição,
+ao custo de um prefixo monotónico. A escolha recai na primeira, por demonstrar
+de forma mais clara o compromisso entre distribuição e custo de consulta,
+ficando a terceira como plano de reserva a validar experimentalmente.
+
+\section{Teorema CAP}
+\label{sec:cap}
+
+O teorema CAP estabelece que, perante uma partição de rede, um sistema
+distribuído tem de escolher entre consistência e disponibilidade
+\parencite{brewer2012}. A contribuição deste trabalho é mostrar que a escolha não
+é feita uma vez para toda a base de dados: é feita por coleção.
+
+O MongoDB, com um primário por shard e escritas maioritárias, é um sistema
+orientado à consistência: perante uma partição, o lado minoritário deixa de
+aceitar escritas. É a escolha correta para \texttt{trips}, onde a integridade do
+registo histórico prevalece sobre a disponibilidade.
+
+Para \texttt{station\_status} a escolha é a inversa. Um painel de disponibilidade
+que não responde é inútil; um painel com 30 segundos de atraso continua a ser
+útil. Ao ler de secundários e ao aceitar escritas com \texttt{writeConcern} de 1,
+o sistema privilegia a disponibilidade, aceitando divergência temporária.
+
+\section{Propriedades BASE}
+\label{sec:base}
+
+As propriedades BASE descrevem sistemas que privilegiam a disponibilidade
+\parencite{pritchett2008}. O \textit{feed} GBFS é o exemplo canónico: cada
+instantâneo é um estado transitório (\textit{soft state}) e o sistema converge
+para a realidade no instantâneo seguinte (\textit{eventually consistent}),
+mantendo-se disponível para leitura (\textit{basically available}).
+
+É importante sublinhar o que \emph{não} é BASE neste trabalho. A coleção
+\texttt{trips} não é eventualmente consistente: é um registo imutável, escrito
+uma vez e nunca alterado depois de fechada a viagem. Aplicar BASE às viagens
+seria um erro de modelação, porque tornaria impossível saber se uma viagem
+contabilizada existe de facto.
+
+\section{Síntese}
+\label{sec:sintese-arq}
+
+A Tabela~\ref{tab:cap} resume a arquitetura. A mesma base alberga dois domínios
+de consistência distintos, o que é possível porque o MongoDB permite configurar
+as garantias ao nível da operação.
+
+\begin{table}[!htb]
+\caption{Domínios de consistência por coleção}
+\label{tab:cap}
+\begin{tabular}{l l l l}
+\hline\hline
+Coleção & Modelo & Escrita & Leitura \\ [0.5ex]
+\hline
+\texttt{trips} & CP & majority & majority \\
+\texttt{station\_status} & AP/BASE & 1 & secundário \\
+\texttt{stations} & CP & majority & primário \\
+\hline
+\end{tabular}
+\end{table}

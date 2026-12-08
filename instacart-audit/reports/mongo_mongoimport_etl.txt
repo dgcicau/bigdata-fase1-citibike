@@ -1,0 +1,43 @@
+indexes ms 1270
+etl ms 6808
+built 50000
+{
+  _id: 81437,
+  user_id: 31088,
+  item_count: 9,
+  dsp: null,
+  first_item: {
+    product_id: 25890,
+    add_to_cart_order: 1,
+    reordered: 0
+  }
+}
+avg items 10.07338
+TypeError: db.command is not a function
+top products 420 ms
+avg basket 36 ms
+user orders 31 ms
+[
+  {
+    _id: 81437,
+    order_id: 81437,
+    user_id: 31088,
+    eval_set: 'prior',
+    order_number: 1,
+    order_dow: 4,
+    order_hour_of_day: 23,
+    days_since_prior_order: null,
+    items: [
+      { product_id: 25890, add_to_cart_order: 1, reordered: 0 },
+      { product_id: 47626, add_to_cart_order: 2, reordered: 0 },
+      { product_id: 14819, add_to_cart_order: 3, reordered: 0 },
+      { product_id: 26209, add_to_cart_order: 4, reordered: 0 },
+      { product_id: 9138, add_to_cart_order: 6, reordered: 0 },
+      { product_id: 22935, add_to_cart_order: 5, reordered: 0 },
+      { product_id: 23357, add_to_cart_order: 8, reordered: 0 },
+      { product_id: 25199, add_to_cart_order: 7, reordered: 0 },
+      { product_id: 35851, add_to_cart_order: 9, reordered: 0 }
+    ],
+    item_count: 9
+  }
+]

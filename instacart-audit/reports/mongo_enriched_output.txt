@@ -1,0 +1,18 @@
+== reorder by department: naive (orders) ==
+naive 107717 ms
+== reorder by department: enriched (orders_enriched) ==
+enriched 1525 ms
+== top products: enriched ==
+top 1497 ms
+[
+  { orders: 28677, product: 'Banana' },
+  { orders: 23394, product: 'Bag of Organic Bananas' },
+  { orders: 16114, product: 'Organic Strawberries' },
+  { orders: 14749, product: 'Organic Baby Spinach' },
+  { orders: 12891, product: 'Organic Hass Avocado' },
+  { orders: 10678, product: 'Organic Avocado' },
+  { orders: 9379, product: 'Large Lemon' },
+  { orders: 8753, product: 'Strawberries' },
+  { orders: 8650, product: 'Limes' },
+  { orders: 8324, product: 'Organic Raspberries' }
+]

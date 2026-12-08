@@ -1,0 +1,6 @@
+OK
+files: 24; rows: 20,133,497; MB: 3929.2
+duplicates: 0
+duration avg: 738.6 s; >1h: 167,223.0
+BSON avg: 499.5 B; atual ~10.06 GB
+figures: 10

@@ -1,0 +1,74 @@
+\chapter{Modelo de dados NoSQL}
+\label{cap:modelo}
+
+\section{Comparação e seleção do modelo}
+\label{sec:comparacao}
+
+A escolha foi feita por comparação com as alternativas, tendo em conta o padrão
+de acesso identificado. O modelo relacional obrigaria a junções em todas as
+consultas analíticas, a migrações de esquema e a uma extensão para geometria. O
+modelo chave-valor oferece distribuição simples, mas não agregações nem filtros
+por atributos internos. O modelo documental, pelo contrário, trata a viagem como
+unidade autocontida, suporta índices secundários e geoespaciais e permite
+agregações nativas \parencite{sadalage2012}.
+
+O modelo documental foi o escolhido. A razão principal é que origem, destino,
+duração e distância são sempre consultados em conjunto. Guardar a viagem como um
+documento elimina junções no caminho crítico e permite indexar diretamente os
+atributos usados nos filtros.
+
+\section{Esquema implementado}
+\label{sec:esquema}
+
+A base de dados \texttt{citibike} tem quatro coleções. A coleção \texttt{trips}
+contém uma viagem por documento, identificada pelo \texttt{ride\_id} original. A
+Listagem~\ref{lst:schema} apresenta um documento real.
+
+\lstinputlisting[language=Java,caption={Documento da coleção \texttt{trips}},label={lst:schema}]{listagens/schema-trips.js}
+
+As restantes coleções desempenham papéis distintos: \texttt{stations} é a
+dimensão atual das 2.520 estações do GBFS, indexada pelo UUID e com o código
+curto em \texttt{short\_name}; \texttt{regions} guarda as 7 regiões do sistema; e
+\texttt{station\_status} guarda o instantâneo de disponibilidade, com bicicletas,
+e-bikes e docas livres por estação.
+
+\section{Embutir ou referenciar}
+\label{sec:embutir}
+
+A decisão mais consequente foi embutir a estação dentro da viagem, em vez de
+guardar apenas o identificador. A Tabela~\ref{tab:embutir} justifica essa
+escolha.
+
+\begin{table}[!htb]
+\caption{Decisões de modelação e respetiva justificação}
+\label{tab:embutir}
+\begin{tabular}{p{3.4cm} l p{7.6cm}}
+\hline\hline
+Dados & Decisão & Justificação \\ [0.5ex]
+\hline
+Estação na viagem & embutir & A viagem é histórica; nome e coordenadas mudam. Evita junções e preserva as estações descontinuadas. \\
+Tipo de bicicleta e utilizador & embutir & Baixa cardinalidade e uso frequente em filtros. \\
+Capacidade e região & referenciar & Mudam devagar e são usadas em análises de rebalanceamento. \\
+Disponibilidade & coleção própria & Série temporal que cresce indefinidamente. \\
+\hline
+\end{tabular}
+\end{table}
+
+A alternativa normalizada pouparia cerca de 4,8 GB, porque o documento passaria
+de 499,5 para aproximadamente 260 bytes. Em contrapartida, obrigaria a uma junção
+em todas as consultas e, mais grave, perderia as 169 estações que já não existem
+no GBFS: 1,84 milhões de referências ficariam sem nome e sem coordenadas. O
+espaço adicional foi considerado um custo aceitável.
+
+\section{Dimensionamento}
+\label{sec:dimensionamento}
+
+O tamanho do documento foi medido por codificação BSON de uma amostra de 10.000
+viagens: média de 499,5 bytes, mediana de 499, percentil 95 de 513 e máximo de
+539. A variância é muito baixa, o que é favorável à compressão e à distribuição
+por shards. Com três meses eram 7.324.003 viagens, 3,66 GB de BSON, 1,14 GB em
+disco e 0,78 GB de índices; com seis meses são 20.133.497 viagens, 10,05 GB,
+3,20 GB e 2,34 GB. A projeção para doze meses é de 40.266.994 viagens, 20,1 GB
+de BSON, 6,4 GB em disco e 4,7 GB de índices. A diferença entre os 10,05 GB
+lógicos e os 3,20 GB em disco resulta da compressão \textit{snappy} do
+WiredTiger.

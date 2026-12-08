@@ -1,0 +1,173 @@
+\chapter{Implementação em MongoDB}
+\label{cap:implementacao}
+
+\section{Carregamento e preparação dos dados}
+\label{sec:carregamento}
+
+O carregamento foi feito em \textit{streaming}, sem ficheiro intermédio: o DuckDB
+lê os 24 CSV como uma única tabela lógica, calcula os campos derivados e o
+resultado é convertido para BSON e inserido em lotes de 20.000 documentos com
+\texttt{insert\_many} e \texttt{ordered=False} \parencite{duckdb2025}. A
+Listagem~\ref{lst:etl} mostra o núcleo do processo.
+
+\lstinputlisting[language=Python,caption={Núcleo do processo de carregamento},label={lst:etl},firstline=1,lastline=18]{listagens/etl.py}
+
+Os resultados estão na Tabela~\ref{tab:carga}. A carga demorou 933 segundos
+(21.580 documentos por segundo) e a construção dos índices 600 segundos.
+
+\begin{table}[!htb]
+\caption{Resultados do carregamento}
+\label{tab:carga}
+\begin{tabular}{l r}
+\hline\hline
+Métrica & Valor \\ [0.5ex]
+\hline
+Documentos carregados & 20.133.497 \\
+Tempo de carga & 933,0 s \\
+Débito & 21.580 docs/s \\
+Tamanho lógico dos dados & 10,05 GB \\
+Tamanho em disco & 3,20 GB \\
+Tamanho dos índices & 2,34 GB \\
+Tempo de criação dos índices & 600,3 s \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Criação da base de dados e índices}
+\label{sec:indices}
+
+A criação da base é implícita: a primeira escrita cria a base e a coleção. O que
+é explícito é a definição dos índices e a validação por \texttt{\$jsonSchema},
+que rejeita documentos sem os campos obrigatórios ou com tipos incorretos. A
+Listagem~\ref{lst:indices} apresenta ambas as operações.
+
+Os sete índices de \texttt{trips} (incluindo o \texttt{\_id}) cobrem a unicidade
+e quatro padrões de acesso: intervalo temporal, estação, perfil de utilizador e
+proximidade geográfica. A
+Tabela~\ref{tab:indices} descreve a finalidade de cada um. As coleções
+\texttt{stations} e \texttt{station\_status} têm ainda índices auxiliares
+(\texttt{short\_name}, \texttt{location} e \texttt{station\_id+timestamp}),
+visíveis na listagem.
+
+\begin{table}[H]
+\caption{Índices da coleção \texttt{trips} e respetiva finalidade}
+\label{tab:indices}
+\begin{tabular}{l p{8.6cm}}
+\hline\hline
+Índice & Finalidade \\ [0.5ex]
+\hline
+\texttt{\_id} & Identificador único da viagem \\
+\texttt{started\_at} & Séries temporais e filtros por período \\
+\texttt{start\_station.id} & Contagens e rankings por origem \\
+\texttt{end\_station.id} & Fluxo e contagens por destino \\
+\texttt{member\_casual, started\_at} & Perfis de utilização por período \\
+\texttt{start\_station.location} & Viagens próximas de um ponto \\
+\texttt{end\_station.location} & Chegadas próximas de um ponto \\
+\hline
+\end{tabular}
+\end{table}
+
+\lstinputlisting[language=Java,caption={Validação e criação dos índices},label={lst:indices}]{listagens/indices.js}
+
+\section{Operações CRUD}
+\label{sec:crud}
+
+A Listagem~\ref{lst:crud} apresenta as quatro operações sobre \texttt{trips} e a
+Tabela~\ref{tab:crud} regista os tempos medidos.
+
+\lstinputlisting[language=Java,caption={Operações CRUD sobre a coleção \texttt{trips}},label={lst:crud}]{listagens/crud.js}
+
+\begin{table}[!htb]
+\caption{Tempos das operações CRUD}
+\label{tab:crud}
+\begin{tabular}{l r l}
+\hline\hline
+Operação & Tempo & Observação \\ [0.5ex]
+\hline
+\texttt{insertOne} & 44 ms & documento de teste \\
+\texttt{updateOne} & 25 ms & alteração de um campo \\
+\texttt{deleteOne} & 4 ms & remoção do documento de teste \\
+\texttt{updateMany} & 20.455 ms & 3.820 viagens assinaladas \\
+\hline
+\end{tabular}
+\end{table}
+
+O \texttt{updateMany} é a operação mais lenta porque percorre a coleção: não
+existe índice em \texttt{duration\_sec} e não se justifica criar um, por ser uma
+operação de manutenção rara. Se o campo passasse a ser usado em filtros
+frequentes, a solução seria um índice parcial.
+
+\section{Consultas e agregações}
+\label{sec:consultas}
+
+Foram implementadas doze consultas, cobrindo agregações de grupo, junções,
+\textit{facets} e consultas geoespaciais. A Tabela~\ref{tab:queries} apresenta os
+tempos e o resultado principal de cada uma.
+
+\begin{table}[!htb]
+\caption{Consultas implementadas e respetivos tempos}
+\label{tab:queries}
+\begin{tabular}{p{6.4cm} r p{5cm}}
+\hline\hline
+Consulta & Tempo & Resultado principal \\ [0.5ex]
+\hline
+Viagens por mês & 20.375 ms & 2,12 M a 4,76 M por mês \\
+Top 10 estações de partida & 21.208 ms & W 21 St \& 6 Ave (74.737) \\
+Viagens por hora do dia & 17.422 ms & pico às 17h (1.879.693) \\
+Perfil member/casual & 26.877 ms & 649 s \textit{vs.} 1.201 s \\
+Top 10 pares origem-destino & 747.707 ms & Central Park S \& 6 Ave (6.684) \\
+Fluxo líquido por estação & 48.683 ms & Broadway \& W 56 St (+1.926) \\
+Série diária de março & 5.558 ms & máximo de 143.640 \\
+Estações a menos de 500 m & 61 ms & 18 estações \\
+Viagens a menos de 300 m num dia & 17.634 ms & 1.551 viagens \\
+Cobertura GBFS para viagens & 1.749 ms & 2.100 com partidas \\
+Top 5 por bicicletas disponíveis & 8 ms & Centre St \& Worth St (112) \\
+\textit{Facet} com três análises & 56.876 ms & perfil, tipo e viagens longas \\
+\hline
+\end{tabular}
+\end{table}
+
+As agregações de grupo percorrem os 20,1 milhões de documentos e situam-se entre
+17 e 27 segundos, aceitável para análise \textit{batch}. A exceção é a consulta
+de pares origem-destino, que demora 747,7 segundos porque agrupa dezenas de
+milhões de pares distintos --- um argumento a favor de uma coleção pré-agregada
+na fase seguinte. A Figura~\ref{fig:topstations} apresenta o ranking de partidas;
+o fluxo líquido consta da Tabela~\ref{tab:queries}.
+
+\begin{figure}[!htb]
+\centering
+\caption{Estações com mais partidas no período}
+\includegraphics[width=0.72\textwidth]{top_stations}
+\label{fig:topstations}
+\end{figure}
+
+\section{Desempenho e escalabilidade}
+\label{sec:desempenho}
+
+A Tabela~\ref{tab:bench} compara a mesma consulta com e sem índice, usando
+\texttt{explain} e \texttt{hint} para forçar a leitura sequencial.
+
+\begin{table}[!htb]
+\caption{Comparação entre consulta indexada e leitura sequencial}
+\label{tab:bench}
+\begin{tabular}{l r r r}
+\hline\hline
+Operação & Com índice & Sem índice & Ganho \\ [0.5ex]
+\hline
+Intervalo de 7 dias (608.392 docs) & 188 ms & 20.904 ms & 111x \\
+Contagem por estação (36.289 docs) & 15 ms & 22.670 ms & 1.511x \\
+\hline
+\end{tabular}
+\end{table}
+
+O \texttt{explain} confirma o ganho: a contagem por estação examina 36.289
+documentos e chaves, contra 20.133.497 sem índice. O ganho cresce com o volume
+(927 vezes com três meses, 1.511 com seis), porque a leitura sequencial cresce
+linearmente e o índice não.
+
+Do ponto de vista administrativo, a compressão do WiredTiger reduziu 10,05 GB
+para 3,20 GB, o \textit{backup} assenta em \texttt{mongodump} e nos CSV
+originais, e a monitorização com \texttt{collStats} e \texttt{explain} identificou
+a consulta de pares como o principal ponto de degradação. A fase seguinte
+responde com coleções pré-agregadas, distribuição por estação e leitura de
+secundários.

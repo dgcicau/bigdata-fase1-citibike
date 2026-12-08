@@ -1,0 +1,23 @@
+# Dados volumosos (não versionados)
+citibike-audit/data/
+instacart-audit/data/
+
+# Artefactos de compilação LaTeX
+Relatorio_fase1/*.aux
+Relatorio_fase1/*.log
+Relatorio_fase1/*.out
+Relatorio_fase1/*.toc
+Relatorio_fase1/*.lof
+Relatorio_fase1/*.lot
+Relatorio_fase1/*.fls
+Relatorio_fase1/*.fdb_latexmk
+Relatorio_fase1/*.bcf
+Relatorio_fase1/*.run.xml
+Relatorio_fase1/*.blg
+Relatorio_fase1/*.bbl
+Relatorio_fase1/*.synctex.gz
+
+# Sistema e Python
+.DS_Store
+__pycache__/
+*.pyc

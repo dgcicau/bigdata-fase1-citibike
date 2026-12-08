@@ -1,0 +1,59 @@
+\chapter{Introdução}
+\label{cap:intro}
+
+\section{Enquadramento e motivação}
+\label{sec:enquadramento}
+
+Os sistemas de bicicletas partilhadas produzem, todos os dias, um rasto digital
+denso: cada recolha e cada devolução é um evento com instante, local, equipamento
+e tipo de utilizador. Em cidades grandes, esse rasto cresce depressa. O Citi
+Bike, operado em Nova Iorque pela Lyft/Motivate, publica mensalmente o registo
+completo das viagens e mantém um \textit{feed} em tempo real, segundo a
+especificação GBFS, com a informação e o estado de cada estação
+\parencite{citibike2025,gbfs2023}.
+
+A motivação vem de um problema operacional concreto: um sistema de bicicletas
+partilhadas vive ou morre pela distribuição de bicicletas e de docas. Se uma
+estação fica vazia numa zona residencial às 8h e cheia numa zona de escritórios à
+mesma hora, há procura não satisfeita e bicicletas bloqueadas. Perceber estes
+padrões exige analisar milhões de viagens em conjunto com o estado das estações
+--- um problema que não cabe confortavelmente numa base de dados relacional de um
+só servidor.
+
+\section{Problema e objetivos}
+\label{sec:problema}
+
+O problema pode enunciar-se assim: \emph{como armazenar, modelar e explorar seis
+meses de viagens reais de um sistema de bicicletas partilhadas, com geometria e
+com uma dimensão de estado que muda a cada minuto, garantindo consultas
+analíticas eficientes?}
+
+Para o responder, definiram-se cinco objetivos: caracterizar os dados segundo as
+dimensões do Big Data (Volume, Velocidade, Variedade, Veracidade e Valor);
+selecionar e justificar o modelo NoSQL mais adequado; implementar a base de dados
+em MongoDB, incluindo carga, índices, CRUD e agregações; definir uma arquitetura
+distribuída fundamentada em CAP e BASE; e medir o desempenho e discutir a
+escalabilidade da solução.
+
+\section{Âmbito}
+\label{sec:ambito}
+
+O estudo cobre as viagens realizadas entre 1 de janeiro e 30 de junho de 2025
+(181 dias), num total de 20.133.497 registos distribuídos por 24 ficheiros CSV
+(3.929,2 MB) e os quatro \textit{feeds} GBFS do sistema. Todos os dados são reais
+e públicos; não foi gerado qualquer dado sintético. Os ficheiros mensais incluem
+207 viagens iniciadas em 2024-12-30 e 2024-12-31, mantidas para não perder
+registos. As ferramentas utilizadas foram DuckDB 2.0.1, Python 3.14, pymongo
+4.20.2 e MongoDB 8.0.38.
+
+\section{Estrutura do documento}
+\label{sec:estrutura}
+
+O Capítulo~\ref{cap:caracterizacao} caracteriza os dados e apresenta a
+arquitetura. O Capítulo~\ref{cap:modelo} compara os modelos NoSQL e justifica o
+modelo documental. O Capítulo~\ref{cap:implementacao} descreve a implementação,
+a carga, os índices, o CRUD, as consultas e o desempenho. O
+Capítulo~\ref{cap:arquitetura} define a arquitetura distribuída e fundamenta-a com
+CAP e BASE. O Capítulo~\ref{cap:conclusoes} apresenta as conclusões e o trabalho
+futuro, e o Apêndice~\ref{ap:ia} contém a declaração de uso de inteligência
+artificial.

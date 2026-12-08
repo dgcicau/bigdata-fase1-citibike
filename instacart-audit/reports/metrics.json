@@ -1,0 +1,972 @@
+{
+  "files": [
+    {
+      "file": "orders.csv",
+      "rows": 3421083,
+      "bytes": 108968645,
+      "mb": 109.0
+    },
+    {
+      "file": "order_products__prior.csv",
+      "rows": 32434489,
+      "bytes": 577550706,
+      "mb": 577.6
+    },
+    {
+      "file": "order_products__train.csv",
+      "rows": 1384617,
+      "bytes": 24680147,
+      "mb": 24.7
+    },
+    {
+      "file": "products.csv",
+      "rows": 49688,
+      "bytes": 2166953,
+      "mb": 2.2
+    },
+    {
+      "file": "aisles.csv",
+      "rows": 134,
+      "bytes": 2603,
+      "mb": 0.0
+    },
+    {
+      "file": "departments.csv",
+      "rows": 21,
+      "bytes": 270,
+      "mb": 0.0
+    }
+  ],
+  "total_rows": 37290032,
+  "total_mb": 713.4,
+  "orders": {
+    "rows": 3421083,
+    "unique_orders": 3421083,
+    "unique_users": 206209,
+    "duplicate_order_ids": 0
+  },
+  "eval_set": [
+    {
+      "eval_set": "prior",
+      "orders": 3214874
+    },
+    {
+      "eval_set": "test",
+      "orders": 75000
+    },
+    {
+      "eval_set": "train",
+      "orders": 131209
+    }
+  ],
+  "orders_per_user": {
+    "users": 206209.0,
+    "min": 4.0,
+    "max": 100.0,
+    "avg": 16.59,
+    "median": 10.0,
+    "p95": 52.0,
+    "p99": 89.0
+  },
+  "orders_per_user_buckets": [
+    {
+      "bucket": "4-5",
+      "users": 43576
+    },
+    {
+      "bucket": "6-10",
+      "users": 60937
+    },
+    {
+      "bucket": "11-20",
+      "users": 50965
+    },
+    {
+      "bucket": "21-50",
+      "users": 39821
+    },
+    {
+      "bucket": "51-100",
+      "users": 10910
+    }
+  ],
+  "order_number": {
+    "min": 1,
+    "max": 100
+  },
+  "order_number_consistency": {
+    "users": 206209,
+    "max_equals_count": 206209,
+    "min_is_1": 206209,
+    "bad": 0
+  },
+  "order_hour": [
+    {
+      "hour_of_day": 0,
+      "orders": 22758
+    },
+    {
+      "hour_of_day": 1,
+      "orders": 12398
+    },
+    {
+      "hour_of_day": 2,
+      "orders": 7539
+    },
+    {
+      "hour_of_day": 3,
+      "orders": 5474
+    },
+    {
+      "hour_of_day": 4,
+      "orders": 5527
+    },
+    {
+      "hour_of_day": 5,
+      "orders": 9569
+    },
+    {
+      "hour_of_day": 6,
+      "orders": 30529
+    },
+    {
+      "hour_of_day": 7,
+      "orders": 91868
+    },
+    {
+      "hour_of_day": 8,
+      "orders": 178201
+    },
+    {
+      "hour_of_day": 9,
+      "orders": 257812
+    },
+    {
+      "hour_of_day": 10,
+      "orders": 288418
+    },
+    {
+      "hour_of_day": 11,
+      "orders": 284728
+    },
+    {
+      "hour_of_day": 12,
+      "orders": 272841
+    },
+    {
+      "hour_of_day": 13,
+      "orders": 277999
+    },
+    {
+      "hour_of_day": 14,
+      "orders": 283042
+    },
+    {
+      "hour_of_day": 15,
+      "orders": 283639
+    },
+    {
+      "hour_of_day": 16,
+      "orders": 272553
+    },
+    {
+      "hour_of_day": 17,
+      "orders": 228795
+    },
+    {
+      "hour_of_day": 18,
+      "orders": 182912
+    },
+    {
+      "hour_of_day": 19,
+      "orders": 140569
+    },
+    {
+      "hour_of_day": 20,
+      "orders": 104292
+    },
+    {
+      "hour_of_day": 21,
+      "orders": 78109
+    },
+    {
+      "hour_of_day": 22,
+      "orders": 61468
+    },
+    {
+      "hour_of_day": 23,
+      "orders": 40043
+    }
+  ],
+  "order_dow": [
+    {
+      "order_dow": 0,
+      "orders": 600905
+    },
+    {
+      "order_dow": 1,
+      "orders": 587478
+    },
+    {
+      "order_dow": 2,
+      "orders": 467260
+    },
+    {
+      "order_dow": 3,
+      "orders": 436972
+    },
+    {
+      "order_dow": 4,
+      "orders": 426339
+    },
+    {
+      "order_dow": 5,
+      "orders": 453368
+    },
+    {
+      "order_dow": 6,
+      "orders": 448761
+    }
+  ],
+  "days_since_prior_order": {
+    "n": 3421083.0,
+    "nulls": 206209.0,
+    "nulls_not_first": 0.0,
+    "first_nonnull": 0.0,
+    "min": 0.0,
+    "max": 30.0,
+    "avg": 11.11,
+    "median": 7.0,
+    "cap30": 369323.0
+  },
+  "eval_set_last_order": [
+    {
+      "eval_set": "prior",
+      "n": 3214874,
+      "is_last": 0,
+      "not_last": 3214874
+    },
+    {
+      "eval_set": "test",
+      "n": 75000,
+      "is_last": 75000,
+      "not_last": 0
+    },
+    {
+      "eval_set": "train",
+      "n": 131209,
+      "is_last": 131209,
+      "not_last": 0
+    }
+  ],
+  "user_train_test_split": [
+    {
+      "train": 1,
+      "test": 0,
+      "users": 131209
+    },
+    {
+      "train": 0,
+      "test": 1,
+      "users": 75000
+    }
+  ],
+  "items": {
+    "prior_rows": 32434489,
+    "train_rows": 1384617,
+    "prior_unique_orders": 3214874,
+    "train_unique_orders": 131209,
+    "prior_unique_products": 49677,
+    "train_unique_products": 39123,
+    "duplicate_pairs_prior": 0,
+    "duplicate_pairs_train": 0
+  },
+  "reordered_prior": [
+    {
+      "reordered": 0,
+      "items": 13307953,
+      "pct": 41.03
+    },
+    {
+      "reordered": 1,
+      "items": 19126536,
+      "pct": 58.97
+    }
+  ],
+  "items_per_order": {
+    "orders": 3346083.0,
+    "min": 1.0,
+    "max": 145.0,
+    "avg": 10.11,
+    "median": 8.0,
+    "p95": 25.0,
+    "p99": 35.0
+  },
+  "basket_buckets": [
+    {
+      "bucket": "1",
+      "orders": 163593
+    },
+    {
+      "bucket": "2-5",
+      "orders": 876945
+    },
+    {
+      "bucket": "6-10",
+      "orders": 1039954
+    },
+    {
+      "bucket": "11-20",
+      "orders": 947742
+    },
+    {
+      "bucket": "21-50",
+      "orders": 314606
+    },
+    {
+      "bucket": "51+",
+      "orders": 3243
+    }
+  ],
+  "add_to_cart": {
+    "orders": 3214874,
+    "max_ne_n": 0,
+    "dup_positions": 0,
+    "with_nulls": 0,
+    "with_lt1": 0,
+    "max_pos": 145
+  },
+  "first_order_reordered": [
+    {
+      "order_number": 1,
+      "reordered": 0,
+      "n": 2078068
+    }
+  ],
+  "reorder_by_position": [
+    {
+      "bucket": "1-5",
+      "items": 14250264,
+      "reorder_pct": 65.5
+    },
+    {
+      "bucket": "6-10",
+      "items": 8906662,
+      "reorder_pct": 57.7
+    },
+    {
+      "bucket": "11-20",
+      "items": 7130303,
+      "reorder_pct": 51.5
+    },
+    {
+      "bucket": "21+",
+      "items": 2147260,
+      "reorder_pct": 45.2
+    }
+  ],
+  "products": {
+    "products": 49688,
+    "ids": 49688,
+    "names": 49688,
+    "dup_names": 0,
+    "empty_names": 0
+  },
+  "aisles": {
+    "count": 134,
+    "empty_names": 0
+  },
+  "departments": {
+    "count": 21,
+    "empty_names": 0
+  },
+  "products_by_department": [
+    {
+      "department": "personal care",
+      "products": 6563
+    },
+    {
+      "department": "snacks",
+      "products": 6264
+    },
+    {
+      "department": "pantry",
+      "products": 5371
+    },
+    {
+      "department": "beverages",
+      "products": 4365
+    },
+    {
+      "department": "frozen",
+      "products": 4007
+    },
+    {
+      "department": "dairy eggs",
+      "products": 3449
+    },
+    {
+      "department": "household",
+      "products": 3085
+    },
+    {
+      "department": "canned goods",
+      "products": 2092
+    },
+    {
+      "department": "dry goods pasta",
+      "products": 1858
+    },
+    {
+      "department": "produce",
+      "products": 1684
+    },
+    {
+      "department": "bakery",
+      "products": 1516
+    },
+    {
+      "department": "deli",
+      "products": 1322
+    },
+    {
+      "department": "missing",
+      "products": 1258
+    },
+    {
+      "department": "international",
+      "products": 1139
+    },
+    {
+      "department": "breakfast",
+      "products": 1115
+    },
+    {
+      "department": "babies",
+      "products": 1081
+    },
+    {
+      "department": "alcohol",
+      "products": 1054
+    },
+    {
+      "department": "pets",
+      "products": 972
+    },
+    {
+      "department": "meat seafood",
+      "products": 907
+    },
+    {
+      "department": "other",
+      "products": 548
+    },
+    {
+      "department": "bulk",
+      "products": 38
+    }
+  ],
+  "missing_category": {
+    "products_missing_department": 1258,
+    "products_missing_aisle": 1258
+  },
+  "never_ordered": [
+    {
+      "product_id": 46625,
+      "product_name": "Single Barrel Kentucky Straight Bourbon Whiskey",
+      "aisle": "refrigerated",
+      "department": "beverages"
+    },
+    {
+      "product_id": 7045,
+      "product_name": "Unpeeled Apricot Halves in Heavy Syrup",
+      "aisle": "spreads",
+      "department": "pantry"
+    },
+    {
+      "product_id": 3630,
+      "product_name": "Protein Granola Apple Crisp",
+      "aisle": "granola",
+      "department": "breakfast"
+    }
+  ],
+  "top_products": [
+    {
+      "product_name": "Banana",
+      "orders": 472565,
+      "reorder_pct": 84.4
+    },
+    {
+      "product_name": "Bag of Organic Bananas",
+      "orders": 379450,
+      "reorder_pct": 83.3
+    },
+    {
+      "product_name": "Organic Strawberries",
+      "orders": 264683,
+      "reorder_pct": 77.8
+    },
+    {
+      "product_name": "Organic Baby Spinach",
+      "orders": 241921,
+      "reorder_pct": 77.3
+    },
+    {
+      "product_name": "Organic Hass Avocado",
+      "orders": 213584,
+      "reorder_pct": 79.7
+    },
+    {
+      "product_name": "Organic Avocado",
+      "orders": 176815,
+      "reorder_pct": 75.8
+    },
+    {
+      "product_name": "Large Lemon",
+      "orders": 152657,
+      "reorder_pct": 69.6
+    },
+    {
+      "product_name": "Strawberries",
+      "orders": 142951,
+      "reorder_pct": 69.8
+    },
+    {
+      "product_name": "Limes",
+      "orders": 140627,
+      "reorder_pct": 68.1
+    },
+    {
+      "product_name": "Organic Whole Milk",
+      "orders": 137905,
+      "reorder_pct": 83.0
+    },
+    {
+      "product_name": "Organic Raspberries",
+      "orders": 137057,
+      "reorder_pct": 76.9
+    },
+    {
+      "product_name": "Organic Yellow Onion",
+      "orders": 113426,
+      "reorder_pct": 69.7
+    },
+    {
+      "product_name": "Organic Garlic",
+      "orders": 109778,
+      "reorder_pct": 68.0
+    },
+    {
+      "product_name": "Organic Zucchini",
+      "orders": 104823,
+      "reorder_pct": 68.8
+    },
+    {
+      "product_name": "Organic Blueberries",
+      "orders": 100060,
+      "reorder_pct": 62.9
+    },
+    {
+      "product_name": "Cucumber Kirby",
+      "orders": 97315,
+      "reorder_pct": 69.2
+    },
+    {
+      "product_name": "Organic Fuji Apple",
+      "orders": 89632,
+      "reorder_pct": 71.2
+    },
+    {
+      "product_name": "Organic Lemon",
+      "orders": 87746,
+      "reorder_pct": 69.0
+    },
+    {
+      "product_name": "Apple Honeycrisp Organic",
+      "orders": 85020,
+      "reorder_pct": 73.5
+    },
+    {
+      "product_name": "Organic Grape Tomatoes",
+      "orders": 84255,
+      "reorder_pct": 65.6
+    }
+  ],
+  "top_departments": [
+    {
+      "department": "produce",
+      "items": 9479291,
+      "products": 1684
+    },
+    {
+      "department": "dairy eggs",
+      "items": 5414016,
+      "products": 3448
+    },
+    {
+      "department": "snacks",
+      "items": 2887550,
+      "products": 6263
+    },
+    {
+      "department": "beverages",
+      "items": 2690129,
+      "products": 4363
+    },
+    {
+      "department": "frozen",
+      "items": 2236432,
+      "products": 4007
+    },
+    {
+      "department": "pantry",
+      "items": 1875577,
+      "products": 5370
+    },
+    {
+      "department": "bakery",
+      "items": 1176787,
+      "products": 1516
+    },
+    {
+      "department": "canned goods",
+      "items": 1068058,
+      "products": 2092
+    },
+    {
+      "department": "deli",
+      "items": 1051249,
+      "products": 1322
+    },
+    {
+      "department": "dry goods pasta",
+      "items": 866627,
+      "products": 1858
+    },
+    {
+      "department": "household",
+      "items": 738666,
+      "products": 3083
+    },
+    {
+      "department": "breakfast",
+      "items": 709569,
+      "products": 1114
+    },
+    {
+      "department": "meat seafood",
+      "items": 708931,
+      "products": 907
+    },
+    {
+      "department": "personal care",
+      "items": 447123,
+      "products": 6563
+    },
+    {
+      "department": "babies",
+      "items": 423802,
+      "products": 1081
+    },
+    {
+      "department": "international",
+      "items": 269253,
+      "products": 1139
+    },
+    {
+      "department": "alcohol",
+      "items": 153696,
+      "products": 1054
+    },
+    {
+      "department": "pets",
+      "items": 97724,
+      "products": 972
+    },
+    {
+      "department": "missing",
+      "items": 69145,
+      "products": 1255
+    },
+    {
+      "department": "other",
+      "items": 36291,
+      "products": 548
+    },
+    {
+      "department": "bulk",
+      "items": 34573,
+      "products": 38
+    }
+  ],
+  "reorder_by_department": [
+    {
+      "department": "produce",
+      "items": 9479291,
+      "reorder_pct": 65.0
+    },
+    {
+      "department": "dairy eggs",
+      "items": 5414016,
+      "reorder_pct": 67.0
+    },
+    {
+      "department": "snacks",
+      "items": 2887550,
+      "reorder_pct": 57.4
+    },
+    {
+      "department": "beverages",
+      "items": 2690129,
+      "reorder_pct": 65.3
+    },
+    {
+      "department": "frozen",
+      "items": 2236432,
+      "reorder_pct": 54.2
+    },
+    {
+      "department": "pantry",
+      "items": 1875577,
+      "reorder_pct": 34.7
+    },
+    {
+      "department": "bakery",
+      "items": 1176787,
+      "reorder_pct": 62.8
+    },
+    {
+      "department": "canned goods",
+      "items": 1068058,
+      "reorder_pct": 45.7
+    },
+    {
+      "department": "deli",
+      "items": 1051249,
+      "reorder_pct": 60.8
+    },
+    {
+      "department": "dry goods pasta",
+      "items": 866627,
+      "reorder_pct": 46.1
+    },
+    {
+      "department": "household",
+      "items": 738666,
+      "reorder_pct": 40.2
+    },
+    {
+      "department": "breakfast",
+      "items": 709569,
+      "reorder_pct": 56.1
+    },
+    {
+      "department": "meat seafood",
+      "items": 708931,
+      "reorder_pct": 56.8
+    },
+    {
+      "department": "personal care",
+      "items": 447123,
+      "reorder_pct": 32.1
+    },
+    {
+      "department": "babies",
+      "items": 423802,
+      "reorder_pct": 57.9
+    },
+    {
+      "department": "international",
+      "items": 269253,
+      "reorder_pct": 36.9
+    },
+    {
+      "department": "alcohol",
+      "items": 153696,
+      "reorder_pct": 57.0
+    },
+    {
+      "department": "pets",
+      "items": 97724,
+      "reorder_pct": 60.1
+    },
+    {
+      "department": "missing",
+      "items": 69145,
+      "reorder_pct": 39.6
+    },
+    {
+      "department": "other",
+      "items": 36291,
+      "reorder_pct": 40.8
+    },
+    {
+      "department": "bulk",
+      "items": 34573,
+      "reorder_pct": 57.7
+    }
+  ],
+  "product_coverage": {
+    "products": 49677,
+    "ge1000": 5058,
+    "ge10000": 492,
+    "max_orders": 472565
+  },
+  "product_long_tail": {
+    "products": 49677,
+    "products_for_80pct": 4538
+  },
+  "user_concentration": {
+    "top1_pct": 5.9,
+    "top10_pct": 34.6
+  },
+  "top_pairs": [
+    {
+      "p1_name": "Bag of Organic Bananas",
+      "p2_name": "Organic Hass Avocado",
+      "orders": 62341
+    },
+    {
+      "p1_name": "Bag of Organic Bananas",
+      "p2_name": "Organic Strawberries",
+      "orders": 61628
+    },
+    {
+      "p1_name": "Organic Strawberries",
+      "p2_name": "Banana",
+      "orders": 56156
+    },
+    {
+      "p1_name": "Banana",
+      "p2_name": "Organic Avocado",
+      "orders": 53395
+    },
+    {
+      "p1_name": "Organic Baby Spinach",
+      "p2_name": "Banana",
+      "orders": 51395
+    },
+    {
+      "p1_name": "Bag of Organic Bananas",
+      "p2_name": "Organic Baby Spinach",
+      "orders": 50372
+    },
+    {
+      "p1_name": "Strawberries",
+      "p2_name": "Banana",
+      "orders": 41232
+    },
+    {
+      "p1_name": "Banana",
+      "p2_name": "Large Lemon",
+      "orders": 40880
+    },
+    {
+      "p1_name": "Organic Strawberries",
+      "p2_name": "Organic Hass Avocado",
+      "orders": 40794
+    },
+    {
+      "p1_name": "Bag of Organic Bananas",
+      "p2_name": "Organic Raspberries",
+      "orders": 40503
+    },
+    {
+      "p1_name": "Organic Strawberries",
+      "p2_name": "Organic Baby Spinach",
+      "orders": 38134
+    },
+    {
+      "p1_name": "Organic Baby Spinach",
+      "p2_name": "Organic Hass Avocado",
+      "orders": 34901
+    },
+    {
+      "p1_name": "Banana",
+      "p2_name": "Organic Fuji Apple",
+      "orders": 33943
+    },
+    {
+      "p1_name": "Organic Strawberries",
+      "p2_name": "Organic Raspberries",
+      "orders": 33863
+    },
+    {
+      "p1_name": "Banana",
+      "p2_name": "Cucumber Kirby",
+      "orders": 32097
+    },
+    {
+      "p1_name": "Banana",
+      "p2_name": "Limes",
+      "orders": 31772
+    },
+    {
+      "p1_name": "Banana",
+      "p2_name": "Organic Whole Milk",
+      "orders": 31641
+    },
+    {
+      "p1_name": "Banana",
+      "p2_name": "Organic Hass Avocado",
+      "orders": 31222
+    },
+    {
+      "p1_name": "Organic Baby Spinach",
+      "p2_name": "Organic Avocado",
+      "orders": 30889
+    },
+    {
+      "p1_name": "Banana",
+      "p2_name": "Honeycrisp Apple",
+      "orders": 28408
+    }
+  ],
+  "integrity": {
+    "prior_orphan_orders": 0,
+    "train_orphan_orders": 0,
+    "prior_orphan_products": 0,
+    "train_orphan_products": 0,
+    "product_bad_aisle": 0,
+    "product_bad_dept": 0,
+    "prior_train_overlap": 0,
+    "train_items_also_in_prior": 0
+  },
+  "items_by_eval_set": [
+    {
+      "eval_set": "prior",
+      "orders": 3214874,
+      "with_items": 3214874,
+      "without_items": 0
+    },
+    {
+      "eval_set": "test",
+      "orders": 75000,
+      "with_items": 0,
+      "without_items": 75000
+    },
+    {
+      "eval_set": "train",
+      "orders": 131209,
+      "with_items": 131209,
+      "without_items": 0
+    }
+  ],
+  "bson": {
+    "sample_orders": 10000,
+    "avg_bytes": 792.9,
+    "median_bytes": 659.0,
+    "p95_bytes": 1728,
+    "p99_bytes": 2295,
+    "max_bytes": 4374,
+    "min_bytes": 217,
+    "estimated_gb_orders_with_items": 2.65,
+    "estimated_gb_all_orders": 2.71,
+    "max_items_order": {
+      "order_id": 1564244,
+      "items": 145,
+      "bytes": 9333,
+      "below_16mb": true
+    }
+  }
+}

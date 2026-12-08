@@ -1,0 +1,397 @@
+== Contagens ==
+{
+  orders: 195603,
+  products: 49688,
+  users: 104017
+}
+
+## Tamanho dos documentos (bytes) (631 ms)
+[
+  {
+    _id: null,
+    avg_bytes: 793.2751900533223,
+    min_bytes: 217,
+    max_bytes: 7349,
+    avg_items: 10.126726072708497,
+    max_items: 114
+  }
+]
+
+## Top 10 produtos por número de encomendas (1348 ms)
+[
+  {
+    orders: 28677,
+    product: 'Banana'
+  },
+  {
+    orders: 23394,
+    product: 'Bag of Organic Bananas'
+  },
+  {
+    orders: 16114,
+    product: 'Organic Strawberries'
+  },
+  {
+    orders: 14749,
+    product: 'Organic Baby Spinach'
+  },
+  {
+    orders: 12891,
+    product: 'Organic Hass Avocado'
+  },
+  {
+    orders: 10678,
+    product: 'Organic Avocado'
+  },
+  {
+    orders: 9379,
+    product: 'Large Lemon'
+  },
+  {
+    orders: 8753,
+    product: 'Strawberries'
+  },
+  {
+    orders: 8650,
+    product: 'Limes'
+  },
+  {
+    orders: 8324,
+    product: 'Organic Raspberries'
+  }
+]
+
+## Tamanho médio do cabaz (486 ms)
+[
+  {
+    _id: null,
+    avg_items: 10.126726072708497
+  }
+]
+
+## Taxa de recompra por departamento (106240 ms)
+[
+  {
+    items: 578707,
+    department: 'produce',
+    reorder_pct: 65
+  },
+  {
+    items: 330050,
+    department: 'dairy eggs',
+    reorder_pct: 66.9
+  },
+  {
+    items: 175938,
+    department: 'snacks',
+    reorder_pct: 57.4
+  },
+  {
+    items: 164278,
+    department: 'beverages',
+    reorder_pct: 65.4
+  },
+  {
+    items: 136746,
+    department: 'frozen',
+    reorder_pct: 54
+  },
+  {
+    items: 114133,
+    department: 'pantry',
+    reorder_pct: 34.8
+  },
+  {
+    items: 71641,
+    department: 'bakery',
+    reorder_pct: 62.7
+  },
+  {
+    items: 64821,
+    department: 'canned goods',
+    reorder_pct: 45.9
+  },
+  {
+    items: 64252,
+    department: 'deli',
+    reorder_pct: 61
+  },
+  {
+    items: 52765,
+    department: 'dry goods pasta',
+    reorder_pct: 46.3
+  },
+  {
+    items: 45383,
+    department: 'household',
+    reorder_pct: 40.4
+  },
+  {
+    items: 43662,
+    department: 'meat seafood',
+    reorder_pct: 56.3
+  },
+  {
+    items: 43230,
+    department: 'breakfast',
+    reorder_pct: 56.1
+  },
+  {
+    items: 27768,
+    department: 'personal care',
+    reorder_pct: 32.4
+  },
+  {
+    items: 25828,
+    department: 'babies',
+    reorder_pct: 58.7
+  },
+  {
+    items: 16667,
+    department: 'international',
+    reorder_pct: 37
+  },
+  {
+    items: 9783,
+    department: 'alcohol',
+    reorder_pct: 56.5
+  },
+  {
+    items: 6114,
+    department: 'pets',
+    reorder_pct: 60.5
+  },
+  {
+    items: 4614,
+    department: 'missing',
+    reorder_pct: 38.4
+  },
+  {
+    items: 2319,
+    department: 'other',
+    reorder_pct: 41
+  },
+  {
+    items: 2119,
+    department: 'bulk',
+    reorder_pct: 59.6
+  }
+]
+
+## Encomendas por hora do dia (106 ms)
+[
+  {
+    _id: 0,
+    orders: 1269
+  },
+  {
+    _id: 1,
+    orders: 738
+  },
+  {
+    _id: 2,
+    orders: 390
+  },
+  {
+    _id: 3,
+    orders: 351
+  },
+  {
+    _id: 4,
+    orders: 308
+  },
+  {
+    _id: 5,
+    orders: 588
+  },
+  {
+    _id: 6,
+    orders: 1732
+  },
+  {
+    _id: 7,
+    orders: 5265
+  },
+  {
+    _id: 8,
+    orders: 10187
+  },
+  {
+    _id: 9,
+    orders: 14816
+  },
+  {
+    _id: 10,
+    orders: 16526
+  },
+  {
+    _id: 11,
+    orders: 16369
+  },
+  {
+    _id: 12,
+    orders: 15440
+  },
+  {
+    _id: 13,
+    orders: 15891
+  },
+  {
+    _id: 14,
+    orders: 16071
+  },
+  {
+    _id: 15,
+    orders: 16198
+  },
+  {
+    _id: 16,
+    orders: 15709
+  },
+  {
+    _id: 17,
+    orders: 13096
+  },
+  {
+    _id: 18,
+    orders: 10439
+  },
+  {
+    _id: 19,
+    orders: 7966
+  },
+  {
+    _id: 20,
+    orders: 5952
+  },
+  {
+    _id: 21,
+    orders: 4467
+  },
+  {
+    _id: 22,
+    orders: 3481
+  },
+  {
+    _id: 23,
+    orders: 2354
+  }
+]
+
+## Encomendas por dia da semana (100 ms)
+[
+  {
+    _id: 0,
+    orders: 34517
+  },
+  {
+    _id: 1,
+    orders: 33389
+  },
+  {
+    _id: 2,
+    orders: 26759
+  },
+  {
+    _id: 3,
+    orders: 24844
+  },
+  {
+    _id: 4,
+    orders: 24545
+  },
+  {
+    _id: 5,
+    orders: 26018
+  },
+  {
+    _id: 6,
+    orders: 25531
+  }
+]
+
+## Distribuição de encomendas por utilizador (236 ms)
+[
+  {
+    _id: 4,
+    users: 8137
+  },
+  {
+    _id: 6,
+    users: 3005
+  },
+  {
+    _id: 11,
+    users: 83
+  },
+  {
+    _id: 'other',
+    users: 92792
+  }
+]
+
+## Explain: encomendas de um utilizador (7 ms)
+{
+  executionSuccess: true,
+  nReturned: 13,
+  executionTimeMillis: 0,
+  totalKeysExamined: 13,
+  totalDocsExamined: 13,
+  executionStages: {
+    isCached: false,
+    stage: 'FETCH',
+    nReturned: 13,
+    executionTimeMillisEstimate: 0,
+    works: 14,
+    advanced: 13,
+    needTime: 0,
+    needYield: 0,
+    saveState: 0,
+    restoreState: 0,
+    isEOF: 1,
+    docsExamined: 13,
+    alreadyHasObj: 0,
+    inputStage: {
+      stage: 'IXSCAN',
+      nReturned: 13,
+      executionTimeMillisEstimate: 0,
+      works: 14,
+      advanced: 13,
+      needTime: 0,
+      needYield: 0,
+      saveState: 0,
+      restoreState: 0,
+      isEOF: 1,
+      keyPattern: {
+        user_id: 1
+      },
+      indexName: 'user_id_1',
+      isMultiKey: false,
+      multiKeyPaths: {
+        user_id: []
+      },
+      isUnique: false,
+      isSparse: false,
+      isPartial: false,
+      indexVersion: 2,
+      direction: 'forward',
+      indexBounds: {
+        user_id: [
+          '[31087, 31087]'
+        ]
+      },
+      keysExamined: 13,
+      seeks: 1,
+      dupsTested: 0,
+      dupsDropped: 0
+    }
+  }
+}
+
+## CRUD de teste (254 ms)
+{
+  inserted_items: 1,
+  updated_items: 2,
+  updated_hour: 11,
+  deleted: 1
+}

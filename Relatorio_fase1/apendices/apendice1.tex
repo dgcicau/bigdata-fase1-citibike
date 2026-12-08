@@ -1,0 +1,56 @@
+\chapter{Declaração de uso de inteligência artificial}
+\label{ap:ia}
+
+\section{Ferramentas utilizadas}
+\label{sec:ia-ferramentas}
+
+Foi utilizada a ferramenta \emph{OpenCode}, um agente de linha de comandos
+baseado no modelo \emph{DeepSeek V4.1 Flash}, como apoio à análise, à
+implementação e à redação. Não foram submetidos à ferramenta dados pessoais,
+investigação não publicada ou documentos confidenciais.
+
+\section{Tarefas apoiadas e prompts}
+\label{sec:ia-tarefas}
+
+A Tabela~\ref{tab:ia} identifica as tarefas em que houve apoio. Os excertos dos
+prompts devem ser transcritos literalmente a partir do registo real de
+utilização; até essa confirmação, ficam assinalados como campos a preencher.
+
+\begin{table}[!htb]
+\caption{Tarefas apoiadas por inteligência artificial e respetivos prompts}
+\label{tab:ia}
+\begin{tabular}{p{3.6cm} p{10.2cm}}
+\hline\hline
+Tarefa & Excerto do prompt \\ [0.5ex]
+\hline
+Seleção do conjunto de dados & <<prompt real 1>> \\
+Modelação documental & <<prompt real 2>> \\
+Tutoria & <<prompt real 3>> \\
+Auditoria dos dados & <<prompt real 4>> \\
+Indexação & <<prompt real 5>> \\
+CAP e BASE & <<prompt real 6>> \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Verificação humana}
+\label{sec:ia-verificacao}
+
+Todo o conteúdo foi verificado antes de ser incluído no relatório:
+
+\begin{itemize}
+    \item o código foi executado localmente e os resultados foram obtidos a
+    partir da base de dados real, não de valores fornecidos pela ferramenta;
+    \item as métricas apresentadas são produzidas pelos \textit{scripts}
+    \texttt{audit.py}, \texttt{load\_mongo.py} e \texttt{queries.js}, que
+    acompanham o trabalho;
+    \item as decisões de modelação foram confrontadas com o manual do MongoDB
+    \parencite{mongodb2025} e com a literatura sobre sistemas distribuídos
+    \parencite{kleppmann2017,brewer2012,pritchett2008};
+    \item os valores numéricos foram recalculados e comparados entre a auditoria
+    em DuckDB e as estatísticas do MongoDB.
+\end{itemize}
+
+\textit{[A preencher: link com as versões intermédias, o registo de decisões e a
+forma como o \textit{feedback} foi incorporado, conforme exigido pelas regras de
+utilização de inteligência artificial da unidade curricular.]}

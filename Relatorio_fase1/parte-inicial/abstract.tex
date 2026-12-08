@@ -1,0 +1,19 @@
+\tituloPretextual{Abstract}
+
+This report describes the first phase of a MongoDB-based data storage,
+processing and exploration solution applied to New York City's Citi Bike
+bike-sharing system. The dataset comprises 20,133,497 trips made between January
+and June 2025, totalling 3.9 GB in CSV format, complemented by the GBFS station
+information and station status feeds. The work characterises the data according
+to the Big Data dimensions, justifies the choice of the document model and
+presents the implementation of four collections, seven indexes on the trips
+collection, CRUD operations and twelve aggregation queries, including
+geospatial queries. Results show a
+load rate of 21,580 documents per second, 10.05 GB of data and gains between 111
+and 1,511 times for indexed queries compared with a collection scan. The
+distributed architecture planned for the second phase is also discussed in the
+light of the CAP theorem and BASE properties.
+
+~\\
+\textbf{Keywords}: MongoDB, NoSQL, Big Data, document modelling, Citi Bike,
+aggregation, geospatial, CAP, BASE.

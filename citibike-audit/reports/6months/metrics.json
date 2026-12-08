@@ -1,0 +1,2115 @@
+{
+  "files": [
+    {
+      "file": "202501-citibike-tripdata_1.csv",
+      "rows": 1000000,
+      "bytes": 195009639,
+      "mb": 195.0
+    },
+    {
+      "file": "202501-citibike-tripdata_2.csv",
+      "rows": 1000000,
+      "bytes": 194993655,
+      "mb": 195.0
+    },
+    {
+      "file": "202501-citibike-tripdata_3.csv",
+      "rows": 124475,
+      "bytes": 24209588,
+      "mb": 24.2
+    },
+    {
+      "file": "202502-citibike-tripdata_1.csv",
+      "rows": 1000000,
+      "bytes": 194948428,
+      "mb": 194.9
+    },
+    {
+      "file": "202502-citibike-tripdata_2.csv",
+      "rows": 1000000,
+      "bytes": 194996994,
+      "mb": 195.0
+    },
+    {
+      "file": "202502-citibike-tripdata_3.csv",
+      "rows": 31257,
+      "bytes": 6062581,
+      "mb": 6.1
+    },
+    {
+      "file": "202503-citibike-tripdata_1.csv",
+      "rows": 1000000,
+      "bytes": 195172791,
+      "mb": 195.2
+    },
+    {
+      "file": "202503-citibike-tripdata_2.csv",
+      "rows": 1000000,
+      "bytes": 195338194,
+      "mb": 195.3
+    },
+    {
+      "file": "202503-citibike-tripdata_3.csv",
+      "rows": 1000000,
+      "bytes": 194900564,
+      "mb": 194.9
+    },
+    {
+      "file": "202503-citibike-tripdata_4.csv",
+      "rows": 168271,
+      "bytes": 32848161,
+      "mb": 32.8
+    },
+    {
+      "file": "202504-citibike-tripdata_1.csv",
+      "rows": 1000000,
+      "bytes": 195355405,
+      "mb": 195.4
+    },
+    {
+      "file": "202504-citibike-tripdata_2.csv",
+      "rows": 1000000,
+      "bytes": 195165927,
+      "mb": 195.2
+    },
+    {
+      "file": "202504-citibike-tripdata_3.csv",
+      "rows": 1000000,
+      "bytes": 195183204,
+      "mb": 195.2
+    },
+    {
+      "file": "202504-citibike-tripdata_4.csv",
+      "rows": 724596,
+      "bytes": 141543974,
+      "mb": 141.5
+    },
+    {
+      "file": "202505-citibike-tripdata_1.csv",
+      "rows": 1000000,
+      "bytes": 194910355,
+      "mb": 194.9
+    },
+    {
+      "file": "202505-citibike-tripdata_2.csv",
+      "rows": 1000000,
+      "bytes": 195701524,
+      "mb": 195.7
+    },
+    {
+      "file": "202505-citibike-tripdata_3.csv",
+      "rows": 1000000,
+      "bytes": 194785495,
+      "mb": 194.8
+    },
+    {
+      "file": "202505-citibike-tripdata_4.csv",
+      "rows": 1000000,
+      "bytes": 195431519,
+      "mb": 195.4
+    },
+    {
+      "file": "202505-citibike-tripdata_5.csv",
+      "rows": 325553,
+      "bytes": 63617041,
+      "mb": 63.6
+    },
+    {
+      "file": "202506-citibike-tripdata_1.csv",
+      "rows": 1000000,
+      "bytes": 194684816,
+      "mb": 194.7
+    },
+    {
+      "file": "202506-citibike-tripdata_2.csv",
+      "rows": 1000000,
+      "bytes": 195582904,
+      "mb": 195.6
+    },
+    {
+      "file": "202506-citibike-tripdata_3.csv",
+      "rows": 1000000,
+      "bytes": 195525210,
+      "mb": 195.5
+    },
+    {
+      "file": "202506-citibike-tripdata_4.csv",
+      "rows": 1000000,
+      "bytes": 195677574,
+      "mb": 195.7
+    },
+    {
+      "file": "202506-citibike-tripdata_5.csv",
+      "rows": 759345,
+      "bytes": 147572230,
+      "mb": 147.6
+    }
+  ],
+  "total_rows": 20133497,
+  "total_mb": 3929.2,
+  "columns": [
+    {
+      "name": "ride_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "rideable_type",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "started_at",
+      "type": "TIMESTAMP"
+    },
+    {
+      "name": "ended_at",
+      "type": "TIMESTAMP"
+    },
+    {
+      "name": "start_station_name",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "start_station_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "end_station_name",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "end_station_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "start_lat",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "start_lng",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "end_lat",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "end_lng",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "member_casual",
+      "type": "VARCHAR"
+    }
+  ],
+  "duplicates": {
+    "rows": 20133497,
+    "unique_ride_ids": 20133497,
+    "duplicate_ride_ids": 0
+  },
+  "nulls": {
+    "ride_id": 0,
+    "rideable_type": 0,
+    "started_at": 0,
+    "ended_at": 0,
+    "start_station_name": 7367,
+    "start_station_id": 7367,
+    "end_station_name": 54359,
+    "end_station_id": 56926,
+    "start_lat": 7367,
+    "start_lng": 7367,
+    "end_lat": 56814,
+    "end_lng": 56814,
+    "member_casual": 0
+  },
+  "time_range": {
+    "started_min": "2024-12-30 23:41:25.635000",
+    "started_max": "2025-06-30 23:58:25.278000",
+    "ended_min": "2025-01-01 00:00:04.075000",
+    "ended_max": "2025-06-30 23:59:57.838000"
+  },
+  "duration": {
+    "n": 20133497.0,
+    "min": 16.0,
+    "max": 877764.0,
+    "avg": 738.6,
+    "median": 506.0,
+    "p95": 1881.0,
+    "p99": 3355.0,
+    "negative": 0.0,
+    "zero": 0.0,
+    "lt60": 1.0,
+    "gt1h": 167223.0,
+    "gt24h": 3820.0
+  },
+  "monthly": [
+    {
+      "month_key": "2024-12",
+      "trips": 207
+    },
+    {
+      "month_key": "2025-01",
+      "trips": 2124541
+    },
+    {
+      "month_key": "2025-02",
+      "trips": 2031394
+    },
+    {
+      "month_key": "2025-03",
+      "trips": 3167962
+    },
+    {
+      "month_key": "2025-04",
+      "trips": 3725037
+    },
+    {
+      "month_key": "2025-05",
+      "trips": 4325897
+    },
+    {
+      "month_key": "2025-06",
+      "trips": 4758459
+    }
+  ],
+  "daily": [
+    {
+      "day": "2024-12-30",
+      "trips": 1
+    },
+    {
+      "day": "2024-12-31",
+      "trips": 206
+    },
+    {
+      "day": "2025-01-01",
+      "trips": 51442
+    },
+    {
+      "day": "2025-01-02",
+      "trips": 71779
+    },
+    {
+      "day": "2025-01-03",
+      "trips": 75361
+    },
+    {
+      "day": "2025-01-04",
+      "trips": 55389
+    },
+    {
+      "day": "2025-01-05",
+      "trips": 52177
+    },
+    {
+      "day": "2025-01-06",
+      "trips": 58515
+    },
+    {
+      "day": "2025-01-07",
+      "trips": 65214
+    },
+    {
+      "day": "2025-01-08",
+      "trips": 66588
+    },
+    {
+      "day": "2025-01-09",
+      "trips": 67369
+    },
+    {
+      "day": "2025-01-10",
+      "trips": 81396
+    },
+    {
+      "day": "2025-01-11",
+      "trips": 64760
+    },
+    {
+      "day": "2025-01-12",
+      "trips": 69417
+    },
+    {
+      "day": "2025-01-13",
+      "trips": 86675
+    },
+    {
+      "day": "2025-01-14",
+      "trips": 82398
+    },
+    {
+      "day": "2025-01-15",
+      "trips": 80264
+    },
+    {
+      "day": "2025-01-16",
+      "trips": 80399
+    },
+    {
+      "day": "2025-01-17",
+      "trips": 86952
+    },
+    {
+      "day": "2025-01-18",
+      "trips": 61835
+    },
+    {
+      "day": "2025-01-19",
+      "trips": 43727
+    },
+    {
+      "day": "2025-01-20",
+      "trips": 32991
+    },
+    {
+      "day": "2025-01-21",
+      "trips": 49934
+    },
+    {
+      "day": "2025-01-22",
+      "trips": 55547
+    },
+    {
+      "day": "2025-01-23",
+      "trips": 65377
+    },
+    {
+      "day": "2025-01-24",
+      "trips": 71743
+    },
+    {
+      "day": "2025-01-25",
+      "trips": 61267
+    },
+    {
+      "day": "2025-01-26",
+      "trips": 66554
+    },
+    {
+      "day": "2025-01-27",
+      "trips": 80069
+    },
+    {
+      "day": "2025-01-28",
+      "trips": 90104
+    },
+    {
+      "day": "2025-01-29",
+      "trips": 92288
+    },
+    {
+      "day": "2025-01-30",
+      "trips": 87628
+    },
+    {
+      "day": "2025-01-31",
+      "trips": 69382
+    },
+    {
+      "day": "2025-02-01",
+      "trips": 72204
+    },
+    {
+      "day": "2025-02-02",
+      "trips": 51273
+    },
+    {
+      "day": "2025-02-03",
+      "trips": 86004
+    },
+    {
+      "day": "2025-02-04",
+      "trips": 94708
+    },
+    {
+      "day": "2025-02-05",
+      "trips": 88688
+    },
+    {
+      "day": "2025-02-06",
+      "trips": 57788
+    },
+    {
+      "day": "2025-02-07",
+      "trips": 88608
+    },
+    {
+      "day": "2025-02-08",
+      "trips": 64229
+    },
+    {
+      "day": "2025-02-09",
+      "trips": 36095
+    },
+    {
+      "day": "2025-02-10",
+      "trips": 69809
+    },
+    {
+      "day": "2025-02-11",
+      "trips": 75033
+    },
+    {
+      "day": "2025-02-12",
+      "trips": 65862
+    },
+    {
+      "day": "2025-02-13",
+      "trips": 75477
+    },
+    {
+      "day": "2025-02-14",
+      "trips": 77153
+    },
+    {
+      "day": "2025-02-15",
+      "trips": 41670
+    },
+    {
+      "day": "2025-02-16",
+      "trips": 29813
+    },
+    {
+      "day": "2025-02-17",
+      "trips": 53125
+    },
+    {
+      "day": "2025-02-18",
+      "trips": 58541
+    },
+    {
+      "day": "2025-02-19",
+      "trips": 65524
+    },
+    {
+      "day": "2025-02-20",
+      "trips": 58380
+    },
+    {
+      "day": "2025-02-21",
+      "trips": 61437
+    },
+    {
+      "day": "2025-02-22",
+      "trips": 64091
+    },
+    {
+      "day": "2025-02-23",
+      "trips": 70181
+    },
+    {
+      "day": "2025-02-24",
+      "trips": 90467
+    },
+    {
+      "day": "2025-02-25",
+      "trips": 107323
+    },
+    {
+      "day": "2025-02-26",
+      "trips": 115537
+    },
+    {
+      "day": "2025-02-27",
+      "trips": 101772
+    },
+    {
+      "day": "2025-02-28",
+      "trips": 110602
+    },
+    {
+      "day": "2025-03-01",
+      "trips": 97667
+    },
+    {
+      "day": "2025-03-02",
+      "trips": 55033
+    },
+    {
+      "day": "2025-03-03",
+      "trips": 79342
+    },
+    {
+      "day": "2025-03-04",
+      "trips": 105105
+    },
+    {
+      "day": "2025-03-05",
+      "trips": 71858
+    },
+    {
+      "day": "2025-03-06",
+      "trips": 101652
+    },
+    {
+      "day": "2025-03-07",
+      "trips": 97735
+    },
+    {
+      "day": "2025-03-08",
+      "trips": 83113
+    },
+    {
+      "day": "2025-03-09",
+      "trips": 80658
+    },
+    {
+      "day": "2025-03-10",
+      "trips": 118425
+    },
+    {
+      "day": "2025-03-11",
+      "trips": 133474
+    },
+    {
+      "day": "2025-03-12",
+      "trips": 121409
+    },
+    {
+      "day": "2025-03-13",
+      "trips": 117832
+    },
+    {
+      "day": "2025-03-14",
+      "trips": 121204
+    },
+    {
+      "day": "2025-03-15",
+      "trips": 92760
+    },
+    {
+      "day": "2025-03-16",
+      "trips": 90226
+    },
+    {
+      "day": "2025-03-17",
+      "trips": 86052
+    },
+    {
+      "day": "2025-03-18",
+      "trips": 122958
+    },
+    {
+      "day": "2025-03-19",
+      "trips": 131576
+    },
+    {
+      "day": "2025-03-20",
+      "trips": 98120
+    },
+    {
+      "day": "2025-03-21",
+      "trips": 103871
+    },
+    {
+      "day": "2025-03-22",
+      "trips": 111107
+    },
+    {
+      "day": "2025-03-23",
+      "trips": 82709
+    },
+    {
+      "day": "2025-03-24",
+      "trips": 57657
+    },
+    {
+      "day": "2025-03-25",
+      "trips": 123713
+    },
+    {
+      "day": "2025-03-26",
+      "trips": 111594
+    },
+    {
+      "day": "2025-03-27",
+      "trips": 115858
+    },
+    {
+      "day": "2025-03-28",
+      "trips": 121523
+    },
+    {
+      "day": "2025-03-29",
+      "trips": 143640
+    },
+    {
+      "day": "2025-03-30",
+      "trips": 87200
+    },
+    {
+      "day": "2025-03-31",
+      "trips": 102891
+    },
+    {
+      "day": "2025-04-01",
+      "trips": 120962
+    },
+    {
+      "day": "2025-04-02",
+      "trips": 112917
+    },
+    {
+      "day": "2025-04-03",
+      "trips": 128989
+    },
+    {
+      "day": "2025-04-04",
+      "trips": 143972
+    },
+    {
+      "day": "2025-04-05",
+      "trips": 77244
+    },
+    {
+      "day": "2025-04-06",
+      "trips": 91689
+    },
+    {
+      "day": "2025-04-07",
+      "trips": 71562
+    },
+    {
+      "day": "2025-04-08",
+      "trips": 105754
+    },
+    {
+      "day": "2025-04-09",
+      "trips": 113045
+    },
+    {
+      "day": "2025-04-10",
+      "trips": 108661
+    },
+    {
+      "day": "2025-04-11",
+      "trips": 71850
+    },
+    {
+      "day": "2025-04-12",
+      "trips": 43599
+    },
+    {
+      "day": "2025-04-13",
+      "trips": 96439
+    },
+    {
+      "day": "2025-04-14",
+      "trips": 118494
+    },
+    {
+      "day": "2025-04-15",
+      "trips": 132668
+    },
+    {
+      "day": "2025-04-16",
+      "trips": 112200
+    },
+    {
+      "day": "2025-04-17",
+      "trips": 137426
+    },
+    {
+      "day": "2025-04-18",
+      "trips": 134826
+    },
+    {
+      "day": "2025-04-19",
+      "trips": 155831
+    },
+    {
+      "day": "2025-04-20",
+      "trips": 117750
+    },
+    {
+      "day": "2025-04-21",
+      "trips": 116356
+    },
+    {
+      "day": "2025-04-22",
+      "trips": 158735
+    },
+    {
+      "day": "2025-04-23",
+      "trips": 164487
+    },
+    {
+      "day": "2025-04-24",
+      "trips": 171502
+    },
+    {
+      "day": "2025-04-25",
+      "trips": 169020
+    },
+    {
+      "day": "2025-04-26",
+      "trips": 129659
+    },
+    {
+      "day": "2025-04-27",
+      "trips": 121780
+    },
+    {
+      "day": "2025-04-28",
+      "trips": 153040
+    },
+    {
+      "day": "2025-04-29",
+      "trips": 169776
+    },
+    {
+      "day": "2025-04-30",
+      "trips": 174804
+    },
+    {
+      "day": "2025-05-01",
+      "trips": 169379
+    },
+    {
+      "day": "2025-05-02",
+      "trips": 179569
+    },
+    {
+      "day": "2025-05-03",
+      "trips": 180136
+    },
+    {
+      "day": "2025-05-04",
+      "trips": 90943
+    },
+    {
+      "day": "2025-05-05",
+      "trips": 75400
+    },
+    {
+      "day": "2025-05-06",
+      "trips": 118601
+    },
+    {
+      "day": "2025-05-07",
+      "trips": 174378
+    },
+    {
+      "day": "2025-05-08",
+      "trips": 171538
+    },
+    {
+      "day": "2025-05-09",
+      "trips": 88658
+    },
+    {
+      "day": "2025-05-10",
+      "trips": 172367
+    },
+    {
+      "day": "2025-05-11",
+      "trips": 152084
+    },
+    {
+      "day": "2025-05-12",
+      "trips": 160993
+    },
+    {
+      "day": "2025-05-13",
+      "trips": 133248
+    },
+    {
+      "day": "2025-05-14",
+      "trips": 67336
+    },
+    {
+      "day": "2025-05-15",
+      "trips": 162887
+    },
+    {
+      "day": "2025-05-16",
+      "trips": 154862
+    },
+    {
+      "day": "2025-05-17",
+      "trips": 190876
+    },
+    {
+      "day": "2025-05-18",
+      "trips": 157547
+    },
+    {
+      "day": "2025-05-19",
+      "trips": 152316
+    },
+    {
+      "day": "2025-05-20",
+      "trips": 166306
+    },
+    {
+      "day": "2025-05-21",
+      "trips": 108268
+    },
+    {
+      "day": "2025-05-22",
+      "trips": 67163
+    },
+    {
+      "day": "2025-05-23",
+      "trips": 119599
+    },
+    {
+      "day": "2025-05-24",
+      "trips": 117949
+    },
+    {
+      "day": "2025-05-25",
+      "trips": 120383
+    },
+    {
+      "day": "2025-05-26",
+      "trips": 140952
+    },
+    {
+      "day": "2025-05-27",
+      "trips": 161473
+    },
+    {
+      "day": "2025-05-28",
+      "trips": 102595
+    },
+    {
+      "day": "2025-05-29",
+      "trips": 148620
+    },
+    {
+      "day": "2025-05-30",
+      "trips": 169569
+    },
+    {
+      "day": "2025-05-31",
+      "trips": 149902
+    },
+    {
+      "day": "2025-06-01",
+      "trips": 140189
+    },
+    {
+      "day": "2025-06-02",
+      "trips": 159422
+    },
+    {
+      "day": "2025-06-03",
+      "trips": 179950
+    },
+    {
+      "day": "2025-06-04",
+      "trips": 192373
+    },
+    {
+      "day": "2025-06-05",
+      "trips": 187176
+    },
+    {
+      "day": "2025-06-06",
+      "trips": 184581
+    },
+    {
+      "day": "2025-06-07",
+      "trips": 128317
+    },
+    {
+      "day": "2025-06-08",
+      "trips": 150759
+    },
+    {
+      "day": "2025-06-09",
+      "trips": 134220
+    },
+    {
+      "day": "2025-06-10",
+      "trips": 145163
+    },
+    {
+      "day": "2025-06-11",
+      "trips": 193279
+    },
+    {
+      "day": "2025-06-12",
+      "trips": 192259
+    },
+    {
+      "day": "2025-06-13",
+      "trips": 186499
+    },
+    {
+      "day": "2025-06-14",
+      "trips": 88458
+    },
+    {
+      "day": "2025-06-15",
+      "trips": 99551
+    },
+    {
+      "day": "2025-06-16",
+      "trips": 139944
+    },
+    {
+      "day": "2025-06-17",
+      "trips": 146565
+    },
+    {
+      "day": "2025-06-18",
+      "trips": 177879
+    },
+    {
+      "day": "2025-06-19",
+      "trips": 141546
+    },
+    {
+      "day": "2025-06-20",
+      "trips": 178081
+    },
+    {
+      "day": "2025-06-21",
+      "trips": 171861
+    },
+    {
+      "day": "2025-06-22",
+      "trips": 135401
+    },
+    {
+      "day": "2025-06-23",
+      "trips": 155671
+    },
+    {
+      "day": "2025-06-24",
+      "trips": 164465
+    },
+    {
+      "day": "2025-06-25",
+      "trips": 170682
+    },
+    {
+      "day": "2025-06-26",
+      "trips": 176229
+    },
+    {
+      "day": "2025-06-27",
+      "trips": 167190
+    },
+    {
+      "day": "2025-06-28",
+      "trips": 162702
+    },
+    {
+      "day": "2025-06-29",
+      "trips": 155084
+    },
+    {
+      "day": "2025-06-30",
+      "trips": 152963
+    }
+  ],
+  "hour": [
+    {
+      "hour_of_day": 0,
+      "trips": 267196
+    },
+    {
+      "hour_of_day": 1,
+      "trips": 160105
+    },
+    {
+      "hour_of_day": 2,
+      "trips": 102341
+    },
+    {
+      "hour_of_day": 3,
+      "trips": 68159
+    },
+    {
+      "hour_of_day": 4,
+      "trips": 66499
+    },
+    {
+      "hour_of_day": 5,
+      "trips": 150288
+    },
+    {
+      "hour_of_day": 6,
+      "trips": 407293
+    },
+    {
+      "hour_of_day": 7,
+      "trips": 849469
+    },
+    {
+      "hour_of_day": 8,
+      "trips": 1300665
+    },
+    {
+      "hour_of_day": 9,
+      "trips": 1063593
+    },
+    {
+      "hour_of_day": 10,
+      "trips": 882635
+    },
+    {
+      "hour_of_day": 11,
+      "trips": 951127
+    },
+    {
+      "hour_of_day": 12,
+      "trips": 1059929
+    },
+    {
+      "hour_of_day": 13,
+      "trips": 1123119
+    },
+    {
+      "hour_of_day": 14,
+      "trips": 1232730
+    },
+    {
+      "hour_of_day": 15,
+      "trips": 1353460
+    },
+    {
+      "hour_of_day": 16,
+      "trips": 1502991
+    },
+    {
+      "hour_of_day": 17,
+      "trips": 1879693
+    },
+    {
+      "hour_of_day": 18,
+      "trips": 1749208
+    },
+    {
+      "hour_of_day": 19,
+      "trips": 1318054
+    },
+    {
+      "hour_of_day": 20,
+      "trips": 938475
+    },
+    {
+      "hour_of_day": 21,
+      "trips": 708182
+    },
+    {
+      "hour_of_day": 22,
+      "trips": 575153
+    },
+    {
+      "hour_of_day": 23,
+      "trips": 423133
+    }
+  ],
+  "dow": [
+    {
+      "day_of_week": 0,
+      "trips": 2444662
+    },
+    {
+      "day_of_week": 1,
+      "trips": 2733356
+    },
+    {
+      "day_of_week": 2,
+      "trips": 3012377
+    },
+    {
+      "day_of_week": 3,
+      "trips": 2982420
+    },
+    {
+      "day_of_week": 4,
+      "trips": 3062806
+    },
+    {
+      "day_of_week": 5,
+      "trips": 3115243
+    },
+    {
+      "day_of_week": 6,
+      "trips": 2782633
+    }
+  ],
+  "station_cardinality": {
+    "start_ids": 2265,
+    "end_ids": 2337,
+    "start_names": 2169,
+    "end_names": 2241
+  },
+  "station_used": {
+    "rows": 40202701,
+    "ids": 2337,
+    "names": 2241,
+    "null_id": 0,
+    "null_name": 0
+  },
+  "gbfs_coverage": {
+    "used_ids": 2337,
+    "matched": 2168,
+    "not_in_gbfs": 169,
+    "gbfs_stations": 2520,
+    "gbfs_unused": 352
+  },
+  "id_multiple_names": [
+    {
+      "id": "8226.07",
+      "names": 2,
+      "uses": 12354
+    },
+    {
+      "id": "6873.01",
+      "names": 2,
+      "uses": 10754
+    },
+    {
+      "id": "8358.03",
+      "names": 2,
+      "uses": 9261
+    },
+    {
+      "id": "7851.04",
+      "names": 2,
+      "uses": 6561
+    }
+  ],
+  "name_multiple_ids": [
+    {
+      "name": "Broadway & W 58 St",
+      "ids": 2,
+      "uses": 110619
+    },
+    {
+      "name": "E 17 St & Broadway",
+      "ids": 2,
+      "uses": 105664
+    },
+    {
+      "name": "Broadway & E 21 St",
+      "ids": 2,
+      "uses": 97787
+    },
+    {
+      "name": "Clinton St & Grand St",
+      "ids": 2,
+      "uses": 87044
+    },
+    {
+      "name": "6 Ave & W 34 St",
+      "ids": 2,
+      "uses": 81899
+    },
+    {
+      "name": "N 6 St & Bedford Ave",
+      "ids": 2,
+      "uses": 78451
+    },
+    {
+      "name": "E 2 St & Ave A",
+      "ids": 2,
+      "uses": 59384
+    },
+    {
+      "name": "St Marks Pl & 2 Ave",
+      "ids": 2,
+      "uses": 56090
+    },
+    {
+      "name": "Bergen St & Vanderbilt Ave",
+      "ids": 2,
+      "uses": 55857
+    },
+    {
+      "name": "Allen St & Hester St",
+      "ids": 2,
+      "uses": 55336
+    },
+    {
+      "name": "Amsterdam Ave & W 82 St",
+      "ids": 2,
+      "uses": 54124
+    },
+    {
+      "name": "E 14 St & 1 Ave",
+      "ids": 2,
+      "uses": 52933
+    },
+    {
+      "name": "W 42 St & 6 Ave",
+      "ids": 2,
+      "uses": 52254
+    },
+    {
+      "name": "W 12 St & Hudson St",
+      "ids": 2,
+      "uses": 52148
+    },
+    {
+      "name": "Schermerhorn St & Hoyt St",
+      "ids": 2,
+      "uses": 52117
+    },
+    {
+      "name": "E 47 St & 2 Ave",
+      "ids": 2,
+      "uses": 50239
+    },
+    {
+      "name": "Lexington Ave & E 36 St",
+      "ids": 2,
+      "uses": 48961
+    },
+    {
+      "name": "E 58 St & 1 Ave (NW Corner)",
+      "ids": 2,
+      "uses": 47570
+    },
+    {
+      "name": "W 51 St & 6 Ave",
+      "ids": 2,
+      "uses": 43822
+    },
+    {
+      "name": "3 Ave & E 82 St",
+      "ids": 2,
+      "uses": 43389
+    },
+    {
+      "name": "E 9 St & 5 Ave",
+      "ids": 2,
+      "uses": 41531
+    },
+    {
+      "name": "Water St & Fletcher St",
+      "ids": 2,
+      "uses": 40429
+    },
+    {
+      "name": "Hudson St & Reade St",
+      "ids": 2,
+      "uses": 38638
+    },
+    {
+      "name": "31 St & Broadway",
+      "ids": 2,
+      "uses": 38506
+    },
+    {
+      "name": "Driggs Ave & S 2 St",
+      "ids": 2,
+      "uses": 36774
+    },
+    {
+      "name": "E 89 St & 3 Ave",
+      "ids": 2,
+      "uses": 35644
+    },
+    {
+      "name": "Spruce St & Nassau St",
+      "ids": 2,
+      "uses": 35033
+    },
+    {
+      "name": "Greenwich St & Hubert St",
+      "ids": 2,
+      "uses": 34138
+    },
+    {
+      "name": "St Nicholas Ave & W 126 St",
+      "ids": 2,
+      "uses": 33700
+    },
+    {
+      "name": "Riverside Dr & W 82 St",
+      "ids": 2,
+      "uses": 33259
+    },
+    {
+      "name": "31 St & Newtown Ave",
+      "ids": 2,
+      "uses": 33031
+    },
+    {
+      "name": "W 74 St & Columbus Ave",
+      "ids": 2,
+      "uses": 31837
+    },
+    {
+      "name": "E 88 St & Park Ave",
+      "ids": 2,
+      "uses": 31629
+    },
+    {
+      "name": "Congress St & Clinton St",
+      "ids": 2,
+      "uses": 29778
+    },
+    {
+      "name": "6 St & 7 Ave",
+      "ids": 2,
+      "uses": 29635
+    },
+    {
+      "name": "Reade St & Broadway",
+      "ids": 2,
+      "uses": 29294
+    },
+    {
+      "name": "6 Ave & Walker St",
+      "ids": 2,
+      "uses": 29198
+    },
+    {
+      "name": "W 35 St & 9 Ave",
+      "ids": 2,
+      "uses": 24124
+    },
+    {
+      "name": "E 81 St & Park Ave",
+      "ids": 2,
+      "uses": 23892
+    },
+    {
+      "name": "Maiden Ln & Pearl St",
+      "ids": 2,
+      "uses": 22960
+    },
+    {
+      "name": "Clifton Pl & Bedford Ave",
+      "ids": 2,
+      "uses": 22718
+    },
+    {
+      "name": "E 50 St & Park Ave",
+      "ids": 2,
+      "uses": 22045
+    },
+    {
+      "name": "Ave D & E 8 St",
+      "ids": 2,
+      "uses": 22024
+    },
+    {
+      "name": "Bond St & Bergen St",
+      "ids": 2,
+      "uses": 21050
+    },
+    {
+      "name": "Adams St & Prospect St",
+      "ids": 2,
+      "uses": 15753
+    },
+    {
+      "name": "Broadway & 74 St",
+      "ids": 2,
+      "uses": 15033
+    },
+    {
+      "name": "Lenox Ave & W 115 St",
+      "ids": 2,
+      "uses": 14986
+    },
+    {
+      "name": "Van Brunt St & Van Dyke St",
+      "ids": 2,
+      "uses": 14691
+    },
+    {
+      "name": "3 St & Hoyt St",
+      "ids": 2,
+      "uses": 14664
+    },
+    {
+      "name": "Brevoort Pl & Bedford Ave",
+      "ids": 2,
+      "uses": 14476
+    },
+    {
+      "name": "31 Ave & Crescent St",
+      "ids": 2,
+      "uses": 14314
+    },
+    {
+      "name": "Jackson St & Leonard St",
+      "ids": 2,
+      "uses": 14215
+    },
+    {
+      "name": "2 Ave & E 99 St",
+      "ids": 2,
+      "uses": 13454
+    },
+    {
+      "name": "Central Ave & Woodbine St",
+      "ids": 2,
+      "uses": 13330
+    },
+    {
+      "name": "St Nicholas Ave & W 134 St",
+      "ids": 2,
+      "uses": 13014
+    },
+    {
+      "name": "34 Ave & 38 St",
+      "ids": 2,
+      "uses": 12798
+    },
+    {
+      "name": "Broadway & Madison St",
+      "ids": 2,
+      "uses": 12690
+    },
+    {
+      "name": "Madison St & Malcolm X Blvd",
+      "ids": 2,
+      "uses": 11092
+    },
+    {
+      "name": "Catalpa Ave & Woodward Ave",
+      "ids": 2,
+      "uses": 11090
+    },
+    {
+      "name": "36 St & Ditmars Blvd",
+      "ids": 2,
+      "uses": 11023
+    },
+    {
+      "name": "Kent St & McGuinness Blvd",
+      "ids": 2,
+      "uses": 10734
+    },
+    {
+      "name": "24 Ave & 26 St",
+      "ids": 2,
+      "uses": 9797
+    },
+    {
+      "name": "Coffey St & Conover St",
+      "ids": 2,
+      "uses": 8759
+    },
+    {
+      "name": "Onderdonk Ave & Gates Ave",
+      "ids": 2,
+      "uses": 8628
+    },
+    {
+      "name": "W 144 St & Adam Clayton Powell Blvd",
+      "ids": 2,
+      "uses": 7866
+    },
+    {
+      "name": "Soissons Landing",
+      "ids": 2,
+      "uses": 7515
+    },
+    {
+      "name": "79 St & 37 Ave",
+      "ids": 2,
+      "uses": 7459
+    },
+    {
+      "name": "Walton Ave & E 171 St",
+      "ids": 2,
+      "uses": 6802
+    },
+    {
+      "name": "34 Ave & 45 St",
+      "ids": 2,
+      "uses": 6607
+    },
+    {
+      "name": "11 St & 43 Ave",
+      "ids": 2,
+      "uses": 6047
+    },
+    {
+      "name": "51 St & 43 Ave",
+      "ids": 2,
+      "uses": 5815
+    },
+    {
+      "name": "E 142 St & 3 Ave",
+      "ids": 2,
+      "uses": 5735
+    },
+    {
+      "name": "Decatur St & Saratoga Ave",
+      "ids": 2,
+      "uses": 5162
+    },
+    {
+      "name": "Central Ave & Decatur St",
+      "ids": 2,
+      "uses": 4779
+    },
+    {
+      "name": "Lenox Ave & W 146 St",
+      "ids": 2,
+      "uses": 4730
+    },
+    {
+      "name": "Dwight St & Van Dyke St",
+      "ids": 2,
+      "uses": 4699
+    },
+    {
+      "name": "E 138 St & Cypress Ave",
+      "ids": 2,
+      "uses": 4540
+    },
+    {
+      "name": "Stuyvesant Walk & 1 Ave Loop",
+      "ids": 2,
+      "uses": 4441
+    },
+    {
+      "name": "Morris Ave & McClellan St",
+      "ids": 2,
+      "uses": 4434
+    },
+    {
+      "name": "Amsterdam Ave & W 156 St",
+      "ids": 2,
+      "uses": 3977
+    },
+    {
+      "name": "St Ann's Ave & Westchester Ave",
+      "ids": 2,
+      "uses": 3972
+    },
+    {
+      "name": "Longwood Ave & Southern Blvd",
+      "ids": 2,
+      "uses": 3891
+    },
+    {
+      "name": "Convent Ave & W 151 St",
+      "ids": 2,
+      "uses": 3686
+    },
+    {
+      "name": "W 186 St & St Nicholas Ave",
+      "ids": 2,
+      "uses": 3623
+    },
+    {
+      "name": "McKeever Pl & Sullivan Pl",
+      "ids": 2,
+      "uses": 3475
+    },
+    {
+      "name": "Stratford Rd & Beverley Rd",
+      "ids": 2,
+      "uses": 3295
+    },
+    {
+      "name": "Intervale Ave & Westchester Ave",
+      "ids": 2,
+      "uses": 2533
+    },
+    {
+      "name": "E 182 St & Belmont Ave",
+      "ids": 2,
+      "uses": 2445
+    },
+    {
+      "name": "39 Ave & 99 St",
+      "ids": 2,
+      "uses": 2234
+    },
+    {
+      "name": "Stephen St & Seneca Ave",
+      "ids": 2,
+      "uses": 2180
+    },
+    {
+      "name": "Clarkson Ave & E 40 St",
+      "ids": 2,
+      "uses": 1895
+    },
+    {
+      "name": "W 163 St & Edgecombe Ave",
+      "ids": 2,
+      "uses": 1802
+    },
+    {
+      "name": "Cabrini Blvd & W 177 St",
+      "ids": 2,
+      "uses": 1649
+    },
+    {
+      "name": "Bainbridge Ave & E 193 St",
+      "ids": 2,
+      "uses": 1543
+    },
+    {
+      "name": "Herkimer St & Eastern Pkwy",
+      "ids": 2,
+      "uses": 1515
+    },
+    {
+      "name": "Seneca Ave & Irvine St",
+      "ids": 2,
+      "uses": 1491
+    },
+    {
+      "name": "E 34 St & Linden Blvd",
+      "ids": 2,
+      "uses": 1409
+    },
+    {
+      "name": "Gillmore St & 27 Ave",
+      "ids": 2,
+      "uses": 1163
+    },
+    {
+      "name": "W 211 St & 10 Ave",
+      "ids": 2,
+      "uses": 1085
+    },
+    {
+      "name": "Dawson St & Intervale Ave",
+      "ids": 2,
+      "uses": 973
+    }
+  ],
+  "station_rows_not_in_gbfs": [
+    {
+      "side": "end",
+      "rows": 20076571,
+      "ids": 2337,
+      "not_in_gbfs": 1013889
+    },
+    {
+      "side": "start",
+      "rows": 20126130,
+      "ids": 2265,
+      "not_in_gbfs": 822656
+    }
+  ],
+  "coords": {
+    "min_slat": 34.014863,
+    "max_slat": 40.8863,
+    "min_slng": -118.481518,
+    "max_slng": -73.84672,
+    "min_elat": 0.0,
+    "max_elat": 40.8863,
+    "min_elng": -118.481518,
+    "max_elng": 0.0,
+    "bad_start": 16.0,
+    "bad_end": 32.0,
+    "same_station": 384355.0,
+    "same_coords": 388226.0
+  },
+  "distance": {
+    "n": 20070516.0,
+    "avg_km": 1.965,
+    "median_km": 1.464,
+    "p95_km": 5.324,
+    "p99_km": 8.116,
+    "max_km": 28.322,
+    "zero_km": 388212.0,
+    "gt50_km": 0.0
+  },
+  "distance_by_member": [
+    {
+      "member_casual": "casual",
+      "trips": 3229826,
+      "avg_km": 2.181,
+      "median_km": 1.713,
+      "p95_km": 5.595
+    },
+    {
+      "member_casual": "member",
+      "trips": 16840690,
+      "avg_km": 1.923,
+      "median_km": 1.418,
+      "p95_km": 5.261
+    }
+  ],
+  "member_rideable": [
+    {
+      "member_casual": "member",
+      "rideable_type": "electric_bike",
+      "trips": 11670552,
+      "pct": 57.97
+    },
+    {
+      "member_casual": "member",
+      "rideable_type": "classic_bike",
+      "trips": 5211742,
+      "pct": 25.89
+    },
+    {
+      "member_casual": "casual",
+      "rideable_type": "electric_bike",
+      "trips": 2444923,
+      "pct": 12.14
+    },
+    {
+      "member_casual": "casual",
+      "rideable_type": "classic_bike",
+      "trips": 806280,
+      "pct": 4.0
+    }
+  ],
+  "top_start_stations": [
+    {
+      "station": "W 21 St & 6 Ave",
+      "trips": 74737,
+      "pct": 0.37
+    },
+    {
+      "station": "Pier 61 at Chelsea Piers",
+      "trips": 69203,
+      "pct": 0.34
+    },
+    {
+      "station": "Lafayette St & E 8 St",
+      "trips": 63140,
+      "pct": 0.31
+    },
+    {
+      "station": "West St & Chambers St",
+      "trips": 61729,
+      "pct": 0.31
+    },
+    {
+      "station": "W 31 St & 7 Ave",
+      "trips": 61570,
+      "pct": 0.31
+    },
+    {
+      "station": "9 Ave & W 33 St",
+      "trips": 58606,
+      "pct": 0.29
+    },
+    {
+      "station": "11 Ave & W 41 St",
+      "trips": 57895,
+      "pct": 0.29
+    },
+    {
+      "station": "Broadway & E 14 St",
+      "trips": 57872,
+      "pct": 0.29
+    },
+    {
+      "station": "University Pl & E 14 St",
+      "trips": 57319,
+      "pct": 0.28
+    },
+    {
+      "station": "Broadway & W 58 St",
+      "trips": 55670,
+      "pct": 0.28
+    },
+    {
+      "station": "Ave A & E 14 St",
+      "trips": 54087,
+      "pct": 0.27
+    },
+    {
+      "station": "E 17 St & Broadway",
+      "trips": 52761,
+      "pct": 0.26
+    },
+    {
+      "station": "E 33 St & 1 Ave",
+      "trips": 52246,
+      "pct": 0.26
+    },
+    {
+      "station": "Broadway & W 25 St",
+      "trips": 51802,
+      "pct": 0.26
+    },
+    {
+      "station": "6 Ave & W 33 St",
+      "trips": 51798,
+      "pct": 0.26
+    },
+    {
+      "station": "7 Ave & Central Park South",
+      "trips": 51561,
+      "pct": 0.26
+    },
+    {
+      "station": "8 Ave & W 31 St",
+      "trips": 51448,
+      "pct": 0.26
+    },
+    {
+      "station": "W 30 St & 10 Ave",
+      "trips": 51137,
+      "pct": 0.25
+    },
+    {
+      "station": "1 Ave & E 68 St",
+      "trips": 50837,
+      "pct": 0.25
+    },
+    {
+      "station": "Norfolk St & Broome St",
+      "trips": 50524,
+      "pct": 0.25
+    }
+  ],
+  "top_pairs": [
+    {
+      "start_station": "Central Park S & 6 Ave",
+      "end_station": "Central Park S & 6 Ave",
+      "trips": 6684
+    },
+    {
+      "start_station": "7 Ave & Central Park South",
+      "end_station": "7 Ave & Central Park South",
+      "trips": 6036
+    },
+    {
+      "start_station": "Roosevelt Island Tramway",
+      "end_station": "Roosevelt Island Tramway",
+      "trips": 3338
+    },
+    {
+      "start_station": "Franklin St & Dupont St",
+      "end_station": "Jackson Ave & 49 Ave",
+      "trips": 3108
+    },
+    {
+      "start_station": "Norfolk St & Broome St",
+      "end_station": "Henry St & Grand St",
+      "trips": 3106
+    },
+    {
+      "start_station": "55 Ave & Center Blvd",
+      "end_station": "Vernon Blvd & 50 Ave",
+      "trips": 3085
+    },
+    {
+      "start_station": "Jackson Ave & 49 Ave",
+      "end_station": "Franklin St & Dupont St",
+      "trips": 3045
+    },
+    {
+      "start_station": "Central Park S & Grand Army Plaza",
+      "end_station": "Central Park S & Grand Army Plaza",
+      "trips": 2922
+    },
+    {
+      "start_station": "Henry St & Grand St",
+      "end_station": "Norfolk St & Broome St",
+      "trips": 2898
+    },
+    {
+      "start_station": "Vernon Blvd & 50 Ave",
+      "end_station": "55 Ave & Center Blvd",
+      "trips": 2806
+    },
+    {
+      "start_station": "W 21 St & 6 Ave",
+      "end_station": "9 Ave & W 22 St",
+      "trips": 2758
+    },
+    {
+      "start_station": "North Moore St & Greenwich St",
+      "end_station": "Vesey St & Greenwich St",
+      "trips": 2752
+    },
+    {
+      "start_station": "E 77 St & 1 Ave",
+      "end_station": "2 Ave & E 72 St",
+      "trips": 2730
+    },
+    {
+      "start_station": "E 77 St & 1 Ave",
+      "end_station": "E 77 St & 3 Ave",
+      "trips": 2592
+    },
+    {
+      "start_station": "N 6 St & Bedford Ave",
+      "end_station": "S 4 St & Wythe Ave",
+      "trips": 2529
+    }
+  ],
+  "net_flow": [
+    {
+      "station": "Broadway & W 56 St",
+      "starts": 20582.0,
+      "ends": 18657.0,
+      "net": 1925.0
+    },
+    {
+      "station": "Eastern Pkwy & Washington Ave",
+      "starts": 12093.0,
+      "ends": 10503.0,
+      "net": 1590.0
+    },
+    {
+      "station": "Eastern Pkwy & Franklin Ave (NE Corner)",
+      "starts": 16703.0,
+      "ends": 15117.0,
+      "net": 1586.0
+    },
+    {
+      "station": "Plaza St East & Flatbush Ave",
+      "starts": 21359.0,
+      "ends": 19920.0,
+      "net": 1439.0
+    },
+    {
+      "station": "W 56 St & 10 Ave",
+      "starts": 24068.0,
+      "ends": 22653.0,
+      "net": 1415.0
+    },
+    {
+      "station": "Sterling Pl & New York Ave",
+      "starts": 8732.0,
+      "ends": 7377.0,
+      "net": 1355.0
+    },
+    {
+      "station": "W 54 St & 9 Ave",
+      "starts": 30328.0,
+      "ends": 29018.0,
+      "net": 1310.0
+    },
+    {
+      "station": "W 49 St & 8 Ave",
+      "starts": 21172.0,
+      "ends": 19901.0,
+      "net": 1271.0
+    },
+    {
+      "station": "Greenwich St & W Houston St",
+      "starts": 30049.0,
+      "ends": 31306.0,
+      "net": -1257.0
+    },
+    {
+      "station": "Eastern Pkwy & Troy Ave",
+      "starts": 4564.0,
+      "ends": 3466.0,
+      "net": 1098.0
+    },
+    {
+      "station": "Broadway & W 61 St",
+      "starts": 32174.0,
+      "ends": 31100.0,
+      "net": 1074.0
+    },
+    {
+      "station": "Stuyvesant Ave & Hart St",
+      "starts": 5678.0,
+      "ends": 4645.0,
+      "net": 1033.0
+    },
+    {
+      "station": "Emerson Pl & Myrtle Ave",
+      "starts": 19493.0,
+      "ends": 18462.0,
+      "net": 1031.0
+    },
+    {
+      "station": "Eastern Pkwy & Kingston Ave",
+      "starts": 14567.0,
+      "ends": 13536.0,
+      "net": 1031.0
+    },
+    {
+      "station": "E 39 St & Lexington Ave",
+      "starts": 33750.0,
+      "ends": 32732.0,
+      "net": 1018.0
+    }
+  ],
+  "bson": {
+    "sample": 10000,
+    "avg_bytes": 499.5,
+    "median_bytes": 499.0,
+    "p95_bytes": 513,
+    "p99_bytes": 520,
+    "max_bytes": 539,
+    "min_bytes": 361,
+    "months_covered": 6,
+    "estimated_gb_current": 10.06,
+    "estimated_gb_6m": 10.06,
+    "estimated_gb_12m": 20.11
+  },
+  "gbfs": {
+    "stations_info": 2520,
+    "stations_status": 2520,
+    "regions": [
+      {
+        "region_id": "70",
+        "name": "JC District"
+      },
+      {
+        "region_id": "71",
+        "name": "NYC District"
+      },
+      {
+        "region_id": "158",
+        "name": "8D"
+      },
+      {
+        "region_id": "185",
+        "name": "Bronx"
+      },
+      {
+        "region_id": "189",
+        "name": "IC HQ"
+      },
+      {
+        "region_id": "190",
+        "name": "testzone"
+      },
+      {
+        "region_id": "311",
+        "name": "Hoboken District"
+      }
+    ],
+    "region_counts": [
+      [
+        "71",
+        2402
+      ],
+      [
+        "70",
+        78
+      ],
+      [
+        "311",
+        28
+      ],
+      [
+        "MISSING",
+        12
+      ]
+    ],
+    "missing_region": 12,
+    "capacity_zero": 27,
+    "installed": 2477,
+    "renting": 2429,
+    "returning": 2429,
+    "bikes_available": 29545,
+    "docks_available": 33985,
+    "ebikes_available": 11487,
+    "zero_bikes": 491,
+    "zero_docks": 276,
+    "stale_last_reported": 42,
+    "status_not_in_info": 0
+  },
+  "shard": {
+    "stations": 2265.0,
+    "max_station_trips": 74737.0,
+    "max_station_pct": 0.37,
+    "top1_pct": 6.12,
+    "top10_pct": 38.92
+  }
+}

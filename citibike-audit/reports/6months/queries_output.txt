@@ -1,0 +1,720 @@
+==========================================================
+ Citi Bike — queries MongoDB (20133497 viagens)
+==========================================================
+
+### Viagens por mês — 20375 ms
+[
+  {
+    _id: '2024-12',
+    trips: 207
+  },
+  {
+    _id: '2025-01',
+    trips: 2124541
+  },
+  {
+    _id: '2025-02',
+    trips: 2031394
+  },
+  {
+    _id: '2025-03',
+    trips: 3167962
+  },
+  {
+    _id: '2025-04',
+    trips: 3725037
+  },
+  {
+    _id: '2025-05',
+    trips: 4325897
+  },
+  {
+    _id: '2025-06',
+    trips: 4758459
+  }
+]
+
+### Top 10 estações de partida — 21208 ms
+[
+  {
+    _id: 'W 21 St & 6 Ave',
+    trips: 74737
+  },
+  {
+    _id: 'Pier 61 at Chelsea Piers',
+    trips: 69203
+  },
+  {
+    _id: 'Lafayette St & E 8 St',
+    trips: 63140
+  },
+  {
+    _id: 'West St & Chambers St',
+    trips: 61729
+  },
+  {
+    _id: 'W 31 St & 7 Ave',
+    trips: 61570
+  },
+  {
+    _id: '9 Ave & W 33 St',
+    trips: 58606
+  },
+  {
+    _id: '11 Ave & W 41 St',
+    trips: 57895
+  },
+  {
+    _id: 'Broadway & E 14 St',
+    trips: 57872
+  },
+  {
+    _id: 'University Pl & E 14 St',
+    trips: 57319
+  },
+  {
+    _id: 'Broadway & W 58 St',
+    trips: 55670
+  }
+]
+
+### Viagens por hora do dia — 17422 ms
+[
+  {
+    _id: 0,
+    trips: 267196
+  },
+  {
+    _id: 1,
+    trips: 160105
+  },
+  {
+    _id: 2,
+    trips: 102341
+  },
+  {
+    _id: 3,
+    trips: 68159
+  },
+  {
+    _id: 4,
+    trips: 66499
+  },
+  {
+    _id: 5,
+    trips: 150288
+  },
+  {
+    _id: 6,
+    trips: 407293
+  },
+  {
+    _id: 7,
+    trips: 849469
+  },
+  {
+    _id: 8,
+    trips: 1300665
+  },
+  {
+    _id: 9,
+    trips: 1063593
+  },
+  {
+    _id: 10,
+    trips: 882635
+  },
+  {
+    _id: 11,
+    trips: 951127
+  },
+  {
+    _id: 12,
+    trips: 1059929
+  },
+  {
+    _id: 13,
+    trips: 1123119
+  },
+  {
+    _id: 14,
+    trips: 1232730
+  },
+  {
+    _id: 15,
+    trips: 1353460
+  },
+  {
+    _id: 16,
+    trips: 1502991
+  },
+  {
+    _id: 17,
+    trips: 1879693
+  },
+  {
+    _id: 18,
+    trips: 1749208
+  },
+  {
+    _id: 19,
+    trips: 1318054
+  },
+  {
+    _id: 20,
+    trips: 938475
+  },
+  {
+    _id: 21,
+    trips: 708182
+  },
+  {
+    _id: 22,
+    trips: 575153
+  },
+  {
+    _id: 23,
+    trips: 423133
+  }
+]
+
+### Perfil member/casual: viagens, duração e distância médias — 26877 ms
+[
+  {
+    _id: 'member',
+    trips: 16882294,
+    avg_duration_sec: 649.4997678040673,
+    avg_distance_km: 1.923171393274266
+  },
+  {
+    _id: 'casual',
+    trips: 3251203,
+    avg_duration_sec: 1201.2503654801008,
+    avg_distance_km: 2.1810466492622202
+  }
+]
+
+### Top 10 pares origem-destino — 747707 ms
+[
+  {
+    _id: {
+      start: 'Central Park S & 6 Ave',
+      end: 'Central Park S & 6 Ave'
+    },
+    trips: 6684
+  },
+  {
+    _id: {
+      start: '7 Ave & Central Park South',
+      end: '7 Ave & Central Park South'
+    },
+    trips: 6036
+  },
+  {
+    _id: {
+      start: 'Roosevelt Island Tramway',
+      end: 'Roosevelt Island Tramway'
+    },
+    trips: 3338
+  },
+  {
+    _id: {
+      start: 'Franklin St & Dupont St',
+      end: 'Jackson Ave & 49 Ave'
+    },
+    trips: 3108
+  },
+  {
+    _id: {
+      start: 'Norfolk St & Broome St',
+      end: 'Henry St & Grand St'
+    },
+    trips: 3106
+  },
+  {
+    _id: {
+      start: '55 Ave & Center Blvd',
+      end: 'Vernon Blvd & 50 Ave'
+    },
+    trips: 3085
+  },
+  {
+    _id: {
+      start: 'Jackson Ave & 49 Ave',
+      end: 'Franklin St & Dupont St'
+    },
+    trips: 3045
+  },
+  {
+    _id: {
+      start: 'Central Park S & Grand Army Plaza',
+      end: 'Central Park S & Grand Army Plaza'
+    },
+    trips: 2922
+  },
+  {
+    _id: {
+      start: 'Henry St & Grand St',
+      end: 'Norfolk St & Broome St'
+    },
+    trips: 2898
+  },
+  {
+    _id: {
+      start: 'Vernon Blvd & 50 Ave',
+      end: '55 Ave & Center Blvd'
+    },
+    trips: 2806
+  }
+]
+
+### Top 10 fluxo líquido por estação — 48683 ms
+[
+  {
+    _id: 'Broadway & W 56 St',
+    starts: 20582,
+    ends: 18656,
+    net: 1926
+  },
+  {
+    _id: 'Eastern Pkwy & Franklin Ave (NE Corner)',
+    starts: 16703,
+    ends: 15104,
+    net: 1599
+  },
+  {
+    _id: 'Eastern Pkwy & Washington Ave',
+    starts: 12093,
+    ends: 10503,
+    net: 1590
+  },
+  {
+    _id: 'Plaza St East & Flatbush Ave',
+    starts: 21359,
+    ends: 19919,
+    net: 1440
+  },
+  {
+    _id: 'W 56 St & 10 Ave',
+    starts: 24068,
+    ends: 22653,
+    net: 1415
+  },
+  {
+    _id: 'Sterling Pl & New York Ave',
+    starts: 8732,
+    ends: 7377,
+    net: 1355
+  },
+  {
+    _id: 'W 54 St & 9 Ave',
+    starts: 30328,
+    ends: 29013,
+    net: 1315
+  },
+  {
+    _id: 'W 49 St & 8 Ave',
+    starts: 21172,
+    ends: 19884,
+    net: 1288
+  },
+  {
+    _id: 'Eastern Pkwy & Troy Ave',
+    starts: 4564,
+    ends: 3466,
+    net: 1098
+  },
+  {
+    _id: 'Broadway & W 61 St',
+    starts: 32174,
+    ends: 31099,
+    net: 1075
+  }
+]
+
+### Série diária de março (31 dias) — 5558 ms
+[
+  {
+    _id: '2025-03-01',
+    trips: 97667
+  },
+  {
+    _id: '2025-03-02',
+    trips: 55033
+  },
+  {
+    _id: '2025-03-03',
+    trips: 79342
+  },
+  {
+    _id: '2025-03-04',
+    trips: 105105
+  },
+  {
+    _id: '2025-03-05',
+    trips: 71858
+  },
+  {
+    _id: '2025-03-06',
+    trips: 101652
+  },
+  {
+    _id: '2025-03-07',
+    trips: 97735
+  },
+  {
+    _id: '2025-03-08',
+    trips: 83113
+  },
+  {
+    _id: '2025-03-09',
+    trips: 80658
+  },
+  {
+    _id: '2025-03-10',
+    trips: 118425
+  },
+  {
+    _id: '2025-03-11',
+    trips: 133474
+  },
+  {
+    _id: '2025-03-12',
+    trips: 121409
+  },
+  {
+    _id: '2025-03-13',
+    trips: 117832
+  },
+  {
+    _id: '2025-03-14',
+    trips: 121204
+  },
+  {
+    _id: '2025-03-15',
+    trips: 92760
+  },
+  {
+    _id: '2025-03-16',
+    trips: 90226
+  },
+  {
+    _id: '2025-03-17',
+    trips: 86052
+  },
+  {
+    _id: '2025-03-18',
+    trips: 122958
+  },
+  {
+    _id: '2025-03-19',
+    trips: 131576
+  },
+  {
+    _id: '2025-03-20',
+    trips: 98120
+  },
+  {
+    _id: '2025-03-21',
+    trips: 103871
+  },
+  {
+    _id: '2025-03-22',
+    trips: 111107
+  },
+  {
+    _id: '2025-03-23',
+    trips: 82709
+  },
+  {
+    _id: '2025-03-24',
+    trips: 57657
+  },
+  {
+    _id: '2025-03-25',
+    trips: 123713
+  },
+  {
+    _id: '2025-03-26',
+    trips: 111594
+  },
+  {
+    _id: '2025-03-27',
+    trips: 115858
+  },
+  {
+    _id: '2025-03-28',
+    trips: 121523
+  },
+  {
+    _id: '2025-03-29',
+    trips: 143640
+  },
+  {
+    _id: '2025-03-30',
+    trips: 87200
+  },
+  {
+    _id: '2025-03-31',
+    trips: 102891
+  }
+]
+
+### Estações a <500 m de Union Square ($geoNear em stations) — 61 ms
+[
+  {
+    short_name: '5980.10',
+    name: 'E 17 St & Broadway',
+    capacity: 78,
+    dist_m: 124
+  },
+  {
+    short_name: '5905.12',
+    name: 'Broadway & E 14 St',
+    capacity: 114,
+    dist_m: 155
+  },
+  {
+    short_name: '5905.14',
+    name: 'University Pl & E 14 St',
+    capacity: 61,
+    dist_m: 193
+  },
+  {
+    short_name: '5938.11',
+    name: 'E 16 St & Irving Pl',
+    capacity: 79,
+    dist_m: 205
+  },
+  {
+    short_name: '6022.04',
+    name: 'E 16 St & 5 Ave',
+    capacity: 65,
+    dist_m: 232
+  },
+  {
+    short_name: '5947.06',
+    name: 'E 15 St & 5 Ave',
+    capacity: 73,
+    dist_m: 236
+  },
+  {
+    short_name: '5980.11',
+    name: 'Broadway & E 19 St',
+    capacity: 99,
+    dist_m: 267
+  },
+  {
+    short_name: '5863.07',
+    name: 'E 15 St & 3 Ave',
+    capacity: 78,
+    dist_m: 340
+  },
+  {
+    short_name: '5947.04',
+    name: 'W 13 St & 5 Ave',
+    capacity: 43,
+    dist_m: 342
+  },
+  {
+    short_name: '6055.08',
+    name: 'E 20 St & Park Ave',
+    capacity: 45,
+    dist_m: 353
+  },
+  {
+    short_name: '5788.15',
+    name: '4 Ave & E 12 St',
+    capacity: 39,
+    dist_m: 362
+  },
+  {
+    short_name: '5829.12',
+    name: 'E 11 St & Broadway',
+    capacity: 99,
+    dist_m: 381
+  },
+  {
+    short_name: '5788.12',
+    name: 'E 12 St & 3 Ave',
+    capacity: 70,
+    dist_m: 425
+  },
+  {
+    short_name: '6098.02',
+    name: 'W 20 St & 5 Ave',
+    capacity: 57,
+    dist_m: 431
+  },
+  {
+    short_name: '6098.10',
+    name: 'Broadway & E 21 St',
+    capacity: 54,
+    dist_m: 448
+  },
+  {
+    short_name: '5938.01',
+    name: 'E 19 St & 3 Ave',
+    capacity: 35,
+    dist_m: 471
+  },
+  {
+    short_name: '6013.12',
+    name: 'Gramercy Park N & Gramercy Park E',
+    capacity: 47,
+    dist_m: 495
+  },
+  {
+    short_name: '5872.08',
+    name: 'E 10 St & 5 Ave',
+    capacity: 43,
+    dist_m: 497
+  }
+]
+
+### Viagens a <300 m de Union Square em 2025-03-04 ($geoNear em trips) — 17634 ms
+[
+  {
+    trips: 1551
+  }
+]
+[
+  {
+    _id: false,
+    stations: 420
+  },
+  {
+    _id: true,
+    stations: 2100
+  }
+]
+
+### Cobertura GBFS -> trips ($lookup indexado, 2520 estações) — 1749 ms
+
+### Top 5 estações por bicicletas disponíveis (snapshot GBFS) — 8 ms
+[
+  {
+    station: 'Centre St & Worth St',
+    bikes: 112,
+    ebikes: 72,
+    docks: 2
+  },
+  {
+    station: 'Gansevoort St & Hudson St',
+    bikes: 108,
+    ebikes: 74,
+    docks: 0
+  },
+  {
+    station: 'Broadway & W 25 St',
+    bikes: 103,
+    ebikes: 94,
+    docks: 1
+  },
+  {
+    station: 'Broadway & E 14 St',
+    bikes: 102,
+    ebikes: 60,
+    docks: 0
+  },
+  {
+    station: 'W Broadway & Spring St',
+    bikes: 98,
+    ebikes: 66,
+    docks: 0
+  }
+]
+
+==========================================================
+ Benchmarks de índice
+==========================================================
+
+range count (com índice): 608392 docs — 188 ms
+  explain: 772 ms, 608392 docs, 608392 chaves
+range count (collection scan): 20904 ms, 20133497 docs
+
+station count (com índice): 36289 docs — 15 ms
+  explain: 2938 ms, 36289 docs, 36289 chaves
+station count (collection scan): 22670 ms, 20133497 docs
+
+==========================================================
+ Agregação $facet (um scan, três análises)
+==========================================================
+
+$facet — 56876 ms
+[
+  {
+    by_member: [
+      {
+        _id: 'member',
+        trips: 16882294,
+        avg_duration_sec: 649.4997678040673,
+        avg_distance_km: 1.923171393274266
+      },
+      {
+        _id: 'casual',
+        trips: 3251203,
+        avg_duration_sec: 1201.2503654801008,
+        avg_distance_km: 2.1810466492622202
+      }
+    ],
+    by_type: [
+      {
+        _id: 'electric_bike',
+        trips: 14115475
+      },
+      {
+        _id: 'classic_bike',
+        trips: 6018022
+      }
+    ],
+    long_trips: [
+      {
+        n: 167223
+      }
+    ]
+  }
+]
+
+==========================================================
+ CRUD
+==========================================================
+
+INSERT — 44 ms
+{
+  _id: 'TEST_RIDE_001',
+  rideable_type: 'classic_bike',
+  started_at: ISODate('2025-03-31T23:00:00.000Z'),
+  ended_at: ISODate('2025-03-31T23:10:00.000Z'),
+  duration_sec: 600,
+  distance_km: 1.2,
+  member_casual: 'member',
+  start_station: {
+    id: 'TEST',
+    name: 'Test Station'
+  },
+  end_station: null,
+  hour: 23,
+  dow: 1,
+  date: '2025-03-31',
+  month: '2025-03'
+}
+
+UPDATE — 25 ms
+{
+  _id: 'TEST_RIDE_001',
+  duration_sec: 650,
+  note: 'CRUD demo'
+}
+
+DELETE — 4 ms; restam 0
+
+UPDATE MANY (viagens >24h assinaladas) — 20455 ms; matched=3820 modified=3820
+[
+  {
+    _id: 'gt_24h',
+    n: 3820
+  }
+]
+
+FIM
