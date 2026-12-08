@@ -17,8 +17,9 @@ explora-os com operações CRUD e consultas de agregação.
 | Duplicados de `ride_id` | 0 |
 | Documentos em `trips` | 20.133.497 |
 | Tamanho lógico (BSON) | 10,05 GB |
+| Armazenamento físico dos dados | 3,09 GB (sem índices) |
 | Carga + índices | 933 s + 600 s |
-| Consultas indexadas vs. leitura sequencial | 111× a 1.511× |
+| Consultas indexadas vs. leitura sequencial | 27,1× e 7,7× (`find().explain`) |
 
 ## Estrutura
 

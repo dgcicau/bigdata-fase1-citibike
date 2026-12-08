@@ -39,12 +39,13 @@ escalabilidade da solução.
 \label{sec:ambito}
 
 O estudo cobre as viagens realizadas entre 1 de janeiro e 30 de junho de 2025
-(181 dias), num total de 20.133.497 registos distribuídos por 24 ficheiros CSV
-(3.929,2 MB) e os quatro \textit{feeds} GBFS do sistema. Todos os dados são reais
-e públicos; não foi gerado qualquer dado sintético. Os ficheiros mensais incluem
-207 viagens iniciadas em 2024-12-30 e 2024-12-31, mantidas para não perder
-registos. As ferramentas utilizadas foram DuckDB 2.0.1, Python 3.14, pymongo
-4.20.2 e MongoDB 8.0.38.
+(181 dias). Foram carregados 20.133.497 registos, distribuídos por 24 ficheiros
+CSV (3.929,2 MB), e os quatro \textit{feeds} GBFS do sistema. Desses registos,
+20.133.290 correspondem a viagens iniciadas no semestre; os restantes 207 foram
+iniciados em 2024-12-30 e 2024-12-31, mas chegaram nos ficheiros mensais e foram
+mantidos para não perder informação. Todos os dados são reais e públicos; não
+foi gerado qualquer dado sintético. As ferramentas utilizadas foram DuckDB 2.0.1,
+Python 3.14, pymongo 4.20.2 e MongoDB 8.0.38.
 
 \section{Estrutura do documento}
 \label{sec:estrutura}

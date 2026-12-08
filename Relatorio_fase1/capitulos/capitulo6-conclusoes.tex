@@ -4,19 +4,22 @@
 \section{Síntese do trabalho}
 \label{sec:sintese-final}
 
-Este trabalho partiu de 20.133.497 viagens reais realizadas em Nova Iorque entre
-janeiro e junho de 2025 e construiu sobre elas uma solução de armazenamento e
+Este trabalho partiu de 20.133.290 viagens iniciadas em Nova Iorque entre janeiro
+e junho de 2025 --- 20.133.497 registos carregados, incluindo 207 residuais de
+dezembro de 2024 --- e construiu sobre eles uma solução de armazenamento e
 exploração em MongoDB.
 
 A caracterização confirmou que o problema é genuinamente de Big Data: o volume
-cresce de 2,12 para 4,76 milhões de viagens por mês, a veracidade exige
-tratamento explícito de 169 estações descontinuadas e a variedade obriga a
+cresce de 2,12 para 4,76 milhões de partidas por mês, a veracidade exige
+tratamento explícito de 169 estações sem correspondência no catálogo recolhido
+e a variedade obriga a
 conciliar CSV, JSON e geometria. A auditoria mostrou que o nome da estação não é
 uma chave e que a estação tem de ser guardada dentro da viagem. O modelo
-documental tem quatro coleções e sete índices em \texttt{trips}; a carga atingiu 21.580 documentos
-por segundo e o conjunto ocupa 10,05 GB lógicos, comprimidos para 3,20 GB em
-disco. As consultas indexadas são entre 111 e 1.511 vezes mais rápidas do que a
-leitura sequencial.
+documental tem quatro coleções e sete índices em \texttt{trips}; a carga atingiu
+21.580 documentos por segundo e o conjunto ocupa 10,05 GB lógicos, comprimidos
+para 3,09 GB de armazenamento físico. Nos dois filtros medidos com
+\texttt{find().explain}, o índice reduziu o tempo de 20.904 para 772 ms no
+intervalo temporal e de 22.670 para 2.938 ms no filtro por estação.
 
 \section{Limitações}
 \label{sec:limitacoes}
@@ -25,19 +28,20 @@ O trabalho tem três limitações. A primeira é a ausência de recolha contínu
 GBFS: existe apenas um instantâneo, pelo que a Velocidade está demonstrada em
 modo \textit{batch} e apenas projetada em modo contínuo. A segunda é o custo das
 agregações de alta cardinalidade: a consulta de pares origem-destino demora 747,7
-segundos, valor incompatível com uso interativo. A terceira é que a arquitetura
-distribuída está definida, mas não implementada, pelo que as afirmações sobre CAP
-e BASE se fundamentam em desenho e não em medição.
+segundos, valor incompatível com uso interativo, e os rankings por nome podem
+reunir estações com códigos distintos. A terceira é que a arquitetura distribuída
+está definida, mas não implementada, pelo que as afirmações sobre CAP e BASE se
+fundamentam em desenho e não em medição.
 
 \section{Trabalho futuro}
 \label{sec:futuro}
 
 A fase seguinte responde diretamente a estas limitações: implementar um
-\textit{replica set} de três nós e testar falhas; configurar um \textit{cluster}
-com três shards e medir a distribuição e o custo das consultas dispersas;
-introduzir coleções pré-agregadas para os \textit{rankings} mais consultados;
-implementar autenticação SCRAM, controlo de acesso baseado em papéis e validação
-de esquema; e produzir pelo menos três visualizações com interpretação do valor
-para o domínio. O resultado esperado é uma solução em que o tempo de resposta das
-consultas analíticas deixe de crescer com o volume, mantendo a capacidade de
-responder a perguntas operacionais sobre rebalanceamento e procura.
+\textit{replica set} de três membros e testar falhas; configurar um
+\textit{cluster} com três shards e medir a distribuição e o custo das consultas
+dispersas; introduzir coleções pré-agregadas para os \textit{rankings} mais
+consultados; implementar autenticação SCRAM, controlo de acesso baseado em papéis
+e validação de esquema; e produzir pelo menos três visualizações com
+interpretação do valor para o domínio. A comparação deve usar filtros
+equivalentes, indicar as condições de execução e preservar os planos e as saídas
+obtidos, para que os tempos sejam interpretáveis e reproduzíveis.

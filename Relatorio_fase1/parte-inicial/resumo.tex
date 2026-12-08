@@ -1,18 +1,17 @@
 \tituloPretextual{Resumo}
 
-Este relatório descreve a primeira fase do desenvolvimento de uma solução de
-armazenamento, processamento e exploração de dados baseada em MongoDB, aplicada
-ao sistema de bicicletas partilhadas Citi Bike de Nova Iorque. O conjunto de
-dados reúne 20.133.497 viagens realizadas entre janeiro e junho de 2025, num
-total de 3,9 GB em formato CSV, complementado pelos \textit{feeds} GBFS de
-informação e de estado das estações. O trabalho caracteriza os dados segundo as
-dimensões do Big Data, justifica a adoção do modelo documental e apresenta a
-implementação de quatro coleções, sete índices na coleção de viagens, operações
-CRUD e doze consultas de agregação, incluindo consultas geoespaciais. Os resultados mostram uma carga
-de 21.580 documentos por segundo, 10,05 GB de dados e ganhos entre 111 e 1.511
-vezes das consultas indexadas face à leitura sequencial da coleção. Discute-se
-ainda a arquitetura distribuída planeada para a segunda fase, à luz do teorema
-CAP e das propriedades BASE.
+Esta fase do projeto analisa a utilização do sistema de bicicletas partilhadas
+Citi Bike de Nova Iorque. Foram carregados 20.133.497 registos dos ficheiros
+mensais de janeiro a junho de 2025, dos quais 20.133.290 correspondem a viagens
+iniciadas nesse semestre. Os dados das viagens foram complementados com
+informação GBFS sobre as estações e um instantâneo da sua disponibilidade. A
+solução utiliza DuckDB na preparação dos dados e MongoDB para guardar as viagens,
+as estações, as regiões e o estado observado. A incorporação da origem e do
+destino de cada viagem preserva o contexto histórico, incluindo os casos sem
+correspondência no catálogo de estações recolhido. Em dois filtros avaliados no
+nó local, os planos indexados reduziram o número de documentos examinados e o
+tempo de execução. Para uma fase posterior, propõe-se testar a replicação e o
+particionamento horizontal segundo os padrões de consulta identificados.
 
 \textbf{Palavras-chave}: MongoDB, NoSQL, Big Data, modelação documental, Citi
 Bike, agregação, geoespacial, CAP, BASE.

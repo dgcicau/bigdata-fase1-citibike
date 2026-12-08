@@ -511,11 +511,12 @@ def save(fig, name):
 # Daily trips
 d = pd.DataFrame(metrics["daily"])
 d["day"] = pd.to_datetime(d["day"])
+d = d[(d["day"] >= "2025-01-01") & (d["day"] <= "2025-06-30")]
 fig, ax = plt.subplots(figsize=(10, 4.5))
 ax.plot(d["day"], d["trips"], color=COLORS[0])
 ax.set_xlabel("Dia")
 ax.set_ylabel("Viagens")
-ax.set_title("Viagens por dia (2025-01 a 2025-06)")
+ax.set_title("Viagens por dia (2025-01-01 a 2025-06-30)")
 save(fig, "trips_per_day.png")
 
 # Hour

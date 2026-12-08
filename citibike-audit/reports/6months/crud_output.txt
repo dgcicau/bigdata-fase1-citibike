@@ -1,0 +1,10 @@
+CRUD sobre uma cópia real — coleção trips_ensaio_crud
+Documento copiado: _id = 8A37006C7A32066B
+Execução local, MongoDB 8.0.38, 2026-12-08
+
+insertOne:        42 ms
+findOne:           3 ms
+updateOne:         7 ms
+findOne (projeção): 2 ms
+deleteOne:         2 ms
+countDocuments após delete: 0

@@ -72,21 +72,25 @@ antecedeu esse ponto.
   `station_status`.
 - **Motivo:** cobre intervalo temporal, estação, perfil e proximidade
   geográfica; cada índice adicional penaliza a carga e ocupa espaço.
-- **Consequência:** 2,34 GB de índices e ganhos de 111× a 1.511× face à leitura
-  sequencial nos dois casos medidos com `explain`/`hint`.
+- **Consequência:** 2,34 GB de índices e tempos de plano `find` de 20.904 para
+  772 ms no intervalo temporal (27,1×) e de 22.670 para 2.938 ms no filtro por
+  estação (7,7×). Os rácios 111× e 1.511× de uma versão anterior comparavam
+  `countDocuments` no cliente com `find().explain` e foram removidos.
 
 ## D7. Chave de partição: `{start_station.id: "hashed"}`
 
 - **Alternativas:** `{started_at: 1}`, `{start_station.id: 1}` e
   `{month: 1, start_station.id: "hashed"}`.
-- **Decisão:** `{start_station.id: "hashed"}`, com a variante composta como
-  alternativa de reserva.
+- **Decisão:** `{start_station.id: "hashed"}` como candidata principal, com a
+  variante composta como alternativa; a escolha fica como hipótese a testar na
+  fase seguinte.
 - **Motivo:** as 2.265 estações de partida distribuem-se de forma uniforme (a
   maior concentra 0,37% e o top 10% concentra 38,92%), o que evita *hot spots*;
   as consultas por estação são o padrão dominante.
 - **Consequência:** consultas temporais passam a ser dispersas por todos os
   *shards*; a variante com `month` mitiga esse efeito à custa de maior
-  complexidade operacional.
+  complexidade operacional. Há ainda 7.367 partidas sem identificador de
+  estação, a considerar na distribuição. A fase 2 deve medir as duas chaves.
 
 ## D8. Relatório no template oficial, limitado a 20 páginas
 
@@ -98,14 +102,31 @@ antecedeu esse ponto.
   (`\DeclareRobustCommand{\pt-en}` renomeado para `\pten`). O PDF final tem 32
   páginas, das quais 8–27 são conteúdo.
 
-## D9. Utilização de inteligência artificial
+## D9. Revisão da Amanda (8 de dezembro de 2026)
 
-- **Ferramenta:** OpenCode com o modelo DeepSeek V4.1 Flash.
+- **Entrada:** revisão `Revisao_CitiBike_Fase1_para_Denis.docx`, confrontada com
+  o PDF e os ficheiros da revisão `7a92b33` do repositório.
+- **Alterações aplicadas:** universo corrigido para 20.133.290 viagens iniciadas
+  no semestre (20.133.497 registos carregados); média sobre 181 dias; Figura 1
+  regenerada sem os dias residuais de dezembro; Tabela 8 substituída pelos tempos
+  de `find().explain` (27,1× e 7,7×); CRUD refeito sobre uma cópia real em
+  `trips_ensaio_crud`; tabela de CAP separada por escrita e leitura, com
+  `regions`; sharding apresentado como hipótese; remoção das notas 8,5/9 e da
+  previsão de latência; índice de figuras reposto.
+- **Consequência:** o relatório mantém 20 páginas de conteúdo e passa a
+  distinguir o histórico, o estado observado e a arquitetura proposta.
+
+## D10. Utilização de inteligência artificial
+
+- **Ferramentas:** OpenCode com o modelo DeepSeek V4.1 Flash; ChatGPT na revisão
+  do texto e das saídas.
 - **Tarefas:** análise e comparação de datasets, discussão de modelação,
-  auditoria, indexação, arquitetura distribuída e revisão de texto.
+  auditoria, indexação, arquitetura distribuída, revisão de texto e verificação
+  da comparabilidade dos tempos.
 - **Verificação:** todo o código foi executado localmente; os números do
   relatório vêm de `citibike-audit/reports/6months/` e não de valores fornecidos
   pelo modelo; as respostas foram revistas antes de incorporação.
 - **Registo:** os excertos de prompts do Apêndice A devem ser transcritos do
   registo real de utilização antes da entrega; encontram-se assinalados como
-  campos a preencher.
+  campos a preencher. Este documento foi escrito na consolidação final e não
+  substitui os registos originais das interações.

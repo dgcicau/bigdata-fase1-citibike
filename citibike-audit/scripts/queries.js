@@ -349,35 +349,27 @@ print(" CRUD");
 print("==========================================================");
 
 t = Date.now();
-db.trips.insertOne({
-  _id: "TEST_RIDE_001",
-  rideable_type: "classic_bike",
-  started_at: ISODate("2025-03-31T23:00:00Z"),
-  ended_at: ISODate("2025-03-31T23:10:00Z"),
-  duration_sec: 600,
-  distance_km: 1.2,
-  member_casual: "member",
-  start_station: { id: "TEST", name: "Test Station" },
-  end_station: null,
-  hour: 23,
-  dow: 1,
-  date: "2025-03-31",
-  month: "2025-03",
-});
-print(`\nINSERT — ${Date.now() - t} ms`);
-printjson(db.trips.findOne({ _id: "TEST_RIDE_001" }));
+const ensaio = db.getCollection("trips_ensaio_crud");
+const viagem = db.trips.findOne();
+if (!viagem || ensaio.findOne({ _id: viagem._id }))
+  throw new Error("Escolher uma viagem ausente da coleção de ensaio");
+const chave = { _id: viagem._id };
+
+ensaio.insertOne(viagem);
+print(`\nINSERT (cópia real) — ${Date.now() - t} ms; _id=${viagem._id}`);
 
 t = Date.now();
-db.trips.updateOne(
-  { _id: "TEST_RIDE_001" },
-  { $set: { duration_sec: 650, note: "CRUD demo" } }
-);
-print(`\nUPDATE — ${Date.now() - t} ms`);
-printjson(db.trips.findOne({ _id: "TEST_RIDE_001" }, { duration_sec: 1, note: 1 }));
+printjson(ensaio.findOne(chave));
+print(`READ — ${Date.now() - t} ms`);
 
 t = Date.now();
-db.trips.deleteOne({ _id: "TEST_RIDE_001" });
-print(`\nDELETE — ${Date.now() - t} ms; restam ${db.trips.countDocuments({ _id: "TEST_RIDE_001" })}`);
+printjson(ensaio.updateOne(chave, { $set: { nota_ensaio: "revista" } }));
+print(`UPDATE — ${Date.now() - t} ms`);
+printjson(ensaio.findOne(chave, { nota_ensaio: 1 }));
+
+t = Date.now();
+printjson(ensaio.deleteOne(chave));
+print(`DELETE — ${Date.now() - t} ms; restam ${ensaio.countDocuments(chave)}`);
 
 db.trips.updateMany(
   { quality_flag: "gt_24h" },

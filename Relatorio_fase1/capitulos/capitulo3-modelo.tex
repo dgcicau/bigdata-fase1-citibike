@@ -4,32 +4,52 @@
 \section{Comparação e seleção do modelo}
 \label{sec:comparacao}
 
-A escolha foi feita por comparação com as alternativas, tendo em conta o padrão
-de acesso identificado. O modelo relacional obrigaria a junções em todas as
-consultas analíticas, a migrações de esquema e a uma extensão para geometria. O
-modelo chave-valor oferece distribuição simples, mas não agregações nem filtros
-por atributos internos. O modelo documental, pelo contrário, trata a viagem como
-unidade autocontida, suporta índices secundários e geoespaciais e permite
-agregações nativas \parencite{sadalage2012}.
+A escolha foi feita por comparação com as alternativas, tendo em conta as
+perguntas concretas da fase 1: localizar viagens por instante, agregar por
+estação, filtrar por perfil e procurar estações próximas. A
+Tabela~\ref{tab:modelos} resume a adequação de cada modelo.
 
-O modelo documental foi o escolhido. A razão principal é que origem, destino,
-duração e distância são sempre consultados em conjunto. Guardar a viagem como um
-documento elimina junções no caminho crítico e permite indexar diretamente os
-atributos usados nos filtros.
+\begin{table}[!htb]
+\caption{Adequação dos modelos NoSQL às perguntas da fase 1}
+\label{tab:modelos}
+\begin{tabular}{p{2.4cm} p{10.9cm}}
+\hline\hline
+Modelo & Adequação ao Citi Bike \\ [0.5ex]
+\hline
+Chave--valor & A pesquisa por \texttt{ride\_id} ajusta-se; rankings e
+proximidade exigiriam estruturas adicionais. \\
+Famílias de colunas & Favorece leituras por estação e período; o projeto também
+consulta destino, perfil e localização. \\
+Grafo & Facilitaria percursos e conectividade; a maioria das perguntas agrega
+viagens por atributos. \\
+Documentos & Reúne instantes, perfil e extremos geográficos; os subdocumentos e
+os índices secundários e geoespaciais correspondem a esses acessos. \\
+\hline
+\end{tabular}
+\end{table}
+
+O modelo documental foi o escolhido: a viagem é uma unidade de análise que pode
+ser lida e agregada com o respetivo contexto, sem junções no caminho crítico. Em
+\texttt{trips}, o \texttt{\_id} corresponde ao \texttt{ride\_id}; os subdocumentos
+de partida e chegada preservam o código, o nome e as coordenadas disponíveis
+para essa viagem. Uma alternativa normalizada também poderia preservar a
+história, desde que mantivesse versões do catálogo de estações.
 
 \section{Esquema implementado}
 \label{sec:esquema}
 
 A base de dados \texttt{citibike} tem quatro coleções. A coleção \texttt{trips}
 contém uma viagem por documento, identificada pelo \texttt{ride\_id} original. A
-Listagem~\ref{lst:schema} apresenta um documento real.
+Listagem~\ref{lst:schema} reproduz a estrutura de um documento efetivamente
+carregado.
 
-\lstinputlisting[language=Java,caption={Documento da coleção \texttt{trips}},label={lst:schema}]{listagens/schema-trips.js}
+\lstinputlisting[language=Java,caption={Estrutura de um documento da coleção \texttt{trips}},label={lst:schema}]{listagens/schema-trips.js}
 
 As restantes coleções desempenham papéis distintos: \texttt{stations} é a
 dimensão atual das 2.520 estações do GBFS, indexada pelo UUID e com o código
 curto em \texttt{short\_name}; \texttt{regions} guarda as 7 regiões do sistema; e
-\texttt{station\_status} guarda o instantâneo de disponibilidade, com bicicletas,
+\texttt{station\_status} guarda um instantâneo de disponibilidade na fase 1
+(histórico de instantâneos previsto para a fase seguinte), com bicicletas,
 e-bikes e docas livres por estação.
 
 \section{Embutir ou referenciar}
@@ -46,7 +66,7 @@ escolha.
 \hline\hline
 Dados & Decisão & Justificação \\ [0.5ex]
 \hline
-Estação na viagem & embutir & A viagem é histórica; nome e coordenadas mudam. Evita junções e preserva as estações descontinuadas. \\
+Estação na viagem & embutir & A viagem é histórica; nome e coordenadas mudam. Evita junções e preserva as estações ausentes do catálogo recolhido. \\
 Tipo de bicicleta e utilizador & embutir & Baixa cardinalidade e uso frequente em filtros. \\
 Capacidade e região & referenciar & Mudam devagar e são usadas em análises de rebalanceamento. \\
 Disponibilidade & coleção própria & Série temporal que cresce indefinidamente. \\
@@ -54,11 +74,12 @@ Disponibilidade & coleção própria & Série temporal que cresce indefinidament
 \end{tabular}
 \end{table}
 
-A alternativa normalizada pouparia cerca de 4,8 GB, porque o documento passaria
-de 499,5 para aproximadamente 260 bytes. Em contrapartida, obrigaria a uma junção
-em todas as consultas e, mais grave, perderia as 169 estações que já não existem
-no GBFS: 1,84 milhões de referências ficariam sem nome e sem coordenadas. O
-espaço adicional foi considerado um custo aceitável.
+A alternativa normalizada pouparia espaço, mas obrigaria a uma junção em todas
+as consultas e a manter versões do catálogo. Sem esse versionamento, as 169
+estações que não têm correspondência no instantâneo GBFS deixariam 1,84 milhões de referências sem
+nome e sem coordenadas. Com versionamento, o custo de junção manter-se-ia. O
+espaço adicional do modelo embutido foi considerado um custo aceitável
+\parencite{sadalage2012}.
 
 \section{Dimensionamento}
 \label{sec:dimensionamento}
@@ -66,9 +87,8 @@ espaço adicional foi considerado um custo aceitável.
 O tamanho do documento foi medido por codificação BSON de uma amostra de 10.000
 viagens: média de 499,5 bytes, mediana de 499, percentil 95 de 513 e máximo de
 539. A variância é muito baixa, o que é favorável à compressão e à distribuição
-por shards. Com três meses eram 7.324.003 viagens, 3,66 GB de BSON, 1,14 GB em
-disco e 0,78 GB de índices; com seis meses são 20.133.497 viagens, 10,05 GB,
-3,20 GB e 2,34 GB. A projeção para doze meses é de 40.266.994 viagens, 20,1 GB
-de BSON, 6,4 GB em disco e 4,7 GB de índices. A diferença entre os 10,05 GB
-lógicos e os 3,20 GB em disco resulta da compressão \textit{snappy} do
-WiredTiger.
+por shards. No fim da carga, com seis meses, a coleção \texttt{trips} registou
+20.133.497 documentos, 10,05 GB lógicos, 3,09 GB de armazenamento físico de dados
+(sem índices) e 2,34 GB de índices. A medição foi feita com \texttt{collStats} após a criação dos índices. A
+diferença entre os 10,05 GB lógicos e os 3,09 GB físicos resulta da compressão
+\textit{snappy} do WiredTiger.

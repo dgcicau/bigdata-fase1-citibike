@@ -6,8 +6,13 @@
 
 Foi utilizada a ferramenta \emph{OpenCode}, um agente de linha de comandos
 baseado no modelo \emph{DeepSeek V4.1 Flash}, como apoio à análise, à
-implementação e à redação. Não foram submetidos à ferramenta dados pessoais,
-investigação não publicada ou documentos confidenciais.
+implementação e à redação. Na revisão do relatório foi também utilizado o
+\emph{ChatGPT}, para confrontar o texto com o enunciado, ler as saídas de execução
+guardadas no repositório e verificar a comparabilidade dos tempos da
+Tabela~\ref{tab:bench}. Essa revisão não executou a carga nem os testes MongoDB;
+os valores continuaram a ser confirmados nas saídas do grupo. Não foram
+submetidos dados pessoais, investigação não publicada ou documentos
+confidenciais.
 
 \section{Tarefas apoiadas e prompts}
 \label{sec:ia-tarefas}
@@ -29,6 +34,7 @@ Tutoria & <<prompt real 3>> \\
 Auditoria dos dados & <<prompt real 4>> \\
 Indexação & <<prompt real 5>> \\
 CAP e BASE & <<prompt real 6>> \\
+Revisão e verificação & <<prompt real 7>> \\
 \hline
 \end{tabular}
 \end{table}
@@ -48,11 +54,14 @@ Todo o conteúdo foi verificado antes de ser incluído no relatório:
     \parencite{mongodb2025} e com a literatura sobre sistemas distribuídos
     \parencite{kleppmann2017,brewer2012,pritchett2008};
     \item os valores numéricos foram recalculados e comparados entre a auditoria
-    em DuckDB e as estatísticas do MongoDB.
+    em DuckDB e as estatísticas do MongoDB;
+    \item a distinção entre os tempos de \texttt{countDocuments} e de
+    \texttt{find().explain} foi verificada diretamente nas saídas guardadas.
 \end{itemize}
 
 O código, os resultados das execuções, o registo de decisões e o histórico de
 alterações estão disponíveis em
 \url{https://github.com/dgcicau/bigdata-fase1-citibike}. O registo de decisões
-(\texttt{DECISOES.md}) documenta as alternativas consideradas e as correções
-aplicadas em cada revisão do relatório.
+(\texttt{DECISOES.md}) foi escrito na consolidação final e documenta as
+alternativas e correções; não substitui os registos originais das interações,
+que devem acompanhar os prompts transcritos.

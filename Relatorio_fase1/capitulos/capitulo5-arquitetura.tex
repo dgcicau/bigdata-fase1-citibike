@@ -8,28 +8,32 @@ CAP e das propriedades BASE \parencite{kleppmann2017}.
 \section{Replica set}
 \label{sec:replicaset}
 
-A topologia prevista é um \textit{replica set} de três nós (um primário e dois
-secundários), que garante quórum para eleições e continuidade perante a falha de
-um nó. As garantias variam consoante a coleção: \texttt{trips} usa
+A topologia prevista é um \textit{replica set} de três membros com dados. Com uma
+maioria de membros votantes disponíveis e comunicantes, pode ser eleito um
+primário após uma falha; durante a eleição pode haver um intervalo sem escritas.
+As garantias variam consoante a coleção: \texttt{trips} usa
 \texttt{writeConcern} e \texttt{readConcern} de \texttt{majority}, porque uma
 viagem perdida é um registo histórico perdido; \texttt{station\_status} usa
 \texttt{writeConcern} de 1 e leitura de secundários, porque um instantâneo
-desatualizado é corrigido pelo seguinte.
+desatualizado é corrigido pelo seguinte; \texttt{stations} e \texttt{regions}
+usam \texttt{majority}.
 
 \section{Sharding}
 \label{sec:sharding}
 
-A escolha da chave de partição depende da distribuição real. As 2.265 estações de
-partida estão suficientemente dispersas: a estação com mais viagens concentra
-0,37\% do total, o top 1\% concentra 6,12\% e o top 10\% concentra 38,92\%.
-Foram consideradas três alternativas: \texttt{\{start\_station.id: "hashed"\}},
-que distribui uniformemente e favorece consultas por estação, mas dispersa as
-consultas temporais; \texttt{\{started\_at: 1\}}, favorável a séries temporais,
-mas com um ponto quente no mês corrente; e \texttt{\{month: 1,
-start\_station.id: "hashed"\}}, que combina localidade temporal e distribuição,
-ao custo de um prefixo monotónico. A escolha recai na primeira, por demonstrar
-de forma mais clara o compromisso entre distribuição e custo de consulta,
-ficando a terceira como plano de reserva a validar experimentalmente.
+A escolha da chave de partição depende da distribuição real e é, nesta fase, uma
+hipótese a testar. As 2.265 estações de partida estão suficientemente dispersas:
+a estação com mais viagens concentra 0,37\% do total, o top 1\% concentra 6,12\%
+e o top 10\% concentra 38,92\%. Há ainda 7.367 partidas sem identificador de
+estação, que têm de ser consideradas na distribuição. Foram comparadas três
+alternativas: \texttt{\{start\_station.id: "hashed"\}}, que distribui
+uniformemente e favorece consultas por estação, mas dispersa as consultas
+temporais; \texttt{\{started\_at: 1\}}, favorável a séries temporais, mas com um
+ponto quente no mês corrente; e \texttt{\{month: 1, start\_station.id:
+"hashed"\}}, que combina localidade temporal e distribuição, ao custo de um
+prefixo monotónico. A primeira é a candidata principal; a terceira fica como
+alternativa. A fase seguinte deve medir a distribuição e o custo das consultas
+por estação e por período com as duas chaves.
 
 \section{Teorema CAP}
 \label{sec:cap}
@@ -37,26 +41,33 @@ ficando a terceira como plano de reserva a validar experimentalmente.
 O teorema CAP estabelece que, perante uma partição de rede, um sistema
 distribuído tem de escolher entre consistência e disponibilidade
 \parencite{brewer2012}. A contribuição deste trabalho é mostrar que a escolha não
-é feita uma vez para toda a base de dados: é feita por coleção.
+é feita uma vez para toda a base de dados: é feita por operação e por coleção.
 
-O MongoDB, com um primário por shard e escritas maioritárias, é um sistema
-orientado à consistência: perante uma partição, o lado minoritário deixa de
-aceitar escritas. É a escolha correta para \texttt{trips}, onde a integridade do
-registo histórico prevalece sobre a disponibilidade.
+Com um primário por \textit{shard} e confirmação maioritária, o MongoDB pode
+aguardar ou recusar operações quando não há membros suficientes acessíveis. É a
+política adequada para \texttt{trips}, onde a integridade do registo histórico
+prevalece sobre a disponibilidade imediata.
 
-Para \texttt{station\_status} a escolha é a inversa. Um painel de disponibilidade
-que não responde é inútil; um painel com 30 segundos de atraso continua a ser
-útil. Ao ler de secundários e ao aceitar escritas com \texttt{writeConcern} de 1,
-o sistema privilegia a disponibilidade, aceitando divergência temporária.
+Para \texttt{station\_status} a política é diferente: um painel de disponibilidade
+que não responde é inútil, pelo que se aceita ler de um secundário um estado
+anterior. Essa leitura não permite escrever num secundário isolado; apenas
+mostra a última observação disponível. O compromisso depende da operação e dos
+membros alcançáveis \parencite{brewer2012,mongodb2025}.
 
 \section{Propriedades BASE}
 \label{sec:base}
 
 As propriedades BASE descrevem sistemas que privilegiam a disponibilidade
-\parencite{pritchett2008}. O \textit{feed} GBFS é o exemplo canónico: cada
-instantâneo é um estado transitório (\textit{soft state}) e o sistema converge
-para a realidade no instantâneo seguinte (\textit{eventually consistent}),
-mantendo-se disponível para leitura (\textit{basically available}).
+\parencite{pritchett2008}. Em \texttt{station\_status}, cada instantâneo é um
+estado transitório (\textit{soft state}); a aplicação pode mostrar a última
+observação. Quando a comunicação é retomada, uma réplica aplica as escritas
+confirmadas que lhe faltavam e converge com as restantes
+(\textit{eventually consistent}), mantendo-se disponível para leitura
+(\textit{basically available}). Uma nova recolha GBFS é, porém, outra observação
+do mundo físico: tem tempo e significado diferentes do atraso de replicação, que
+também pode afetar a leitura de uma viagem recém-inserida, mesmo que os seus
+atributos históricos permaneçam inalterados
+\parencite{pritchett2008,kleppmann2017}.
 
 É importante sublinhar o que \emph{não} é BASE neste trabalho. A coleção
 \texttt{trips} não é eventualmente consistente: é um registo imutável, escrito
@@ -67,20 +78,24 @@ contabilizada existe de facto.
 \section{Síntese}
 \label{sec:sintese-arq}
 
-A Tabela~\ref{tab:cap} resume a arquitetura. A mesma base alberga dois domínios
-de consistência distintos, o que é possível porque o MongoDB permite configurar
-as garantias ao nível da operação.
+A Tabela~\ref{tab:cap} resume a política proposta por coleção. A mesma base
+alberga domínios com garantias distintas, o que é possível porque o MongoDB
+permite configurar as garantias ao nível da operação.
 
 \begin{table}[!htb]
-\caption{Domínios de consistência por coleção}
+\caption{Política de escrita e leitura por coleção}
 \label{tab:cap}
-\begin{tabular}{l l l l}
+\begin{tabular}{l l p{8.2cm}}
 \hline\hline
-Coleção & Modelo & Escrita & Leitura \\ [0.5ex]
+Coleção & Escrita & Leitura e consequência \\ [0.5ex]
 \hline
-\texttt{trips} & CP & majority & majority \\
-\texttt{station\_status} & AP/BASE & 1 & secundário \\
-\texttt{stations} & CP & majority & primário \\
+\texttt{trips} & \texttt{majority} & Primário com \texttt{readConcern}
+\texttt{majority} nas consultas que exigem registos confirmados pela maioria. \\
+\texttt{station\_status} & 1 & O painel pode ler de um secundário e mostrar a
+idade da observação; uma escrita confirmada só pelo primário pode sofrer
+\textit{rollback} após falha. \\
+\texttt{stations}, \texttt{regions} & \texttt{majority} & Leitura do primário com
+\texttt{majority} para alterações de catálogo que devam estar confirmadas. \\
 \hline
 \end{tabular}
 \end{table}

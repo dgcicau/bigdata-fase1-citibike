@@ -9,11 +9,13 @@ Data e, a partir dessa caracterização, justifica a arquitetura adotada.
 
 O volume cresce de forma marcadamente sazonal, como mostra a
 Tabela~\ref{tab:volume}. Entre janeiro e junho de 2025 o sistema passou de 2,12
-milhões para 4,76 milhões de viagens por mês, ou seja, mais do dobro. No total
-são 20.133.497 viagens e 3.929,2 MB de CSV.
+milhões para 4,76 milhões de partidas por mês. No total
+foram carregados 20.133.497 registos e 3.929,2 MB de CSV; destes registos,
+20.133.290 são viagens iniciadas no semestre e 207 são residuais de dezembro de
+2024.
 
 \begin{table}[!htb]
-\caption{Volume de viagens e de dados por mês}
+\caption{Volume de registos carregados e de dados por mês}
 \label{tab:volume}
 \begin{tabular}{l r r r}
 \hline\hline
@@ -32,15 +34,15 @@ Mês & Ficheiros & Viagens & CSV (MB) \\ [0.5ex]
 \end{tabular}
 \end{table}
 
-A média é de 111.235 viagens por dia. O máximo diário ocorreu a 11 de junho, com
-193.279 viagens, e o mínimo a 16 de fevereiro, com 29.813 --- um domingo de mau
-tempo. A Figura~\ref{fig:diaria} mostra a série diária, onde a sazonalidade e a
-irregularidade meteorológica são evidentes.
+Nos 181 dias do semestre a média é de 111.234 partidas por dia. O máximo diário
+ocorreu a 11 de junho, com 193.279 viagens, e o mínimo a 16 de fevereiro, com
+29.813. A Figura~\ref{fig:diaria} mostra a série diária do semestre, onde a
+sazonalidade é evidente.
 
 \begin{figure}[!htb]
 \centering
 \caption{Viagens por dia entre janeiro e junho de 2025}
-\includegraphics[width=0.82\textwidth]{trips_per_day}
+\includegraphics[width=0.72\textwidth]{trips_per_day}
 \label{fig:diaria}
 \end{figure}
 
@@ -50,19 +52,21 @@ irregularidade meteorológica são evidentes.
 Existem duas velocidades distintas. A primeira é \emph{batch}: os ficheiros de
 viagens são publicados mensalmente, com todos os registos do mês anterior. A
 segunda é contínua: o \textit{feed} \texttt{station\_status} é atualizado a cada
-60 segundos para as 2.520 estações, o que corresponde a um potencial de 3,6
-milhões de documentos de estado por dia \parencite{gbfs2023}. As viagens são um
-registo histórico imutável que chega em blocos; o estado das estações é uma série
-temporal volátil que só tem valor se for capturada no momento. O protótipo inclui
-apenas um instantâneo do GBFS, sendo a recolha contínua trabalho previsto para a
-fase seguinte.
+60 segundos para as 2.520 estações, o que corresponderia a 3.628.800 observações
+por dia se cada estação fosse registada em todos os minutos --- uma projeção de
+carga, não uma medida, porque o estado pode manter-se entre recolhas. As viagens
+chegam em blocos; o estado das estações é uma série temporal volátil. O protótipo inclui apenas um instantâneo do GBFS,
+sendo a recolha contínua trabalho previsto para a fase seguinte.
 
 \section{Variedade}
 \label{sec:variedade}
 
-O conjunto combina registos tabulares (CSV com 13 colunas), documentos JSON com
-estrutura variável (GBFS) e geometria (coordenadas WGS84 convertidas em GeoJSON).
-A variedade é também semântica: o GBFS identifica cada estação por um UUID,
+O conjunto combina registos tabulares, documentos JSON com estrutura variável
+(GBFS) e geometria (coordenadas WGS84 convertidas em GeoJSON). A vista
+consolidada dos CSV tem 13 colunas, embora os tipos inferidos para os
+identificadores de estação variem entre ficheiros (texto ou número); o DuckDB
+resolve a diferença com \texttt{union\_by\_name} e a carga normaliza o campo. A
+variedade é também semântica: o GBFS identifica cada estação por um UUID,
 enquanto os CSV usam um código curto no formato \texttt{NNNN.NN}. Fazer a ponte
 entre os dois exige o campo \texttt{short\_name} na coleção de estações.
 
@@ -79,26 +83,30 @@ Tabela~\ref{tab:veracidade} resume os resultados.
 \hline\hline
 Teste & Resultado & Veredicto \\ [0.5ex]
 \hline
-CSV com o mesmo esquema & 24/24 & conforme \\
+CSV com cabeçalhos iguais & 24/24 & conforme \\
+Colunas na vista consolidada & 13 & conforme \\
 \texttt{ride\_id} único & 20.133.497 & conforme \\
 Duplicados & 0 & conforme \\
 Nulos nas chaves temporais e de utilizador & 0 & conforme \\
-Estação inicial ausente & 7.367 (0,04\%) & limitação \\
-Estação final ausente & 56.926 (0,28\%) & limitação \\
+ID de estação inicial em falta & 7.367 (0,04\%) & limitação \\
+ID de estação final em falta & 56.926 (0,28\%) & limitação \\
 Durações superiores a 24 horas & 3.820 (0,019\%) & limitação \\
-Coordenadas fora de Nova Iorque & 48 & limitação \\
+Coordenadas fora da área & 48 (16 partidas, 32 chegadas) & limitação \\
 Estações usadas presentes no GBFS & 2.168/2.337 (92,8\%) & limitação \\
 \hline
 \end{tabular}
 \end{table}
 
-O resultado mais importante não é a ausência de erros, mas a sua natureza. As
-169 estações usadas nas viagens que já não existem no GBFS representam 1,84
-milhões de referências, cerca de 4,6\% das referências de estação. Acresce que 100 nomes de estação
-correspondem a dois identificadores distintos e que 4 identificadores aparecem
-com dois nomes. Isto mostra que \emph{o nome da estação não é uma chave}: muda ao
-longo do tempo. Esta conclusão, obtida na auditoria, determina diretamente o
-modelo apresentado no Capítulo~\ref{cap:modelo}.
+O resultado mais importante não é a ausência de erros, mas a sua natureza. Em
+56.926 viagens falta o identificador da estação final, mas só em 54.359 falta
+também o nome. As 48 coordenadas fora da área de controlo correspondem a 16
+partidas e 32 chegadas, não necessariamente a 48 viagens distintas. As 169
+estações usadas nas viagens que não têm correspondência no instantâneo GBFS representam 1,84 milhões
+de referências, cerca de 4,6\% das referências de estação. Acresce que 100 nomes
+de estação correspondem a dois identificadores distintos e que 4 identificadores
+aparecem com dois nomes. Isto mostra que \emph{o nome da estação não é uma
+chave}: muda ao longo do tempo. Esta conclusão, obtida na auditoria, determina
+diretamente o modelo apresentado no Capítulo~\ref{cap:modelo}.
 
 \section{Valor}
 \label{sec:valor}
@@ -106,32 +114,30 @@ modelo apresentado no Capítulo~\ref{cap:modelo}.
 O valor analítico está na capacidade de responder a perguntas operacionais: que
 estações geram mais fluxo, onde há desequilíbrio entre partidas e chegadas, como
 evolui a adoção de bicicletas elétricas e de que forma a sazonalidade afeta a
-procura. A Figura~\ref{fig:hora} evidencia o padrão típico de mobilidade urbana,
-com um pico às 17h e um vale às 4h, compatível com a alternância entre casa e
-trabalho.
+procura. Na coleção completa, a maior contagem horária ocorre às 17h, com
+1.879.693 partidas, e a menor às 4h, com 66.499; a
+Figura~\ref{fig:hora} evidencia esse padrão, consistente com a alternância entre
+casa e trabalho. O histórico permite selecionar locais e horários para análise de
+redistribuição; confirmar que faltaram bicicletas ou docas num dia passado
+exigiria observações de disponibilidade desse período. Em síntese, o Volume
+justifica a arquitetura Big Data; a Velocidade distingue o histórico mensal do
+estado quase em tempo real; a Variedade obriga a conciliar CSV, JSON e geometria;
+a Veracidade obriga a preservar estações sem correspondência no catálogo; e o
+Valor orienta as consultas para o rebalanceamento e a procura.
 
 \begin{figure}[!htb]
 \centering
 \caption{Distribuição das viagens por hora do dia}
-\includegraphics[width=0.72\textwidth]{trips_per_hour}
+\includegraphics[width=0.62\textwidth]{trips_per_hour}
 \label{fig:hora}
 \end{figure}
-
-\section{Síntese das dimensões}
-\label{sec:sintese}
-
-A avaliação atribui 9,0 a Volume, Velocidade e Valor e 8,5 a Variedade e
-Veracidade, com média de 8,8. O Volume é a dimensão que justifica a arquitetura
-Big Data; a Veracidade é a que mais influencia o modelo, por obrigar a preservar
-estações descontinuadas dentro de cada viagem.
 
 \section{Arquitetura da solução}
 \label{sec:arquitetura}
 
-A solução organiza-se em quatro camadas. A \emph{origem} preserva sem alteração
-os ZIP mensais e os JSON do GBFS. A \emph{preparação} usa DuckDB para validar,
-calcular estatísticas e derivar campos. O \emph{serviço} é o MongoDB, com quatro
-coleções, índices e validação. O \emph{consumo} faz-se por mongosh e Python, para
-agregações, CRUD e visualização. Manter os dados originais intactos permite
-repetir a auditoria e a carga sem novo \textit{download}; foi essa propriedade
-que permitiu refazer o processo quando o âmbito passou de três para seis meses.
+A solução organiza-se em quatro camadas. A \emph{origem} preserva os ZIP
+mensais e os JSON do GBFS. A \emph{preparação} usa DuckDB para validar e derivar
+campos. O \emph{serviço} é o MongoDB, com quatro coleções, índices e validação. O
+\emph{consumo} faz-se por mongosh e Python. Manter os originais permite repetir a
+auditoria e a carga sem novo \textit{download}; foi essa propriedade que permitiu
+refazer o processo quando o âmbito passou de três para seis meses.
