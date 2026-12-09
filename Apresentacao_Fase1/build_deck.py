@@ -326,7 +326,7 @@ s = prs.slides.add_slide(BLANK)
 header(s, 6, "Arquitetura da solução", "quatro camadas")
 steps = [
     ("Origem", "ZIP mensais\n+ JSON GBFS"),
-    ("Preparação", "DuckDB: validar\ne derivar campos"),
+    ("Preparação", "Python: validar\ne derivar campos"),
     ("Serviço", "MongoDB 8.0\n4 coleções"),
     ("Consumo", "mongosh e Python\nconsultas e CRUD"),
 ]
@@ -350,13 +350,13 @@ for i, (name, desc) in enumerate(steps):
         arrow.line.fill.background()
     x += 3.0
 bullets(s, 0.85, 4.55, 11.6, 1.9, [
-    ("Carregamento em streaming: DuckDB lê os CSV e o pymongo insere em lotes de 20.000", 0),
+    ("Carregamento em streaming: Python lê os CSV e o pymongo insere em lotes de 20.000", 0),
     ("Sem CSV consolidado intermédio: menos disco e uma só passagem de I/O", 0),
     ("Ficheiros originais preservados: auditoria e carga reprocessáveis", 0),
 ], size=13.5, gap=10)
 notes(s, "4:15 \u2014 A solução tem quatro camadas. A preparação é feita em "
-         "DuckDB e a carga em streaming para MongoDB, sem ficheiro intermédio. "
-         "Os originais ficam guardados para repetir a auditoria.")
+         "scripts Python e a carga em streaming para MongoDB, sem ficheiro "
+         "intermédio. Os originais ficam guardados para repetir a auditoria.")
 
 # ---------------------------------------------------------------------------
 # 7. Modelo NoSQL: alternativas
@@ -571,7 +571,7 @@ table(s, rows, 0.8, 1.6, 11.8, 3.55, [4.5, 2.2, 5.1], size=11.5,
       header_size=11.5, row_h=[0.45, 0.42, 0.42, 0.42, 0.42, 0.42, 0.42, 0.42])
 bullets(s, 0.85, 5.3, 11.7, 1.4, [
     ("Os rankings agrupam pelo nome; nomes e IDs não são equivalentes. Para uma estação física, agregar por ID.", 0),
-    ("No fluxo líquido, DuckDB regista 18.657 chegadas e o MongoDB 18.656: um registo por reconciliar.", 0),
+    ("No fluxo líquido, a auditoria regista 18.657 chegadas e o MongoDB 18.656: um registo por reconciliar.", 0),
 ], size=10.5, gap=5)
 notes(s, "9:00 \u2014 Implementámos doze consultas. As agregações de grupo "
          "situam-se entre 17 e 27 segundos. A exceção é o ranking de pares por "

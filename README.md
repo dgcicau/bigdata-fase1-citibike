@@ -24,12 +24,14 @@ explora-os com operações CRUD e consultas de agregação.
 ## Estrutura
 
 ```
-Relatorio_fase1/     Relatório LaTeX (template IPBeja) e PDF compilado
-citibike-audit/      Auditoria, ETL e consultas sobre o Citi Bike
-  scripts/           audit.py, load_mongo.py, queries.js, schema_validation.js
-  reports/           Métricas, figuras e saídas reais de execução
-instacart-audit/     Estudo comparativo inicial (scripts e relatórios)
-DECISOES.md          Registo de decisões e alternativas
+Relatorio_fase1/        Relatório LaTeX (template IPBeja) e PDF compilado
+citibike-audit/         Auditoria, ETL e consultas sobre o Citi Bike
+  scripts/              audit.py, load_mongo.py, queries.js, schema_validation.js
+  reports/              Métricas, figuras e saídas reais de execução
+Apresentacao_Fase1/     Apresentação de 18 slides + roteiro por orador
+Documentacao/           Guia completo de contexto, conceitos e comandos
+instacart-audit/        Estudo comparativo inicial (scripts e relatórios)
+DECISOES.md             Registo de decisões e alternativas
 ```
 
 Os diretórios `*/data/` não são versionados (7,4 GB de CSV/ZIP e 682 MB do
@@ -48,7 +50,9 @@ Instacart). Instruções de obtenção abaixo.
 
 ## Reprodução
 
-Requisitos: Python 3, DuckDB, PyMongo, MongoDB 8 e `mongosh`.
+Requisitos: Python 3, PyMongo, MongoDB 8 e `mongosh`. A leitura dos CSV na
+preparação usa DuckDB como biblioteca de ETL; não é um servidor nem a base de
+dados da solução.
 
 ```bash
 cd citibike-audit

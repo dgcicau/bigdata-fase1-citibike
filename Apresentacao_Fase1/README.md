@@ -27,6 +27,8 @@ Citi Bike NYC em MongoDB, janeiro a junho de 2025.
 
 - `apresentacao-fase1.pptx` — apresentação editável, com notas do orador.
 - `apresentacao-fase1.pdf` — versão de leitura/entrega.
+- `ROTEIRO_APRESENTACAO.md` — roteiro de ensaio dividido entre Denis (slides 1–9) e Amanda (slides 10–18).
+- `ROTEIRO_APRESENTACAO.pdf` — versão imprimível do roteiro.
 - `build_deck.py` — gerador reprodutível (python-pptx + Pillow).
 
 ## Reconstruir
@@ -45,5 +47,8 @@ alterar o conteúdo.
 
 - O protótipo é de nó único; a arquitetura distribuída é proposta para a
   Fase 2, não medida. Os slides 14–16 dizem isso explicitamente.
+- A camada de preparação é apresentada como «scripts Python». A ferramenta
+  concreta de leitura dos CSV não é nomeada nos slides.
 - Os tempos de CRUD vêm de `crud_output.txt`; o benchmark vem de
   `queries_output.txt` e usa `find().explain("executionStats")`.
+- O guia de contexto completo está em `../Documentacao/GUIA_COMPLETO.pdf`.

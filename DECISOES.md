@@ -99,8 +99,8 @@ antecedeu esse ponto.
 - **Motivo:** cumprir o formato exigido e o limite de 20 páginas de conteúdo.
 - **Consequência:** remoção de índices de figuras e de listagens, do diagrama de
   fluxo líquido e de tabelas redundantes; correção de um bug do template
-  (`\DeclareRobustCommand{\pt-en}` renomeado para `\pten`). O PDF final tem 32
-  páginas, das quais 8–27 são conteúdo.
+  (`\DeclareRobustCommand{\pt-en}` renomeado para `\pten`). O PDF final tem 33
+  páginas, das quais 9–28 são conteúdo.
 
 ## D9. Revisão da Amanda (8 de dezembro de 2026)
 
@@ -130,3 +130,16 @@ antecedeu esse ponto.
   registo real de utilização antes da entrega; encontram-se assinalados como
   campos a preencher. Este documento foi escrito na consolidação final e não
   substitui os registos originais das interações.
+
+## D11. Ferramenta de preparação fora da narrativa de arquitetura
+
+- **Contexto:** a leitura dos 24 CSV e o cálculo dos campos derivados usam uma
+  biblioteca Python de SQL embebido (DuckDB). É uma ferramenta de ETL, não um
+  servidor nem a base de dados da solução.
+- **Decisão:** manter a ferramenta no código e uma referência técnica na secção
+  de implementação do relatório, mas descrever a camada como «scripts Python» na
+  arquitetura, nos slides e nos resumos. A apresentação não nomeia a biblioteca.
+- **Consequência:** o foco avaliativo fica no MongoDB e no modelo documental; a
+  reprodutibilidade mantém-se, porque o código e os requisitos continuam a
+  documentar a dependência. Se for perguntado, a resposta é: ferramenta de
+  preparação, não componente da arquitetura.

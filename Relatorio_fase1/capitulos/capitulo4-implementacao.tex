@@ -4,8 +4,9 @@
 \section{Carregamento e preparação dos dados}
 \label{sec:carregamento}
 
-O carregamento foi feito em \textit{streaming}, sem ficheiro intermédio: o DuckDB
-lê os 24 CSV como uma única tabela lógica, calcula os campos derivados e o
+O carregamento foi feito em \textit{streaming}, sem ficheiro intermédio: os
+scripts de preparação usam DuckDB, uma biblioteca SQL embebida, apenas para ler
+os 24 CSV como uma única tabela lógica e calcular os campos derivados; o
 resultado é convertido para BSON e inserido em lotes de 20.000 documentos com
 \texttt{insert\_many} e \texttt{ordered=False} \parencite{duckdb2025}. O
 carregador apaga e recria as quatro coleções, pelo que deve ser usado numa base
@@ -145,7 +146,7 @@ não sejam equivalentes. No top de pares, o primeiro resultado reúne 6.684 viag
 com Central Park S \& 6 Ave nas duas pontas; o pipeline agrupa nomes e devolve dez
 resultados, sem medir o total de pares distintos. No fluxo líquido por nome,
 Broadway \& W 56 St soma 20.582 partidas e 18.656 chegadas (+1.926); a auditoria
-em DuckDB regista 18.657 chegadas, uma diferença de um registo por reconciliar.
+regista 18.657 chegadas, uma diferença de um registo por reconciliar.
 Um ranking por estação física deve usar os identificadores; a
 Figura~\ref{fig:topstations} mostra 15 nomes e a Tabela~\ref{tab:queries} lista
 dez.

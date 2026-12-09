@@ -4,8 +4,8 @@ This phase examines the use of New York City's Citi Bike system. We loaded
 20,133,497 records from the January--June 2025 monthly files. Of these,
 20,133,290 trips started within the six-month period. We combined the trip
 records with GBFS station information and one snapshot of station availability.
-The prototype uses DuckDB to prepare the data and MongoDB to store trips,
-stations, regions and station status. Embedding the origin and destination in
+The preparation is done by Python scripts; MongoDB stores trips, stations,
+regions and station status. Embedding the origin and destination in
 each trip preserves its historical context, including stations that could not be
 matched to the collected catalogue. For two filters tested on a single node,
 indexed plans reduced both the number of documents examined and execution time.

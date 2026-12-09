@@ -5,8 +5,8 @@ Citi Bike de Nova Iorque. Foram carregados 20.133.497 registos dos ficheiros
 mensais de janeiro a junho de 2025, dos quais 20.133.290 correspondem a viagens
 iniciadas nesse semestre. Os dados das viagens foram complementados com
 informação GBFS sobre as estações e um instantâneo da sua disponibilidade. A
-solução utiliza DuckDB na preparação dos dados e MongoDB para guardar as viagens,
-as estações, as regiões e o estado observado. A incorporação da origem e do
+preparação é feita por scripts Python; o MongoDB guarda as viagens, as estações,
+as regiões e o estado observado. A incorporação da origem e do
 destino de cada viagem preserva o contexto histórico, incluindo os casos sem
 correspondência no catálogo de estações recolhido. Em dois filtros avaliados no
 nó local, os planos indexados reduziram o número de documentos examinados e o

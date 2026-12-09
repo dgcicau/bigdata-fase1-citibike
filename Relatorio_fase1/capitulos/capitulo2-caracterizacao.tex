@@ -64,8 +64,8 @@ sendo a recolha contínua trabalho previsto para a fase seguinte.
 O conjunto combina registos tabulares, documentos JSON com estrutura variável
 (GBFS) e geometria (coordenadas WGS84 convertidas em GeoJSON). A vista
 consolidada dos CSV tem 13 colunas, embora os tipos inferidos para os
-identificadores de estação variem entre ficheiros (texto ou número); o DuckDB
-resolve a diferença com \texttt{union\_by\_name} e a carga normaliza o campo. A
+identificadores de estação variem entre ficheiros (texto ou número); a
+preparação unifica os ficheiros por nome de coluna e a carga normaliza o campo. A
 variedade é também semântica: o GBFS identifica cada estação por um UUID,
 enquanto os CSV usam um código curto no formato \texttt{NNNN.NN}. Fazer a ponte
 entre os dois exige o campo \texttt{short\_name} na coleção de estações.
@@ -136,8 +136,9 @@ Valor orienta as consultas para o rebalanceamento e a procura.
 \label{sec:arquitetura}
 
 A solução organiza-se em quatro camadas. A \emph{origem} preserva os ZIP
-mensais e os JSON do GBFS. A \emph{preparação} usa DuckDB para validar e derivar
-campos. O \emph{serviço} é o MongoDB, com quatro coleções, índices e validação. O
+mensais e os JSON do GBFS. A \emph{preparação} é feita por scripts Python que
+validam e derivam campos. O \emph{serviço} é o MongoDB, com quatro coleções,
+índices e validação. O
 \emph{consumo} faz-se por mongosh e Python. Manter os originais permite repetir a
 auditoria e a carga sem novo \textit{download}; foi essa propriedade que permitiu
 refazer o processo quando o âmbito passou de três para seis meses.
