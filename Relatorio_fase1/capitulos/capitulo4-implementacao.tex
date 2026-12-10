@@ -8,18 +8,16 @@ O carregamento foi feito em \textit{streaming}, sem ficheiro intermédio: os
 scripts de preparação usam DuckDB, uma biblioteca SQL embebida, apenas para ler
 os 24 CSV como uma única tabela lógica e calcular os campos derivados; o
 resultado é convertido para BSON e inserido em lotes de 20.000 documentos com
-\texttt{insert\_many} e \texttt{ordered=False} \parencite{duckdb2025}. O
-carregador apaga e recria as quatro coleções, pelo que deve ser usado numa base
-de trabalho dedicada. A Listagem~\ref{lst:etl} mostra o núcleo do processo.
-
-\lstinputlisting[language=Python,caption={Núcleo do processo de carregamento},label={lst:etl},firstline=1,lastline=18]{listagens/etl.py}
+\texttt{insert\_many} e \texttt{ordered=False}. O carregador apaga e recria as
+quatro coleções, pelo que deve ser usado numa base de trabalho dedicada. A
+Listagem~\ref{lst:etl}, no Apêndice~\ref{ap:codigo}, mostra o núcleo do processo.
 
 Os resultados estão na Tabela~\ref{tab:carga}. A carga demorou 933 segundos
 (21.580 documentos por segundo) e a construção dos índices 600 segundos; o
 primeiro valor mede o ciclo de transferência e inserção e não toda a preparação
 anterior.
 
-\begin{table}[!htb]
+\begin{table}[H]
 \caption{Resultados do carregamento}
 \label{tab:carga}
 \begin{tabular}{l r}
@@ -46,7 +44,8 @@ que rejeita documentos sem os campos obrigatórios ou com tipos incorretos. Os
 validadores estão num script separado e são aplicados por \texttt{collMod} a
 \texttt{trips} e \texttt{stations}, depois da criação das coleções; a instalação
 das regras não comprova a validação retroativa de todos os documentos. A
-Listagem~\ref{lst:indices} apresenta ambas as operações.
+Listagem~\ref{lst:indices}, no Apêndice~\ref{ap:codigo}, apresenta ambas as
+operações.
 
 Os sete índices de \texttt{trips} (incluindo o \texttt{\_id}) cobrem a unicidade
 e quatro padrões de acesso: intervalo temporal, estação, perfil de utilizador e
@@ -74,18 +73,15 @@ visíveis na listagem.
 \end{tabular}
 \end{table}
 
-\lstinputlisting[language=Java,caption={Validação e criação dos índices},label={lst:indices}]{listagens/indices.js}
-
 \section{Operações CRUD}
 \label{sec:crud}
 
-A Listagem~\ref{lst:crud} executa as quatro operações sobre uma cópia de uma
-viagem real, numa coleção de ensaio isolada (\texttt{trips\_ensaio\_crud}), e a
-Tabela~\ref{tab:crud} regista os tempos de uma execução local.
+A Listagem~\ref{lst:crud}, no Apêndice~\ref{ap:codigo}, executa as quatro
+operações sobre uma cópia de uma viagem real, numa coleção de ensaio isolada
+(\texttt{trips\_ensaio\_crud}), e a Tabela~\ref{tab:crud} regista os tempos de
+uma execução local.
 
-\lstinputlisting[language=Java,caption={Operações CRUD sobre uma cópia real de uma viagem},label={lst:crud}]{listagens/crud.js}
-
-\begin{table}[!htb]
+\begin{table}[H]
 \caption{Tempos das operações CRUD}
 \label{tab:crud}
 \begin{tabular}{l r l}
@@ -112,7 +108,7 @@ Foram implementadas doze consultas, cobrindo agregações de grupo, junções,
 \textit{facets} e consultas geoespaciais. A Tabela~\ref{tab:queries} apresenta os
 tempos e o resultado principal de cada uma.
 
-\begin{table}[!htb]
+\begin{table}[H]
 \caption{Consultas implementadas e respetivos tempos}
 \label{tab:queries}
 \begin{tabular}{p{6.4cm} r p{5cm}}
@@ -151,7 +147,7 @@ Um ranking por estação física deve usar os identificadores; a
 Figura~\ref{fig:topstations} mostra 15 nomes e a Tabela~\ref{tab:queries} lista
 dez.
 
-\begin{figure}[!htb]
+\begin{figure}[H]
 \centering
 \caption{15 nomes de estação com mais partidas no conjunto carregado}
 \includegraphics[width=0.62\textwidth]{top_stations}
@@ -164,12 +160,12 @@ dez.
 A Tabela~\ref{tab:bench} compara a mesma consulta com e sem índice, usando
 \texttt{explain} e \texttt{hint} para forçar a leitura sequencial.
 
-\begin{table}[!htb]
-\caption{Tempo do plano \texttt{find} segundo \texttt{executionStats}}
+\begin{table}[H]
+\caption{Tempo do plano \texttt{find} e ganho de velocidade}
 \label{tab:bench}
 \begin{tabular}{l r r r}
 \hline\hline
-Filtro & Indexado & Sequencial & Rácio \\ [0.5ex]
+Filtro & Com índice & Sem índice & Mais rápido \\ [0.5ex]
 \hline
 1 a 7 de março (608.392 correspondências) & 772 ms & 20.904 ms & 27,1× \\
 Estação de partida 6182.02 (36.289) & 2.938 ms & 22.670 ms & 7,7× \\
@@ -179,7 +175,9 @@ Estação de partida 6182.02 (36.289) & 2.938 ms & 22.670 ms & 7,7× \\
 
 Usámos o mesmo filtro em \texttt{find().explain("executionStats")}, primeiro com
 o plano indexado e depois com \texttt{hint(\{\$natural: 1\})} para forçar a
-leitura sequencial. Para o intervalo de sete dias, o plano indexado examinou
+leitura sequencial. A coluna ``Mais rápido'' indica quantas vezes o tempo de
+resposta foi reduzido: o plano indexado foi 27,1 e 7,7 vezes mais rápido do que
+a leitura sequencial. Para o intervalo de sete dias, o plano indexado examinou
 608.392 documentos; para a estação selecionada, 36.289. Cada leitura sequencial
 examinou os 20.133.497 documentos. Os tempos são internos ao servidor e variam
 com a máquina, a cache e a ordem de execução.

@@ -7,7 +7,7 @@ Citi Bike NYC em MongoDB, janeiro a junho de 2025.
 
 - **18 slides** em 16:9, português, identidade visual IPBeja.
 - **Notas do orador** em todos os slides, com tempos e números de apoio.
-- Todos os valores vêm do relatório e de `../citibike-audit/reports/6months/`.
+- Todos os valores vêm das saídas reais em `../citibike-audit/reports/6months/`.
 - Nenhum dado sintético ou métrica não medida.
 
 ## Estrutura

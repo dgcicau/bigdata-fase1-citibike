@@ -11,7 +11,7 @@ Trabalho da unidade curricular de Big Data. Dataset real: viagens do Citi Bike N
 | Duplicados de `ride_id` | 0 |
 | Estações usadas | 2.337 (2.168 no GBFS atual, 92,8%) |
 | Documento médio | 499,5 B |
-| Dados no MongoDB | 10,05 GB (3,20 GB em disco, 2,34 GB índices) |
+| Dados no MongoDB | 10,05 GB (3,09 GB em disco, 2,34 GB índices) |
 | Carga | 933 s (21.580 docs/s) |
 | Índices | 7 índices em 600 s |
 | Query geoespacial (`stations`) | 61 ms |
@@ -35,10 +35,11 @@ citibike-audit/
 └── reports/
     ├── 3months/               # auditoria de 3 meses (histórico)
     └── 6months/               # auditoria + relatório de 6 meses
-        ├── audit_report.md    # relatório da Fase 1 (14 páginas)
+        ├── audit_report.md    # auditoria da Fase 1 (12 páginas)
         ├── audit_report.pdf
         ├── metrics.json       # todas as métricas
-        ├── queries_output.txt # output das queries/CRUD
+        ├── queries_output.txt # output das consultas e benchmark
+        ├── crud_output.txt    # output das operações CRUD
         ├── load_output.txt    # log da carga
         └── figures/           # 10 gráficos
 ```

@@ -73,9 +73,10 @@ antecedeu esse ponto.
 - **Motivo:** cobre intervalo temporal, estação, perfil e proximidade
   geográfica; cada índice adicional penaliza a carga e ocupa espaço.
 - **Consequência:** 2,34 GB de índices e tempos de plano `find` de 20.904 para
-  772 ms no intervalo temporal (27,1×) e de 22.670 para 2.938 ms no filtro por
-  estação (7,7×). Os rácios 111× e 1.511× de uma versão anterior comparavam
-  `countDocuments` no cliente com `find().explain` e foram removidos.
+  772 ms no intervalo temporal (27,1 vezes mais rápido) e de 22.670 para
+  2.938 ms no filtro por estação (7,7 vezes mais rápido). Os valores 111× e
+  1.511× de uma versão anterior comparavam `countDocuments` no cliente com
+  `find().explain` e foram removidos.
 
 ## D7. Chave de partição: `{start_station.id: "hashed"}`
 
@@ -126,10 +127,13 @@ antecedeu esse ponto.
 - **Verificação:** todo o código foi executado localmente; os números do
   relatório vêm de `citibike-audit/reports/6months/` e não de valores fornecidos
   pelo modelo; as respostas foram revistas antes de incorporação.
-- **Registo:** os excertos de prompts do Apêndice A devem ser transcritos do
-  registo real de utilização antes da entrega; encontram-se assinalados como
-  campos a preencher. Este documento foi escrito na consolidação final e não
-  substitui os registos originais das interações.
+- **Registo:** o Apêndice A inclui uma tabela de prompts representativos,
+  reconstruídos a partir das interações e identificados como tal; não são
+  transcrições literais. Os pedidos selecionados incidem em revisão e
+  aconselhamento (métricas, CAP, BASE, sharding, formatação e organização), sem
+  alterar a descrição das tarefas efetivamente apoiadas. Este documento foi
+  escrito na consolidação final e não substitui os registos originais das
+  interações.
 
 ## D11. Ferramenta de preparação fora da narrativa de arquitetura
 

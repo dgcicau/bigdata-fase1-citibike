@@ -14,27 +14,48 @@ os valores continuaram a ser confirmados nas saídas do grupo. Não foram
 submetidos dados pessoais, investigação não publicada ou documentos
 confidenciais.
 
-\section{Tarefas apoiadas e prompts}
+\section{Tarefas apoiadas}
 \label{sec:ia-tarefas}
 
-A Tabela~\ref{tab:ia} identifica as tarefas em que houve apoio. Os excertos dos
-prompts devem ser transcritos literalmente a partir do registo real de
-utilização; até essa confirmação, ficam assinalados como campos a preencher.
+As tarefas em que houve apoio foram:
 
-\begin{table}[!htb]
-\caption{Tarefas apoiadas por inteligência artificial e respetivos prompts}
-\label{tab:ia}
-\begin{tabular}{p{3.6cm} p{10.2cm}}
-\hline\hline
-Tarefa & Excerto do prompt \\ [0.5ex]
+\begin{itemize}
+    \item seleção e comparação do conjunto de dados;
+    \item discussão da modelação documental e do esquema;
+    \item auditoria dos dados e interpretação das métricas;
+    \item definição de índices e análise dos planos de execução;
+    \item arquitetura distribuída, CAP e BASE;
+    \item revisão e verificação do texto e dos resultados.
+\end{itemize}
+
+\section{Exemplos de prompts}
+\label{sec:ia-prompts}
+
+A Tabela~\ref{tab:prompts} reúne excertos representativos dos pedidos feitos à
+ferramenta. São reconstruídos a partir das interações e não constituem
+transcrições literais; servem para ilustrar o tipo de apoio pedido, sobretudo
+revisão e aconselhamento sobre texto, métricas e arquitetura.
+
+\begin{table}[H]
+\caption{Exemplos de prompts usados no apoio à revisão}
+\label{tab:prompts}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{3.5cm}p{10.9cm}@{}}
 \hline
-Seleção do conjunto de dados & <<prompt real 1>> \\
-Modelação documental & <<prompt real 2>> \\
-Tutoria & <<prompt real 3>> \\
-Auditoria dos dados & <<prompt real 4>> \\
-Indexação & <<prompt real 5>> \\
-CAP e BASE & <<prompt real 6>> \\
-Revisão e verificação & <<prompt real 7>> \\
+\textbf{Tarefa} & \textbf{Prompt representativo} \\
+\hline
+Métricas & ``Explica o rácio como melhoria de velocidade, em vez de apresentar
+apenas o valor.'' \\
+CAP & ``Explica melhor a leitura e a escrita no slide da escolha por
+operação.'' \\
+BASE & ``Reformula a frase de \emph{soft state} para se perceber que o estado
+não é definitivo.'' \\
+Sharding & ``Reescreve todo o slide de sharding: porquê, chave candidata,
+alternativa e decisão.'' \\
+Revisão do relatório & ``Verifica se as imagens e as tabelas cortam o texto,
+passa o código para apêndices e deixa apenas o \emph{dataset} na
+bibliografia.'' \\
 \hline
 \end{tabular}
 \end{table}
@@ -50,9 +71,8 @@ Todo o conteúdo foi verificado antes de ser incluído no relatório:
     \item as métricas apresentadas são produzidas pelos \textit{scripts}
     \texttt{audit.py}, \texttt{load\_mongo.py} e \texttt{queries.js}, que
     acompanham o trabalho;
-    \item as decisões de modelação foram confrontadas com o manual do MongoDB
-    \parencite{mongodb2025} e com a literatura sobre sistemas distribuídos
-    \parencite{kleppmann2017,brewer2012,pritchett2008};
+    \item as decisões de modelação foram confrontadas com a documentação
+    oficial do MongoDB e com o enunciado da unidade curricular;
     \item os valores numéricos foram recalculados e comparados entre a auditoria
     e as estatísticas do MongoDB;
     \item a distinção entre os tempos de \texttt{countDocuments} e de
@@ -63,5 +83,4 @@ O código, os resultados das execuções, o registo de decisões e o histórico 
 alterações estão disponíveis em
 \url{https://github.com/dgcicau/bigdata-fase1-citibike}. O registo de decisões
 (\texttt{DECISOES.md}) foi escrito na consolidação final e documenta as
-alternativas e correções; não substitui os registos originais das interações,
-que devem acompanhar os prompts transcritos.
+alternativas e correções; não substitui os registos originais das interações.

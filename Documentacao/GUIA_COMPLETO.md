@@ -233,7 +233,7 @@ Os mecanismos previstos para a Fase 2 são **SCRAM** (autenticação), **RBAC** 
 
 ```javascript
 {
-  _id: "8A37006C7A32066B",
+  _id: "2C13C95154461706",
   rideable_type: "electric_bike",
   started_at: ISODate("2025-06-18T22:24:13Z"),
   ended_at: ISODate("2025-06-18T22:29:20Z"),
@@ -367,7 +367,7 @@ db.station_status.countDocuments() // 2520
 
 ```javascript
 db.trips.findOne()
-db.trips.find({ _id: "8A37006C7A32066B" }).pretty()
+db.trips.find({ _id: "2C13C95154461706" }).pretty()
 db.stations.findOne()
 db.station_status.findOne()
 db.regions.find().pretty()
@@ -482,12 +482,12 @@ No fluxo líquido por nome, Broadway & W 56 St tem 20.582 partidas e 18.656 cheg
 
 ### 9.5 O benchmark
 
-| Filtro | Indexado | Sequencial | Rácio |
+| Filtro | Com índice | Sem índice | Ganho de velocidade |
 |---|---|---|---|
-| 1 a 7 de março (608.392 docs) | 772 ms | 20.904 ms | 27,1× |
-| Estação `6182.02` (36.289 docs) | 2.938 ms | 22.670 ms | 7,7× |
+| 1 a 7 de março (608.392 docs) | 772 ms | 20.904 ms | 27,1× mais rápido |
+| Estação `6182.02` (36.289 docs) | 2.938 ms | 22.670 ms | 7,7× mais rápido |
 
-Método: `find(filtro).explain("executionStats")` e o mesmo filtro com `hint({$natural: 1})`. O plano sequencial examina os 20.133.497 documentos. Os tempos antigos de 188 ms e 15 ms eram `countDocuments` no cliente e não são comparáveis.
+Método: `find(filtro).explain("executionStats")` e o mesmo filtro com `hint({$natural: 1})`. O plano sequencial examina os 20.133.497 documentos. O ganho indica quantas vezes o tempo de resposta foi reduzido. Os tempos antigos de 188 ms e 15 ms eram `countDocuments` no cliente e não são comparáveis.
 
 ---
 
@@ -503,7 +503,7 @@ Método: `find(filtro).explain("executionStats")` e o mesmo filtro com `hint({$n
 | Índices | 600 s |
 | Duplicados | 0 |
 | Estações sem correspondência | 169 (1.836.545 referências) |
-| Ganho com índice | 27,1× e 7,7× |
+| Ganho com índice | 27,1 e 7,7 vezes mais rápido |
 | Consulta mais lenta | 747,7 s (pares) |
 
 ---
@@ -524,7 +524,7 @@ Método: `find(filtro).explain("executionStats")` e o mesmo filtro com `hint({$n
 
 **Caveat essencial:** o protótipo é de **nó único**. Não há réplicas nem partições reais; a política é uma **proposta** para a Fase 2, não uma medida. Num nó único, `majority` é trivialmente satisfeito.
 
-**BASE aplica-se só ao estado:** cada instantâneo de `station_status` é transitório e será substituído; as réplicas convergem. `trips` é imutável: aplicar-lhe BASE seria um erro de modelação.
+**BASE aplica-se só ao estado:** o estado em `station_status` não é definitivo; é uma fotografia que pode envelhecer e é substituída pela observação seguinte, e as réplicas convergem. `trips` é imutável: aplicar-lhe BASE seria um erro de modelação.
 
 ---
 
@@ -577,8 +577,9 @@ Distribuição observada: 2.265 estações de partida; a maior concentra 0,37%; 
 | 5 | Replica set, sharding, CAP e BASE. |
 | 6 | Síntese, limitações e trabalho futuro. |
 | Apêndice A | Declaração de uso de IA, ferramentas e repositório. |
+| Apêndice B | Código citado: carga, esquema, índices e CRUD. |
 
-O PDF tem 33 páginas: 20 de conteúdo (páginas 9–28), mais capa, folha de rosto, resumos, índices e referências.
+O PDF tem 37 páginas: 20 de conteúdo (páginas 9–28), mais capa, folha de rosto, resumos, índices, referências e os apêndices A e B (páginas 30–37).
 
 ### 14.2 Compilar o relatório
 
@@ -633,7 +634,7 @@ Um nó serve 20,1 milhões de documentos e 10 GB. O sharding acrescenta complexi
 `{start_station.id: "hashed"}` é a candidata principal; `{month: 1, start_station.id: "hashed"}` é a alternativa. Nenhuma foi implementada.
 
 **8. Como mediram o desempenho?**  
-Com `find().explain("executionStats")`, o mesmo filtro com índice e com `hint({$natural: 1})`. Os rácios foram 27,1× e 7,7×.
+Com `find().explain("executionStats")`, o mesmo filtro com índice e com `hint({$natural: 1})`. Os ganhos foram 27,1 e 7,7 vezes mais rápido.
 
 **9. Os 20.133.497 são todos do semestre?**  
 Não. 20.133.290 começaram no semestre; 207 são de 30 e 31 de dezembro de 2024.
@@ -660,7 +661,7 @@ A leitura só devolve dados que foram confirmados pela maioria. Evita ler dados 
 Coleções pré-agregadas, recolha contínua do GBFS, validação de esquema desde o início e um cluster real para medir CAP/BASE.
 
 **17. A IA escreveu o trabalho?**  
-A IA apoiou revisão, organização e verificação de texto; o código foi executado localmente e as métricas vêm de execuções reais. A declaração está no Apêndice A.
+A IA apoiou análise, implementação e revisão de texto; o código foi executado localmente e as métricas vêm de execuções reais. O Apêndice A identifica as ferramentas, as tarefas apoiadas e exemplos de prompts reconstruídos a partir das interações.
 
 ---
 

@@ -42,7 +42,7 @@ Denis Cicau · Amanda Rodríguez
 
 ## Slide 2 — Agenda · 0:15–0:45
 
-**Mensagem:** a apresentação segue a estrutura do relatório.
+**Mensagem:** a apresentação segue uma ordem lógica: problema, dados, modelo, implementação e arquitetura.
 
 **Fala sugerida:**
 > «Vamos passar pelo problema e pelos dados, pelo modelo NoSQL, pela implementação em MongoDB e, no fim, pela arquitetura distribuída, CAP e BASE. Os três números à direita resumem a escala: 20,1 milhões de viagens, quatro coleções e doze consultas.»
@@ -124,7 +124,7 @@ Denis Cicau · Amanda Rodríguez
 **Fala sugerida:**
 > «Este é um documento real, verificado pelo _id. O _id é o ride_id original. A estação de partida leva id, nome e coordenadas em GeoJSON, e a de chegada o mesmo, quando existe. O contexto é copiado no momento da viagem: lê-lo não exige qualquer junção posterior com o catálogo. A duplicação é controlada, porque os atributos da estação mudam devagar.»
 
-**Números:** _id `8A37006C7A32066B` · distância 0,638 km · duração 307 s.
+**Números:** _id `2C13C95154461706` · distância 0,638 km · duração 307 s.
 
 **Passagem de testemunho:**
 > Denis: «Até aqui, o problema, os dados e o modelo. A Amanda vai mostrar como tudo foi carregado, consultado e medido.»
@@ -175,9 +175,9 @@ Denis Cicau · Amanda Rodríguez
 **Mensagem:** o mesmo filtro, com e sem índice, medido no servidor.
 
 **Fala sugerida:**
-> «Comparamos o mesmo filtro com índice e com leitura sequencial, em find().explain(executionStats). No intervalo de 1 a 7 de março, o plano indexado demorou 772 ms e o sequencial 20.904 — 27,1 vezes. Na estação 6182.02, 2.938 contra 22.670 ms — 7,7 vezes. O sequencial examina os 20.133.497 documentos; é forçado com hint({$natural: 1}). Não são tempos de countDocuments no cliente: são tempos internos do servidor.»
+> «Comparamos o mesmo filtro com índice e sem índice, em find().explain(executionStats). No intervalo de 1 a 7 de março, o plano indexado demorou 772 ms e o sequencial 20.904: ficou 27,1 vezes mais rápido. Na estação 6182.02, 2.938 contra 22.670 ms: 7,7 vezes mais rápido. Sem índice, o servidor examina os 20,1 milhões de documentos; com índice, salta diretamente para as correspondências. O sequencial foi forçado com hint({$natural: 1}). São tempos internos do servidor.»
 
-**Números:** 772 vs 20.904 ms (27,1×) · 2.938 vs 22.670 ms (7,7×).
+**Números:** 772 vs 20.904 ms (27,1× mais rápido) · 2.938 vs 22.670 ms (7,7× mais rápido).
 
 **Transição:** «E se houver uma partição de rede?»
 
@@ -186,7 +186,7 @@ Denis Cicau · Amanda Rodríguez
 **Mensagem:** a política é por coleção e por operação, não uma decisão única.
 
 **Fala sugerida:**
-> «Perante uma partição, um sistema distribuído escolhe entre consistência e disponibilidade. A decisão não é única para toda a base: é tomada por coleção e por operação. Trips e os catálogos usam majority na escrita e leitura do primário com majority: são CP, porque o histórico não pode perder registos. Station_status usa escrita 1 e leitura de secundário: é AP, porque um painel desatualizado é melhor do que um painel que não responde. O protótipo é de nó único: a arquitetura distribuída é proposta para a Fase 2, não medida.»
+> «Numa partição de rede, há que escolher entre consistência e disponibilidade. A decisão não é única para toda a base: é tomada por coleção e por operação. Trips e os catálogos usam escrita majority e leitura no primário: são CP. Majority significa que a escrita só é confirmada depois de a maioria das réplicas gravar; pode falhar sem quórum, mas não perde o registo. Station_status usa escrita w:1 e leitura no secundário: é AP. A escrita confirma só no primário e a leitura pode devolver uma versão atrasada, mas o painel responde. O protótipo é de nó único: a arquitetura distribuída é proposta para a Fase 2, não medida.»
 
 **Números:** 3 membros previstos · trips CP · station_status AP.
 
@@ -197,7 +197,7 @@ Denis Cicau · Amanda Rodríguez
 **Mensagem:** BASE aplica-se ao estado, não ao registo histórico.
 
 **Fala sugerida:**
-> «BASE tem três pilares. Basically Available: o painel continua a responder mesmo com réplicas atrasadas. Soft state: cada instantâneo de station_status é transitório e será substituído pela observação seguinte. Eventually consistent: quando a comunicação regressa, as réplicas aplicam as escritas que faltavam e convergem. Isto aplica-se ao station_status. O trips não é BASE: é um registo imutável, escrito uma vez. Aplicar BASE às viagens seria um erro de modelação.»
+> «BASE tem três pilares. Basically Available: o painel continua a responder mesmo com réplicas atrasadas. Soft state: o estado não é definitivo; é uma fotografia que pode envelhecer e é substituída pela observação seguinte. Eventually consistent: quando a comunicação regressa, as réplicas aplicam as escritas que faltavam e convergem. Isto aplica-se ao station_status. O trips não é BASE: é um registo imutável, escrito uma vez. Aplicar BASE às viagens seria um erro de modelação.»
 
 **Frase a reter:** «Convergência das réplicas e nova observação do GBFS são fenómenos diferentes.»
 
@@ -208,9 +208,9 @@ Denis Cicau · Amanda Rodríguez
 **Mensagem:** a chave é uma hipótese, não uma decisão fechada.
 
 **Fala sugerida:**
-> «Temos 2.265 estações de partida. A maior concentra 0,37% das viagens; o top 1% concentra 6,12% e o top 10% 38,92%. Não há um hot spot evidente. Há 7.367 partidas sem identificador de estação, que têm de entrar na distribuição. A candidata principal é start_station.id com hash; a alternativa é month + start_station.id com hash. Consultas só por tempo teriam de visitar todos os shards. A escolha não está decidida: a Fase 2 deve medir as duas.»
+> «Sharding reparte os documentos por vários servidores através de uma chave. A chave decide o equilíbrio da carga e o custo das consultas. Temos 20,1 milhões de viagens num só nó; CPU, RAM e disco têm limite. A candidata principal é start_station.id com hash: espalha as 2.265 estações, a maior concentra 0,37% e o top 1% 6,12%, por isso não há um hot spot evidente. Uma consulta por estação vai a um shard. A alternativa é month + start_station.id com hash: dá localidade temporal, mas o prefixo monótono pode concentrar as escritas no mês corrente. Há 7.367 viagens sem estação de partida, que exigem tratamento próprio. A escolha não está fechada: a Fase 2 mede a distribuição e o custo das duas chaves.»
 
-**Números:** 2.265 · 0,37% · 6,12% · 38,92% · 7.367.
+**Números:** 20,1 M · 2.265 · 0,37% · 6,12% · 7.367.
 
 **Transição:** «Para concluir.»
 
@@ -219,7 +219,7 @@ Denis Cicau · Amanda Rodríguez
 **Mensagem:** resultados, limites e o que fica para a Fase 2.
 
 **Fala sugerida:**
-> «Em síntese: quatro coleções, sete índices em trips, 20,1 milhões de viagens, 21.580 documentos por segundo e ganhos de 27,1 e 7,7 vezes com índice. As limitações são o instantâneo único do GBFS, os rankings por nome, a arquitetura distribuída não medida e a consulta de pares com 747,7 segundos. A Fase 2 responde com replica set, sharding, coleções pré-agregadas e segurança.»
+> «Em síntese: quatro coleções, sete índices em trips, 20,1 milhões de viagens, 21.580 documentos por segundo e ganhos de velocidade de 27,1 e 7,7 vezes com índice. As limitações são o instantâneo único do GBFS, os rankings por nome, a arquitetura distribuída não medida e a consulta de pares com 747,7 segundos. A Fase 2 responde com replica set, sharding, coleções pré-agregadas e segurança.»
 
 **Não dizer:** «implementámos um cluster» ou «temos sharding». Não é verdade.
 
@@ -230,7 +230,7 @@ Denis Cicau · Amanda Rodríguez
 **Mensagem:** fechar com o repositório e disponibilidade.
 
 **Fala sugerida:**
-> «O repositório tem o relatório, o código, as saídas reais e o registo de decisões. A declaração de uso de IA está no Apêndice A. Obrigada; ficamos disponíveis para perguntas.»
+> «O repositório tem o código, as saídas reais e o registo de decisões. A declaração de uso de IA está disponível no repositório. Obrigada; ficamos disponíveis para perguntas.»
 
 **Denis junta-se** ao palco para a discussão.
 
@@ -258,7 +258,7 @@ Denis Cicau · Amanda Rodríguez
 | Qual é a chave de sharding? | `{start_station.id: "hashed"}` é a candidata; `{month: 1, start_station.id: "hashed"}` é a alternativa. A Fase 2 mede. |
 | O sistema é CP ou AP? | Depende da coleção: trips e catálogos CP; station_status AP/BASE. É uma política por operação. |
 | O que é BASE? | Basically Available, Soft state, Eventually consistent. Aplica-se ao estado das estações, não às viagens. |
-| Como mediram o desempenho? | `find().explain("executionStats")`, mesmo filtro com índice e com `hint({$natural: 1})`; 27,1× e 7,7×. |
+| Como mediram o desempenho? | `find().explain("executionStats")`, mesmo filtro com índice e com `hint({$natural: 1})`; 27,1 e 7,7 vezes mais rápido. |
 | Os 20.133.497 são todos do semestre? | Não. 20.133.290 começaram no semestre; 207 são de 30 e 31 de dezembro de 2024. |
 | Como carregaram os dados? | Scripts Python com pymongo, em lotes de 20.000, sem CSV intermédio; 933 s de carga e 600 s de índices. |
 | Que ferramenta leram os CSV? | Uma biblioteca Python de leitura analítica (DuckDB), usada apenas na preparação. Não é a base de dados nem faz parte da arquitetura da solução. |
@@ -266,7 +266,7 @@ Denis Cicau · Amanda Rodríguez
 | Quais são as limitações? | Um instantâneo GBFS, rankings por nome, arquitetura distribuída não medida, consulta de pares lenta e segurança ainda não implementada. |
 | O que fariam diferente? | Coleções pré-agregadas para os rankings, recolha contínua do GBFS e validação de esquema desde a primeira carga. |
 | Usaram dados sintéticos? | Não. Todos os dados são reais e públicos; os 207 registos de dezembro foram mantidos, não inventados. |
-| A IA escreveu o quê? | Apoio à revisão, à organização do relatório e à verificação de texto; o código foi executado e as métricas vieram das execuções reais. Está no Apêndice A. |
+| A IA escreveu o quê? | Apoio à revisão, à organização do texto e à verificação de conteúdo; o código foi executado e as métricas vieram das execuções reais. A declaração está disponível no repositório. |
 
 ## Frases a evitar
 

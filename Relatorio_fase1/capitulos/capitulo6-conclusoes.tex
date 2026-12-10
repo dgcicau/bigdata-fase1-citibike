@@ -19,7 +19,8 @@ documental tem quatro coleções e sete índices em \texttt{trips}; a carga atin
 21.580 documentos por segundo e o conjunto ocupa 10,05 GB lógicos, comprimidos
 para 3,09 GB de armazenamento físico. Nos dois filtros medidos com
 \texttt{find().explain}, o índice reduziu o tempo de 20.904 para 772 ms no
-intervalo temporal e de 22.670 para 2.938 ms no filtro por estação.
+intervalo temporal e de 22.670 para 2.938 ms no filtro por estação: o plano
+indexado foi 27,1 e 7,7 vezes mais rápido, respetivamente.
 
 \section{Limitações}
 \label{sec:limitacoes}

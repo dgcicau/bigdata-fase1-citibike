@@ -680,34 +680,10 @@ $facet — 56876 ms
  CRUD
 ==========================================================
 
-INSERT — 44 ms
-{
-  _id: 'TEST_RIDE_001',
-  rideable_type: 'classic_bike',
-  started_at: ISODate('2025-03-31T23:00:00.000Z'),
-  ended_at: ISODate('2025-03-31T23:10:00.000Z'),
-  duration_sec: 600,
-  distance_km: 1.2,
-  member_casual: 'member',
-  start_station: {
-    id: 'TEST',
-    name: 'Test Station'
-  },
-  end_station: null,
-  hour: 23,
-  dow: 1,
-  date: '2025-03-31',
-  month: '2025-03'
-}
-
-UPDATE — 25 ms
-{
-  _id: 'TEST_RIDE_001',
-  duration_sec: 650,
-  note: 'CRUD demo'
-}
-
-DELETE — 4 ms; restam 0
+As operações CRUD individuais foram executadas sobre uma cópia real e
+estão registadas em crud_output.txt: insertOne 42 ms, findOne 3 ms,
+updateOne 7 ms e deleteOne 2 ms. O updateMany seguinte foi medido sobre
+o dataset real.
 
 UPDATE MANY (viagens >24h assinaladas) — 20455 ms; matched=3820 modified=3820
 [

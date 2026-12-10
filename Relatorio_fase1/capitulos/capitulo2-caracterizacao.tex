@@ -14,7 +14,7 @@ foram carregados 20.133.497 registos e 3.929,2 MB de CSV; destes registos,
 20.133.290 são viagens iniciadas no semestre e 207 são residuais de dezembro de
 2024.
 
-\begin{table}[!htb]
+\begin{table}[H]
 \caption{Volume de registos carregados e de dados por mês}
 \label{tab:volume}
 \begin{tabular}{l r r r}
@@ -39,7 +39,7 @@ ocorreu a 11 de junho, com 193.279 viagens, e o mínimo a 16 de fevereiro, com
 29.813. A Figura~\ref{fig:diaria} mostra a série diária do semestre, onde a
 sazonalidade é evidente.
 
-\begin{figure}[!htb]
+\begin{figure}[H]
 \centering
 \caption{Viagens por dia entre janeiro e junho de 2025}
 \includegraphics[width=0.72\textwidth]{trips_per_day}
@@ -76,7 +76,7 @@ entre os dois exige o campo \texttt{short\_name} na coleção de estações.
 Antes de qualquer modelação foi feita uma auditoria completa aos 24 ficheiros. A
 Tabela~\ref{tab:veracidade} resume os resultados.
 
-\begin{table}[!htb]
+\begin{table}[H]
 \caption{Testes de qualidade aplicados ao conjunto de dados}
 \label{tab:veracidade}
 \begin{tabular}{l r l}
@@ -125,7 +125,7 @@ estado quase em tempo real; a Variedade obriga a conciliar CSV, JSON e geometria
 a Veracidade obriga a preservar estações sem correspondência no catálogo; e o
 Valor orienta as consultas para o rebalanceamento e a procura.
 
-\begin{figure}[!htb]
+\begin{figure}[H]
 \centering
 \caption{Distribuição das viagens por hora do dia}
 \includegraphics[width=0.62\textwidth]{trips_per_hour}

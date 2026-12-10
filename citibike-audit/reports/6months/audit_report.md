@@ -176,7 +176,7 @@ O custo de embutir é **499,5 B/documento**; o benefício é leitura analítica 
 | Horizonte | Viagens | Dados BSON | Disco (snappy) | Índices |
 |---|---:|---:|---:|---:|
 | 3 meses | 7.324.003 | 3,66 GB | 1,14 GB | 0,78 GB |
-| **6 meses (real)** | **20.133.497** | **10,05 GB** | **3,20 GB** | **2,34 GB** |
+| **6 meses (real)** | **20.133.497** | **10,05 GB** | **3,09 GB** | **2,34 GB** |
 | 12 meses (est.) | 40.266.994 | ~20,1 GB | ~6,4 GB | ~4,7 GB |
 
 O documento médio é **499,5 B** (p95 513 B, máximo 539 B): não há arrays nem subdocumentos variáveis, o que simplifica sharding e cache.
@@ -191,7 +191,7 @@ O documento médio é **499,5 B** (p95 513 B, máximo 539 B): não há arrays ne
 
 - **20.133.497** documentos em **933,0 s** → **21.580 docs/s**.
 - Streaming DuckDB → Python → BSON, sem ficheiro intermédio; batches de 20.000 com `insert_many(ordered=False)`.
-- **10,05 GB** de dados, **3,20 GB** em disco (compressão snappy), **2,34 GB** de índices.
+- **10,05 GB** de dados, **3,09 GB** em disco (compressão snappy), **2,34 GB** de índices.
 - Construção dos 7 índices: **600,3 s** (mais lento que os 88 s dos 3 meses, por ordem de grandeza do volume).
 - `_id = ride_id` dispensa índice adicional e garante idempotência do ETL.
 
@@ -319,7 +319,9 @@ O feed GBFS é o exemplo canónico de **BASE**: cada snapshot é uma verdade tra
 
 Ferramentas de IA generativa foram usadas como **apoio** à análise, implementação e redação, sob supervisão e validação dos autores. Todo o código foi executado e os resultados verificados contra os dados reais.
 
-| # | Objetivo | Prompt (excerto) |
+Excertos representativos, reconstruídos a partir das interações; não são transcrições literais.
+
+| # | Objetivo | Prompt representativo |
 |---|---|---|
 | 1 | Escolha do dataset | “Analisa a minha proposta de solução de armazenamento e exploração de dados de mobilidade urbana com MongoDB, comparando Citi Bike e Instacart pelas dimensões do Big Data.” |
 | 2 | Modelação | “Analisa a minha proposta de solução de modelação documental para viagens de bicicleta partilhada: embutir ou referenciar estações?” |
@@ -357,7 +359,8 @@ mongosh --quiet citibike scripts/queries.js > reports/6months/queries_output.txt
 |---|---|
 | `reports/6months/metrics.json` | todas as métricas da auditoria |
 | `reports/6months/figures/*.png` | 10 gráficos |
-| `reports/6months/queries_output.txt` | output completo das queries/CRUD |
+| `reports/6months/queries_output.txt` | output das consultas e do benchmark |
+| `reports/6months/crud_output.txt` | output das operações CRUD |
 | `reports/6months/load_output.txt` | log da carga e criação de índices |
 | `scripts/audit.py` | auditoria DuckDB + BSON + gráficos |
 | `scripts/load_mongo.py` | ETL CSV → MongoDB |

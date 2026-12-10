@@ -3,7 +3,7 @@
 
 O protótipo implementado é de nó único. Este capítulo define a arquitetura
 distribuída prevista para a fase seguinte e fundamenta as opções à luz do teorema
-CAP e das propriedades BASE \parencite{kleppmann2017}.
+CAP e das propriedades BASE.
 
 \section{Replica set}
 \label{sec:replicaset}
@@ -39,8 +39,8 @@ por estação e por período com as duas chaves.
 \label{sec:cap}
 
 O teorema CAP estabelece que, perante uma partição de rede, um sistema
-distribuído tem de escolher entre consistência e disponibilidade
-\parencite{brewer2012}. A contribuição deste trabalho é mostrar que a escolha não
+distribuído tem de escolher entre consistência e disponibilidade. A contribuição
+deste trabalho é mostrar que a escolha não
 é feita uma vez para toda a base de dados: é feita por operação e por coleção.
 
 Com um primário por \textit{shard} e confirmação maioritária, o MongoDB pode
@@ -52,22 +52,21 @@ Para \texttt{station\_status} a política é diferente: um painel de disponibili
 que não responde é inútil, pelo que se aceita ler de um secundário um estado
 anterior. Essa leitura não permite escrever num secundário isolado; apenas
 mostra a última observação disponível. O compromisso depende da operação e dos
-membros alcançáveis \parencite{brewer2012,mongodb2025}.
+membros alcançáveis.
 
 \section{Propriedades BASE}
 \label{sec:base}
 
-As propriedades BASE descrevem sistemas que privilegiam a disponibilidade
-\parencite{pritchett2008}. Em \texttt{station\_status}, cada instantâneo é um
-estado transitório (\textit{soft state}); a aplicação pode mostrar a última
-observação. Quando a comunicação é retomada, uma réplica aplica as escritas
-confirmadas que lhe faltavam e converge com as restantes
-(\textit{eventually consistent}), mantendo-se disponível para leitura
+As propriedades BASE descrevem sistemas que privilegiam a disponibilidade.
+O estado guardado em \texttt{station\_status} não é definitivo: é uma fotografia
+que pode envelhecer e é substituída pela observação seguinte
+(\textit{soft state}); a aplicação pode mostrar a última observação. Quando a comunicação é retomada,
+uma réplica aplica as escritas confirmadas que lhe faltavam e converge com as
+restantes (\textit{eventually consistent}), mantendo-se disponível para leitura
 (\textit{basically available}). Uma nova recolha GBFS é, porém, outra observação
 do mundo físico: tem tempo e significado diferentes do atraso de replicação, que
 também pode afetar a leitura de uma viagem recém-inserida, mesmo que os seus
-atributos históricos permaneçam inalterados
-\parencite{pritchett2008,kleppmann2017}.
+atributos históricos permaneçam inalterados.
 
 É importante sublinhar o que \emph{não} é BASE neste trabalho. A coleção
 \texttt{trips} não é eventualmente consistente: é um registo imutável, escrito
@@ -82,7 +81,7 @@ A Tabela~\ref{tab:cap} resume a política proposta por coleção. A mesma base
 alberga domínios com garantias distintas, o que é possível porque o MongoDB
 permite configurar as garantias ao nível da operação.
 
-\begin{table}[!htb]
+\begin{table}[H]
 \caption{Política de escrita e leitura por coleção}
 \label{tab:cap}
 \begin{tabular}{l l p{8.2cm}}

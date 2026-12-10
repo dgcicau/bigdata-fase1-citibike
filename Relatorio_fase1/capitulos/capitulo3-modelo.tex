@@ -9,10 +9,10 @@ perguntas concretas da fase 1: localizar viagens por instante, agregar por
 estação, filtrar por perfil e procurar estações próximas. A
 Tabela~\ref{tab:modelos} resume a adequação de cada modelo.
 
-\begin{table}[!htb]
+\begin{table}[H]
 \caption{Adequação dos modelos NoSQL às perguntas da fase 1}
 \label{tab:modelos}
-\begin{tabular}{p{2.4cm} p{10.9cm}}
+\begin{tabular}{p{3.0cm} p{10.3cm}}
 \hline\hline
 Modelo & Adequação ao Citi Bike \\ [0.5ex]
 \hline
@@ -40,10 +40,8 @@ história, desde que mantivesse versões do catálogo de estações.
 
 A base de dados \texttt{citibike} tem quatro coleções. A coleção \texttt{trips}
 contém uma viagem por documento, identificada pelo \texttt{ride\_id} original. A
-Listagem~\ref{lst:schema} reproduz a estrutura de um documento efetivamente
-carregado.
-
-\lstinputlisting[language=Java,caption={Estrutura de um documento da coleção \texttt{trips}},label={lst:schema}]{listagens/schema-trips.js}
+Listagem~\ref{lst:schema}, no Apêndice~\ref{ap:codigo}, reproduz a estrutura de
+um documento efetivamente carregado.
 
 As restantes coleções desempenham papéis distintos: \texttt{stations} é a
 dimensão atual das 2.520 estações do GBFS, indexada pelo UUID e com o código
@@ -59,10 +57,10 @@ A decisão mais consequente foi embutir a estação dentro da viagem, em vez de
 guardar apenas o identificador. A Tabela~\ref{tab:embutir} justifica essa
 escolha.
 
-\begin{table}[!htb]
+\begin{table}[H]
 \caption{Decisões de modelação e respetiva justificação}
 \label{tab:embutir}
-\begin{tabular}{p{3.4cm} l p{7.6cm}}
+\begin{tabular}{p{4.2cm} l p{6.8cm}}
 \hline\hline
 Dados & Decisão & Justificação \\ [0.5ex]
 \hline
@@ -78,8 +76,7 @@ A alternativa normalizada pouparia espaço, mas obrigaria a uma junção em toda
 as consultas e a manter versões do catálogo. Sem esse versionamento, as 169
 estações que não têm correspondência no instantâneo GBFS deixariam 1,84 milhões de referências sem
 nome e sem coordenadas. Com versionamento, o custo de junção manter-se-ia. O
-espaço adicional do modelo embutido foi considerado um custo aceitável
-\parencite{sadalage2012}.
+espaço adicional do modelo embutido foi considerado um custo aceitável.
 
 \section{Dimensionamento}
 \label{sec:dimensionamento}

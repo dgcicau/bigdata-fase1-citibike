@@ -1,0 +1,33 @@
+\chapter{Código}
+\label{ap:codigo}
+
+Este apêndice reúne o código citado no relatório. O código completo, incluindo
+as doze consultas e os scripts de auditoria, está disponível no repositório do
+projeto. As listagens seguintes reproduzem os excertos usados na descrição da
+carga, do esquema, da indexação e do CRUD.
+
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  postbreak=\mbox{\textcolor{codegray}{$\hookrightarrow$}\space}
+}
+
+\section{Preparação e carga}
+\label{sec:codigo-etl}
+
+\lstinputlisting[language=Python,caption={Núcleo do processo de carregamento},label={lst:etl},firstline=1,lastline=18]{listagens/etl.py}
+
+\section{Esquema de um documento}
+\label{sec:codigo-esquema}
+
+\lstinputlisting[language=Java,caption={Estrutura de um documento da coleção \texttt{trips}},label={lst:schema}]{listagens/schema-trips.js}
+
+\section{Validação e índices}
+\label{sec:codigo-indices}
+
+\lstinputlisting[language=Java,caption={Validação e criação dos índices},label={lst:indices}]{listagens/indices.js}
+
+\clearpage
+\section{Operações CRUD}
+\label{sec:codigo-crud}
+
+\lstinputlisting[language=Java,caption={Operações CRUD sobre uma cópia real de uma viagem},label={lst:crud}]{listagens/crud.js}

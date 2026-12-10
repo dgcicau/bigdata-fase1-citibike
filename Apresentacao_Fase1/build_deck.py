@@ -17,13 +17,13 @@ ROOT = os.path.dirname(BASE)
 FIG = os.path.join(ROOT, "Relatorio_fase1", "figuras")
 LOGO = os.path.join(ROOT, "Relatorio_fase1", "logos", "IPbeja_horizontal.png")
 
-GREEN = RGBColor(0x24, 0x3B, 0x24)
-GREEN2 = RGBColor(0x35, 0x51, 0x35)
+NAVY = RGBColor(0x12, 0x1F, 0x3D)
+NAVY2 = RGBColor(0x23, 0x35, 0x5C)
 LIME = RGBColor(0xA6, 0xCC, 0x3B)
-COPPER = RGBColor(0xA6, 0x68, 0x2F)
-CREAM = RGBColor(0xF7, 0xF8, 0xF2)
-LIGHT = RGBColor(0xEE, 0xF3, 0xE4)
-GREY = RGBColor(0x5A, 0x62, 0x5A)
+COPPER = RGBColor(0xB0, 0x6C, 0x3A)
+PAPER = RGBColor(0xF5, 0xF7, 0xFA)
+MIST = RGBColor(0xE7, 0xED, 0xF5)
+GREY = RGBColor(0x5C, 0x67, 0x73)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
 
 HEAD = "Montserrat"
@@ -44,7 +44,7 @@ def bg(slide, color):
     fill.fore_color.rgb = color
 
 
-def tb(slide, x, y, w, h, text, size=14, color=GREEN, bold=False,
+def tb(slide, x, y, w, h, text, size=14, color=NAVY, bold=False,
        font=BODY, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP, spacing=1.0,
        italic=False):
     box = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
@@ -68,7 +68,7 @@ def tb(slide, x, y, w, h, text, size=14, color=GREEN, bold=False,
     return box
 
 
-def bullets(slide, x, y, w, h, items, size=14, color=GREEN, gap=6,
+def bullets(slide, x, y, w, h, items, size=14, color=NAVY, gap=6,
             bullet_color=None):
     box = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
     tf = box.text_frame
@@ -110,7 +110,7 @@ def header(slide, number, title, kicker=None):
         tb(slide, 0.72, 0.24, 11.8, 0.26, kicker.upper(), size=9.5,
            color=COPPER, bold=True, spacing=1.0)
         y = 0.47
-    tb(slide, 0.7, y, 11.9, 0.72, title, size=25, color=GREEN, bold=True,
+    tb(slide, 0.7, y, 11.9, 0.72, title, size=25, color=NAVY, bold=True,
        font=HEAD)
     line = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.72),
                                   Inches(1.22), Inches(2.05), Inches(0.045))
@@ -123,7 +123,7 @@ def header(slide, number, title, kicker=None):
        align=PP_ALIGN.RIGHT)
 
 
-def card(slide, x, y, w, h, big, label, accent=LIME, fill=CREAM, big_size=26,
+def card(slide, x, y, w, h, big, label, accent=LIME, fill=PAPER, big_size=26,
          label_size=10.5):
     shp = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x),
                                  Inches(y), Inches(w), Inches(h))
@@ -134,7 +134,19 @@ def card(slide, x, y, w, h, big, label, accent=LIME, fill=CREAM, big_size=26,
     tb(slide, x + 0.14, y + 0.16, w - 0.28, h * 0.52, big, size=big_size,
        color=accent, bold=True, font=HEAD)
     tb(slide, x + 0.14, y + h * 0.58, w - 0.28, h * 0.36, label,
-       size=label_size, color=GREEN)
+       size=label_size, color=NAVY)
+
+
+def panel(slide, x, y, w, h, title, accent=COPPER):
+    shp = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x),
+                                 Inches(y), Inches(w), Inches(h))
+    shp.fill.solid()
+    shp.fill.fore_color.rgb = PAPER
+    shp.line.fill.background()
+    shp.adjustments[0] = 0.055
+    tb(slide, x + 0.22, y + 0.18, w - 0.44, 0.4, title, size=13, color=accent,
+       bold=True, font=HEAD)
+    return shp
 
 
 def picture(slide, path, x, y, w, h):
@@ -172,8 +184,8 @@ def table(slide, rows, x, y, w, h, widths, size=11.5, header_size=11.5,
             cell.margin_bottom = Inches(0.045)
             cell.vertical_anchor = MSO_ANCHOR.MIDDLE
             cell.fill.solid()
-            cell.fill.fore_color.rgb = GREEN if ri == 0 else (
-                LIGHT if ri % 2 == 0 else WHITE)
+            cell.fill.fore_color.rgb = NAVY if ri == 0 else (
+                MIST if ri % 2 == 0 else WHITE)
             tf = cell.text_frame
             tf.word_wrap = True
             p = tf.paragraphs[0]
@@ -183,7 +195,7 @@ def table(slide, rows, x, y, w, h, widths, size=11.5, header_size=11.5,
             r.font.name = HEAD if ri == 0 else BODY
             r.font.size = Pt(header_size if ri == 0 else size)
             r.font.bold = ri == 0
-            r.font.color.rgb = WHITE if ri == 0 else GREEN
+            r.font.color.rgb = WHITE if ri == 0 else NAVY
     return tbl
 
 
@@ -195,7 +207,7 @@ def notes(slide, text):
 # 1. Capa
 # ---------------------------------------------------------------------------
 s = prs.slides.add_slide(BLANK)
-bg(s, GREEN)
+bg(s, NAVY)
 bar = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, Inches(7.05), prs.slide_width,
                          Inches(0.45))
 bar.fill.solid()
@@ -207,13 +219,13 @@ tb(s, 0.85, 1.65, 8.0, 1.9,
    "Citi Bike NYC:\nsolução Big Data\ncom MongoDB", size=37, color=WHITE,
    bold=True, font=HEAD, spacing=1.02)
 tb(s, 0.87, 3.95, 7.4, 0.5,
-   "Caracterização, modelação e implementação", size=16, color=RGBColor(0xD8, 0xE4, 0xC8),
+   "Caracterização, modelação e implementação", size=16, color=RGBColor(0xD5, 0xDF, 0xEE),
    italic=True)
 tb(s, 0.87, 5.1, 7.5, 0.35, "Denis Cicau \u00b7 Amanda Rodríguez", size=15,
    color=WHITE, bold=True)
 tb(s, 0.87, 5.48, 8.0, 0.5,
    "Mestrado em Engenharia Informática e Internet das Coisas\nEscola Superior de Tecnologia e Gestão \u00b7 IPBeja",
-   size=10.5, color=RGBColor(0xC9, 0xD6, 0xBC), spacing=1.15)
+   size=10.5, color=RGBColor(0xC9, 0xD5, 0xE4), spacing=1.15)
 tb(s, 0.87, 6.5, 4.0, 0.3, "Dezembro 2026", size=11, color=LIME, bold=True)
 pic = picture(s, LOGO, 9.3, 1.45, 3.2, 1.35)
 notes(s, "0:15 \u2014 Bom dia. Esta é a Fase 1 do projeto de Big Data: uma "
@@ -237,8 +249,8 @@ bullets(s, 1.15, 1.95, 7.2, 3.8, items, size=15.5, gap=14)
 card(s, 9.1, 1.95, 3.2, 1.25, "20,1 M", "viagens carregadas")
 card(s, 9.1, 3.45, 3.2, 1.25, "4", "coleções MongoDB")
 card(s, 9.1, 4.95, 3.2, 1.25, "12", "consultas de agregação")
-notes(s, "0:45 \u2014 A apresentação segue a estrutura do relatório: problema, "
-         "dados, modelo, implementação e arquitetura. Os três números à direita "
+notes(s, "0:45 \u2014 A apresentação segue uma ordem lógica: problema, dados, "
+         "modelo, implementação e arquitetura. Os três números à direita "
          "resumem a escala da solução.")
 
 # ---------------------------------------------------------------------------
@@ -305,7 +317,7 @@ for x, title, lines in zip(xs, titles, texts):
     shp = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x),
                              Inches(1.65), Inches(col_w), Inches(3.95))
     shp.fill.solid()
-    shp.fill.fore_color.rgb = CREAM
+    shp.fill.fore_color.rgb = PAPER
     shp.line.fill.background()
     shp.adjustments[0] = 0.06
     tb(s, x + 0.25, 1.85, col_w - 0.5, 0.4, title, size=16, color=COPPER,
@@ -313,7 +325,7 @@ for x, title, lines in zip(xs, titles, texts):
     bullets(s, x + 0.25, 2.38, col_w - 0.45, 3.0, lines, size=11.5, gap=7)
 tb(s, 0.82, 5.95, 11.8, 0.35,
    "O nome da estação não é uma chave: muda ao longo do tempo.",
-   size=12.5, color=GREEN, bold=True, italic=True)
+   size=12.5, color=NAVY, bold=True, italic=True)
 notes(s, "3:30 \u2014 A variedade é técnica e semântica. A veracidade foi o "
          "ponto crítico: 169 estações usadas nas viagens não têm correspondência "
          "no instantâneo GBFS. Além disso, nomes e IDs não são equivalentes. "
@@ -335,7 +347,7 @@ for i, (name, desc) in enumerate(steps):
     shp = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x),
                              Inches(2.2), Inches(2.55), Inches(1.6))
     shp.fill.solid()
-    shp.fill.fore_color.rgb = GREEN if i < 3 else COPPER
+    shp.fill.fore_color.rgb = NAVY if i < 3 else COPPER
     shp.line.fill.background()
     shp.adjustments[0] = 0.09
     tb(s, x + 0.2, 2.42, 2.15, 0.35, name, size=15, color=WHITE, bold=True,
@@ -375,7 +387,7 @@ table(s, rows, 0.8, 1.65, 11.75, 3.9, [2.5, 9.25], size=12.5, header_size=12.5,
 tb(s, 0.82, 5.85, 11.5, 0.7,
    "Escolha: modelo documental \u2014 a viagem é a unidade de análise e pode ser "
    "lida com o seu contexto, sem junções no caminho crítico.",
-   size=13.5, color=GREEN, bold=True)
+   size=13.5, color=NAVY, bold=True)
 notes(s, "5:00 \u2014 Comparámos os quatro modelos com perguntas concretas, não "
          "com generalidades. Chave-valor é bom para o ride_id; colunas para "
          "séries; grafo para percursos. Documentos ganha porque a viagem é a "
@@ -404,12 +416,12 @@ for name, desc in cards:
     shp = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(7.25),
                              Inches(y), Inches(5.25), Inches(0.95))
     shp.fill.solid()
-    shp.fill.fore_color.rgb = CREAM
+    shp.fill.fore_color.rgb = PAPER
     shp.line.fill.background()
     shp.adjustments[0] = 0.12
     tb(s, 7.45, y + 0.12, 1.9, 0.35, name, size=13.5, color=COPPER, bold=True,
        font=MONO)
-    tb(s, 9.3, y + 0.14, 3.0, 0.6, desc, size=10.5, color=GREEN)
+    tb(s, 9.3, y + 0.14, 3.0, 0.6, desc, size=10.5, color=NAVY)
     y += 1.12
 notes(s, "5:45 \u2014 O modelo documental tem quatro coleções. trips guarda os "
          "factos; stations e regions são dimensões; station_status é o estado "
@@ -423,7 +435,7 @@ s = prs.slides.add_slide(BLANK)
 header(s, 9, "Esquema e embedding", "estrutura de um documento real")
 code = (
     '{\n'
-    '  _id: "8A37006C7A32066B",\n'
+    '  _id: "2C13C95154461706",\n'
     '  started_at: ISODate("2025-06-18T22:24:13Z"),\n'
     '  duration_sec: 307, distance_km: 0.638,\n'
     '  member_casual: "member",\n'
@@ -440,7 +452,7 @@ code = (
 box = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.8),
                          Inches(1.6), Inches(7.0), Inches(3.55))
 box.fill.solid()
-box.fill.fore_color.rgb = RGBColor(0x1E, 0x2A, 0x1E)
+box.fill.fore_color.rgb = RGBColor(0x0B, 0x12, 0x24)
 box.line.fill.background()
 box.adjustments[0] = 0.03
 tfb = s.shapes.add_textbox(Inches(1.0), Inches(1.78), Inches(6.6), Inches(4.5))
@@ -454,7 +466,7 @@ r = p.add_run()
 r.text = code
 r.font.name = MONO
 r.font.size = Pt(10.5)
-r.font.color.rgb = RGBColor(0xE6, 0xEF, 0xD8)
+r.font.color.rgb = RGBColor(0xE6, 0xED, 0xF7)
 bullets(s, 8.15, 1.75, 4.45, 3.3, [
     ("Subdocumento histórico: id, nome e coordenadas da viagem", 0),
     ("Preserva estações ausentes do catálogo recolhido", 0),
@@ -464,7 +476,7 @@ bullets(s, 8.15, 1.75, 4.45, 3.3, [
 ], size=12.5, gap=10)
 tb(s, 0.82, 5.55, 11.7, 0.6,
    "O contexto da estação é copiado no momento da viagem: lê-lo não exige "
-   "qualquer junção posterior com o catálogo.", size=12.5, color=GREEN,
+   "qualquer junção posterior com o catálogo.", size=12.5, color=NAVY,
    bold=True, italic=True)
 notes(s, "6:30 \u2014 Este é um documento real, verificado pelo _id na base. "
          "A estação vai embutida com id, nome e coordenadas. Isso permite "
@@ -518,7 +530,7 @@ code = (
 box = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.8),
                          Inches(1.7), Inches(6.6), Inches(2.75))
 box.fill.solid()
-box.fill.fore_color.rgb = RGBColor(0x1E, 0x2A, 0x1E)
+box.fill.fore_color.rgb = RGBColor(0x0B, 0x12, 0x24)
 box.line.fill.background()
 box.adjustments[0] = 0.04
 tfb = s.shapes.add_textbox(Inches(1.0), Inches(1.92), Inches(6.2), Inches(2.9))
@@ -530,7 +542,7 @@ r = p.add_run()
 r.text = code
 r.font.name = MONO
 r.font.size = Pt(12)
-r.font.color.rgb = RGBColor(0xE6, 0xEF, 0xD8)
+r.font.color.rgb = RGBColor(0xE6, 0xED, 0xF7)
 rows = [
     ["Operação", "Tempo"],
     ["insertOne", "42 ms"],
@@ -546,7 +558,7 @@ tb(s, 7.78, 4.45, 4.7, 1.3,
    size=11, color=GREY, spacing=1.15)
 tb(s, 0.82, 5.35, 6.5, 0.8,
    "Nada de documentos fictícios: a cópia é uma viagem real e vive numa coleção "
-   "de ensaio isolada.", size=11.5, color=GREEN, italic=True)
+   "de ensaio isolada.", size=11.5, color=NAVY, italic=True)
 notes(s, "8:00 \u2014 O CRUD foi refeito sobre uma cópia real, numa coleção de "
          "ensaio. Inserção 42 ms, leitura 3, update 7 e delete 2. O updateMany "
          "de manutenção demorou 20.455 ms e assinalou 3.820 viagens com mais de "
@@ -584,67 +596,87 @@ notes(s, "9:00 \u2014 Implementámos doze consultas. As agregações de grupo "
 s = prs.slides.add_slide(BLANK)
 header(s, 13, "Desempenho: índice vs. leitura sequencial", "medição com explain")
 rows = [
-    ["Filtro", "Indexado", "Sequencial", "Rácio"],
-    ["1 a 7 de março (608.392)", "772 ms", "20.904 ms", "27,1\u00d7"],
-    ["Estação 6182.02 (36.289)", "2.938 ms", "22.670 ms", "7,7\u00d7"],
+    ["Filtro", "Com índice", "Sem índice", "Ganho"],
+    ["1 a 7 de março (608.392)", "772 ms", "20.904 ms", "27,1\u00d7 mais rápido"],
+    ["Estação 6182.02 (36.289)", "2.938 ms", "22.670 ms", "7,7\u00d7 mais rápido"],
 ]
-table(s, rows, 0.8, 1.65, 11.75, 1.85, [5.0, 2.2, 2.2, 1.4], size=13,
-      header_size=12.5, row_h=[0.55, 0.6, 0.6])
-card(s, 0.8, 3.95, 3.6, 1.35, "27,1\u00d7", "intervalo temporal", big_size=32)
-card(s, 4.65, 3.95, 3.6, 1.35, "7,7\u00d7", "filtro por estação", big_size=32,
-     accent=COPPER)
-bullets(s, 8.65, 3.75, 4.0, 2.4, [
-    ("Mesmo filtro em find().explain(executionStats)", 0),
-    ("Sequencial forçado com hint({$natural: 1})", 0),
-    ("Sequencial examina 20.133.497 documentos", 0),
-], size=11, gap=7)
-tb(s, 0.82, 5.6, 11.7, 1.1,
-   "Tempos internos do servidor; variam com a máquina, a cache e a ordem. Os "
-   "188 ms e 15 ms de uma versão anterior eram countDocuments no cliente e não "
-   "são comparáveis.",
+table(s, rows, 0.8, 1.55, 12.0, 1.75, [4.9, 1.9, 1.9, 3.3], size=12,
+      header_size=12, row_h=[0.5, 0.6, 0.6])
+card(s, 0.8, 3.65, 3.65, 1.45, "27,1\u00d7", "mais rápido no intervalo temporal",
+     big_size=30)
+card(s, 4.7, 3.65, 3.65, 1.45, "7,7\u00d7", "mais rápido no filtro por estação",
+     big_size=30, accent=COPPER)
+bullets(s, 8.75, 3.55, 3.95, 2.6, [
+    ("O índice evita ler os 20,1 M documentos", 0),
+    ("Sem índice, o servidor examina a coleção toda", 0),
+    ("O ganho indica quantas vezes o tempo foi reduzido", 0),
+], size=10.8, gap=6)
+tb(s, 0.82, 5.55, 11.8, 0.9,
+   "Tempos internos do servidor, obtidos com find().explain(\"executionStats\"); "
+   "variam com a máquina e a cache. A leitura sequencial foi forçada com "
+   "hint({$natural: 1}).",
    size=11.5, color=GREY, italic=True)
-notes(s, "10:00 \u2014 A tabela compara o mesmo filtro com índice e com leitura "
-         "sequencial. O plano indexado reduziu 20.904 para 772 ms no intervalo e "
-         "22.670 para 2.938 ms por estação. Os rácios são 27,1 e 7,7. Os números "
-         "antigos de 111 e 1.511 comparavam countDocuments com explain e foram "
-         "removidos.")
+notes(s, "10:00 \u2014 O mesmo filtro foi medido com índice e sem índice. No "
+         "intervalo de 1 a 7 de março, o tempo caiu de 20.904 para 772 ms: ficou "
+         "27,1 vezes mais rápido. No filtro por estação, caiu de 22.670 para "
+         "2.938 ms: 7,7 vezes mais rápido. Sem índice, o servidor examina os "
+         "20,1 milhões de documentos; com índice, salta diretamente para as "
+         "correspondências.")
 
 # ---------------------------------------------------------------------------
 # 14. CAP
 # ---------------------------------------------------------------------------
 s = prs.slides.add_slide(BLANK)
 header(s, 14, "CAP: escolha por operação", "Consistência, Disponibilidade, Partição")
-tb(s, 0.85, 1.65, 5.4, 0.9,
-   "Perante uma partição de rede, um sistema distribuído escolhe entre "
-   "consistência e disponibilidade.", size=13.5, color=GREEN)
-tb(s, 0.85, 2.65, 5.4, 0.75,
-   "A decisão não é única para a base: é tomada por coleção e por operação.",
-   size=13.5, color=GREEN, bold=True)
+tb(s, 0.85, 1.55, 5.15, 0.9,
+   "Numa partição de rede, há que escolher entre consistência e "
+   "disponibilidade. A decisão é por coleção e por operação.",
+   size=12.2, color=NAVY)
 for letter, meaning, y in [
-    ("C", "Consistência \u2014 todos veem o mesmo registo", 3.75),
-    ("A", "Disponibilidade \u2014 o sistema responde", 4.35),
-    ("P", "Tolerância a partições \u2014 a rede falha", 4.95),
+    ("C", "Consistência \u2014 todos veem o mesmo registo", 2.45),
+    ("A", "Disponibilidade \u2014 o sistema responde", 3.0),
+    ("P", "Tolerância a partições \u2014 a rede falha", 3.55),
 ]:
-    tb(s, 0.85, y, 0.5, 0.4, letter, size=21, color=COPPER, bold=True,
+    tb(s, 0.85, y, 0.5, 0.4, letter, size=20, color=COPPER, bold=True,
        font=HEAD)
-    tb(s, 1.45, y + 0.05, 5.0, 0.4, meaning, size=11.5, color=GREEN)
+    tb(s, 1.45, y + 0.05, 4.4, 0.4, meaning, size=11.5, color=NAVY)
+tb(s, 0.85, 4.35, 5.0, 0.85,
+   "CP: consistência primeiro; a disponibilidade pode ser sacrificada.\n"
+   "AP: disponibilidade primeiro; a consistência é eventual.",
+   size=11, color=NAVY, spacing=1.15)
+bullets(s, 0.85, 5.15, 5.0, 0.95, [
+    ("trips e catálogos: perder um registo é inaceitável", 0),
+    ("station_status: responder vale mais do que o último segundo", 0),
+], size=10.2, gap=4)
 rows = [
     ["Coleção", "Escrita", "Leitura", "Opção"],
-    ["trips", "majority", "primário, majority", "CP"],
-    ["stations, regions", "majority", "primário, majority", "CP"],
+    ["trips", "majority", "primário", "CP"],
+    ["stations, regions", "majority", "primário", "CP"],
     ["station_status", "1", "secundário", "AP"],
 ]
-table(s, rows, 6.55, 1.75, 6.0, 3.5, [2.0, 1.4, 2.4, 0.9], size=10.5,
-      header_size=10.5, row_h=[0.55, 0.85, 1.0, 1.0])
-tb(s, 6.6, 5.5, 5.9, 1.1,
-   "Protótipo de nó único: a arquitetura distribuída é proposta para a Fase 2, "
-   "não medida. Uma escrita majority pode aguardar ou falhar sem quórum.",
-   size=10.5, color=GREY, italic=True)
+tbl = table(s, rows, 6.15, 1.65, 6.35, 2.6, [1.9, 1.5, 1.9, 0.9], size=10.8,
+            header_size=10.8, row_h=[0.5, 0.7, 0.7, 0.7])
+for ri, fill in [(1, MIST), (2, WHITE), (3, MIST)]:
+    for ci in range(4):
+        tbl.cell(ri, ci).fill.solid()
+        tbl.cell(ri, ci).fill.fore_color.rgb = fill
+tb(s, 6.2, 4.5, 6.15, 0.55,
+   "majority: a escrita só é confirmada depois de a maioria das réplicas "
+   "gravar; pode falhar sem quórum.", size=9.8, color=GREY, spacing=1.05)
+tb(s, 6.2, 5.1, 6.15, 0.55,
+   "w:1: a escrita confirma apenas no primário; é mais rápida, mas uma falha "
+   "pode perder a última observação.", size=9.8, color=GREY, spacing=1.05)
+tb(s, 0.85, 6.15, 11.7, 0.7,
+   "Leitura no primário: versão mais recente confirmada. Leitura no secundário: "
+   "pode devolver uma versão atrasada, mas responde. O protótipo é de nó único; "
+   "esta política é a proposta para a Fase 2.",
+   size=10.2, color=GREY, italic=True)
 notes(s, "11:00 \u2014 O CAP decide-se por operação. trips e os catálogos usam "
-         "majority: são CP, porque o histórico e o catálogo não podem perder "
-         "registos. station_status usa escrita 1 e leitura de secundário: aceita "
-         "estado anterior em troca de disponibilidade. O protótipo é de nó "
-         "único; isto é a política proposta.")
+         "escrita majority e leitura no primário: são CP. station_status usa "
+         "escrita w:1 e leitura no secundário: é AP. A leitura no secundário "
+         "pode estar atrasada; a escrita w:1 pode perder a última observação "
+         "numa falha. O protótipo é de nó único; isto é a política proposta "
+         "para a Fase 2.")
 
 # ---------------------------------------------------------------------------
 # 15. BASE
@@ -654,8 +686,8 @@ header(s, 15, "BASE: disponibilidade no estado", "Basically Available, Soft stat
 cards = [
     ("Basically Available", "O painel continua a responder mesmo com réplicas "
      "atrasadas ou indisponíveis."),
-    ("Soft state", "Cada instantâneo de station_status é transitório e será "
-     "substituído pela observação seguinte."),
+    ("Soft state", "O estado não é definitivo: é uma fotografia que pode "
+     "envelhecer e é substituída pela observação seguinte."),
     ("Eventually consistent", "Quando a comunicação regressa, as réplicas "
      "aplicam as escritas que faltavam e convergem."),
 ]
@@ -664,51 +696,68 @@ for title, desc in cards:
     shp = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x),
                              Inches(1.8), Inches(3.75), Inches(2.85))
     shp.fill.solid()
-    shp.fill.fore_color.rgb = CREAM
+    shp.fill.fore_color.rgb = PAPER
     shp.line.fill.background()
     shp.adjustments[0] = 0.07
     tb(s, x + 0.28, 2.05, 3.2, 0.75, title, size=15, color=COPPER, bold=True,
        font=HEAD)
-    tb(s, x + 0.28, 2.75, 3.2, 1.55, desc, size=12.5, color=GREEN, spacing=1.15)
+    tb(s, x + 0.28, 2.75, 3.2, 1.55, desc, size=12.5, color=NAVY, spacing=1.15)
     x += 3.95
 tb(s, 0.85, 5.05, 11.6, 0.8,
-   "Aplicado a station_status. O trips é um registo imutável: aplic\u00e1-lo "
-   "seria um erro de modela\u00e7\u00e3o.", size=13, color=GREEN, bold=True)
+   "Aplicado a station_status. O trips é um registo imutável: aplicar-lhe BASE "
+   "seria um erro de modela\u00e7\u00e3o.", size=13, color=NAVY, bold=True)
 tb(s, 0.85, 5.8, 11.6, 1.0,
    "Converg\u00eancia das r\u00e9plicas e nova observa\u00e7\u00e3o GBFS s\u00e3o fen\u00f3menos "
    "diferentes: t\u00eam tempos e significados pr\u00f3prios.",
    size=11.5, color=GREY, italic=True)
 notes(s, "12:00 \u2014 BASE aplica-se ao estado. Basically Available: o painel "
-         "responde. Soft state: cada instant\u00e2neo \u00e9 transit\u00f3rio. Eventually "
-         "consistent: as r\u00e9plicas convergem. Mas trips n\u00e3o \u00e9 BASE: \u00e9 "
-         "imut\u00e1vel.")
+         "responde. Soft state: o estado pode envelhecer e n\u00e3o \u00e9 definitivo; "
+         "a observa\u00e7\u00e3o seguinte substitui-o. Eventually consistent: as "
+         "r\u00e9plicas convergem. Mas trips n\u00e3o \u00e9 BASE: \u00e9 imut\u00e1vel.")
 
 # ---------------------------------------------------------------------------
 # 16. Sharding
 # ---------------------------------------------------------------------------
 s = prs.slides.add_slide(BLANK)
-header(s, 16, "Sharding: uma hipótese para a Fase 2", "particionamento horizontal")
-bullets(s, 0.85, 1.7, 5.5, 3.7, [
-    ("2.265 estações de partida", 0),
-    ("A maior concentra 0,37% das viagens", 0),
-    ("Top 1%: 6,12% \u00b7 top 10%: 38,92%", 0),
-    ("7.367 partidas sem identificador de estação", 0),
-    ("Consultas só por tempo teriam de visitar todos os shards", 0),
-], size=13.5, gap=11)
-card(s, 6.7, 1.7, 5.7, 1.45, "{start_station.id: \"hashed\"}",
-     "candidata principal \u00b7 favorece consultas por estação", big_size=17,
-     label_size=10, accent=GREEN)
-card(s, 6.7, 3.35, 5.7, 1.45, "{month: 1, start_station.id: \"hashed\"}",
-     "alternativa \u00b7 localidade temporal com prefixo monótono", big_size=15,
-     label_size=10, accent=COPPER)
-tb(s, 0.85, 5.45, 11.6, 0.9,
-   "A escolha não está decidida: a Fase 2 deve medir a distribuição e o custo "
-   "das consultas por estação e por período com as duas chaves.",
-   size=12, color=GREY, italic=True)
-notes(s, "12:45 \u2014 A distribuição está suficientemente dispersa para o hash "
-         "da estação de origem. Mas n\u00e3o h\u00e1 hot spot: a maior esta\u00e7\u00e3o tem "
-         "0,37%. As consultas temporais pagam o fan-out. A chave com month \u00e9 a "
-         "alternativa; s\u00f3 a Fase 2 decide com medi\u00e7\u00e3o.")
+header(s, 16, "Sharding: repartir 20 milhões de viagens",
+       "hipótese para a Fase 2 \u00b7 não implementado")
+tb(s, 0.85, 1.55, 11.8, 0.65,
+   "Sharding distribui os documentos por vários servidores através de uma chave. "
+   "A chave decide o equilíbrio da carga e o custo das consultas.",
+   size=12.5, color=NAVY)
+panel(s, 0.8, 2.35, 3.75, 2.75, "Porquê")
+bullets(s, 1.02, 2.82, 3.3, 2.1, [
+    ("20,1 M viagens num só nó", 0),
+    ("CPU, RAM e disco têm limite", 0),
+    ("Consultas por estação e por período", 0),
+], size=11.2, gap=7)
+panel(s, 4.78, 2.35, 3.75, 2.75, "Chave candidata")
+tb(s, 5.0, 2.78, 3.3, 0.55, '{start_station.id: "hashed"}', size=10.2,
+   color=NAVY, bold=True, font=MONO)
+bullets(s, 5.0, 3.38, 3.3, 1.6, [
+    ("Hash espalha as 2.265 estações", 0),
+    ("Maior estação: 0,37% \u00b7 top 1%: 6,12%", 0),
+    ("Consulta por estação vai a um shard", 0),
+], size=9.8, gap=5)
+panel(s, 8.76, 2.35, 3.75, 2.75, "Alternativa")
+tb(s, 8.98, 2.78, 3.3, 0.75, '{month: 1,\n start_station.id: "hashed"}',
+   size=9.6, color=NAVY, bold=True, font=MONO, spacing=1.05)
+bullets(s, 8.98, 3.62, 3.3, 1.4, [
+    ("Mês + estação", 0),
+    ("Consultas por período visitam menos shards", 0),
+    ("Prefixo monótono concentra o mês corrente", 0),
+], size=9.8, gap=4)
+tb(s, 0.85, 5.35, 11.7, 0.95,
+   "7.367 viagens sem estação de partida exigem tratamento próprio (null). "
+   "A escolha não está fechada: a Fase 2 mede a distribuição e o custo das "
+   "consultas com as duas chaves.", size=11, color=GREY, italic=True)
+notes(s, "12:45 \u2014 Sharding reparte os documentos por shards. A chave "
+         "candidata \u00e9 o ID da esta\u00e7\u00e3o de partida com hash: distribui as "
+         "2.265 esta\u00e7\u00f5es, a maior tem 0,37%, e as consultas por esta\u00e7\u00e3o "
+         "v\u00e3o a um shard. A alternativa junta o m\u00eas para dar localidade "
+         "temporal, mas o prefixo mon\u00f3tono pode concentrar escritas no m\u00eas "
+         "corrente. As 7.367 viagens sem ID precisam de tratamento. S\u00f3 a Fase 2 "
+         "mede e decide.")
 
 # ---------------------------------------------------------------------------
 # 17. Conclusões
@@ -721,8 +770,8 @@ cols = [
         "20,1 M viagens carregadas",
         "21.580 docs/s; 10,05 GB lógicos",
         "3,09 GB físicos; 2,34 GB índices",
-        "27,1\u00d7 e 7,7\u00d7 com índice",
-    ], GREEN),
+        "27,1\u00d7 e 7,7\u00d7 mais rápido",
+    ], NAVY),
     ("Limitações", [
         "Um único instantâneo GBFS",
         "Rankings por nome podem juntar estações",
@@ -735,14 +784,14 @@ cols = [
         "Coleções pré-agregadas",
         "Segurança: SCRAM e RBAC",
         "Três visualizações com valor",
-    ], GREEN2),
+    ], NAVY2),
 ]
 x = 0.8
 for title, lines, color in cols:
     shp = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x),
                              Inches(1.65), Inches(3.8), Inches(3.95))
     shp.fill.solid()
-    shp.fill.fore_color.rgb = CREAM
+    shp.fill.fore_color.rgb = PAPER
     shp.line.fill.background()
     shp.adjustments[0] = 0.06
     tb(s, x + 0.25, 1.88, 3.3, 0.4, title, size=15, color=color, bold=True,
@@ -759,7 +808,7 @@ notes(s, "13:30 \u2014 Em síntese: quatro cole\u00e7\u00f5es, sete \u00edndices
 # 18. Fim
 # ---------------------------------------------------------------------------
 s = prs.slides.add_slide(BLANK)
-bg(s, GREEN)
+bg(s, NAVY)
 tb(s, 0.9, 1.55, 9.0, 0.4, "OBRIGADO", size=14, color=LIME, bold=True)
 tb(s, 0.9, 2.15, 9.0, 1.0, "Perguntas?", size=44, color=WHITE, bold=True,
    font=HEAD)
@@ -768,13 +817,13 @@ tb(s, 0.92, 3.55, 9.5, 0.35,
 tb(s, 0.92, 4.05, 10.2, 0.4,
    "github.com/dgcicau/bigdata-fase1-citibike", size=13, color=LIME)
 tb(s, 0.92, 4.65, 10.2, 0.7,
-   "Relat\u00f3rio, c\u00f3digo, resultados e registo de decis\u00f5es no reposit\u00f3rio.\n"
-   "Declara\u00e7\u00e3o de uso de IA no Ap\u00eandice A.",
-   size=10.5, color=RGBColor(0xC9, 0xD6, 0xBC), spacing=1.2)
+   "C\u00f3digo, resultados e registo de decis\u00f5es no reposit\u00f3rio.\n"
+   "Declara\u00e7\u00e3o de uso de IA dispon\u00edvel no reposit\u00f3rio.",
+   size=10.5, color=RGBColor(0xC9, 0xD5, 0xE4), spacing=1.2)
 picture(s, LOGO, 10.1, 5.45, 2.4, 1.0)
-notes(s, "14:30 \u2014 Terminamos. O reposit\u00f3rio tem o relat\u00f3rio, o c\u00f3digo, as "
-         "sa\u00eddas e o registo de decis\u00f5es. A declara\u00e7\u00e3o de IA est\u00e1 no "
-         "Ap\u00eandice A. Ficamos dispon\u00edveis para perguntas.")
+notes(s, "14:30 \u2014 Terminamos. O reposit\u00f3rio tem o c\u00f3digo, as sa\u00eddas e o "
+         "registo de decis\u00f5es. A declara\u00e7\u00e3o de IA est\u00e1 dispon\u00edvel no "
+         "reposit\u00f3rio. Ficamos dispon\u00edveis para perguntas.")
 
 out = os.path.join(BASE, "apresentacao-fase1.pptx")
 prs.save(out)
